@@ -10,7 +10,7 @@ Verbindlich ist die Spezifikation [`doku/Anforderungen.md`](doku/Anforderungen.m
 
 ## Stand
 
-**V0.2, Stufe 5 freigegeben (21.11.2026), nicht bestellt.**
+**V0.2, Stufe 5 freigegeben (21.11.2026), bei JLCPCB bestellt (21.11.2026), Leiterplatten geliefert (Stand 18.12.2026), noch nicht bestückt.**
 
 | Stufe | Inhalt | V0.2 |
 |---|---|---|
@@ -24,7 +24,7 @@ Platine V0.2: 43,11 mm × 92,55 mm, zwei Lagen, FR4, 1,6 mm, Kupfer außen 1 oz,
 
 Ein Neuaufbau aller erzeugten Dateien aus den Skripten in einem leeren Ordner ergibt den freigegebenen Stand (`knoten/reports/NEUAUFBAU.md`). Die Fertigungsdaten sind aus der ZIP zurückgelesen und gegen die Platinendatei geprüft (`knoten/reports/FERTIGUNG.md`).
 
-**Fertigungsfreigabe vom Nutzer am 21.11.2026** für genau die ZIP `4109d840…a910`: Passprobe der Platine 1:1 (A4), Urteil zum Bestückungsdruck (A5, A6), Passprobe J5 (V1) und Sichtprüfung der Gerber-Daten (Z6) bestanden (`knoten/reports/ABNAHME.md`). Bestellt wird von Hand nach [`doku/bestellung/knoten_v0.2/Anleitung-Bestellung.md`](doku/bestellung/knoten_v0.2/Anleitung-Bestellung.md). Offen bleiben die Prüfungen am Bauteil und nach dem Löten.
+**Fertigungsfreigabe vom Nutzer am 21.11.2026** für genau die ZIP `4109d840…a910`: Passprobe der Platine 1:1 (A4), Urteil zum Bestückungsdruck (A5, A6), Passprobe J5 (V1) und Sichtprüfung der Gerber-Daten (Z6) bestanden (`knoten/reports/ABNAHME.md`). Bestellt hat der Nutzer von Hand am 21.11.2026 nach [`doku/bestellung/knoten_v0.2/Anleitung-Bestellung.md`](doku/bestellung/knoten_v0.2/Anleitung-Bestellung.md), die Leiterplatten sind geliefert (Meldung des Nutzers, 18.12.2026). Offen bleiben die Prüfungen am Bauteil und nach dem Löten.
 
 ## Aufbau eines Knotens
 
