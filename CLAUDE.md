@@ -2,6 +2,15 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Veröffentlichte Fassung
+
+Dieses Repository (`https://github.com/unger-robotics/CAN_Lernpruefstand`, öffentlich) ist eine bereinigte Fassung des privaten Arbeitsrepositorys, erzeugt am 18.12.2026 aus dessen Commit `37e5223`, mit neuem Git-Verlauf. Einzelheiten in `VEROEFFENTLICHUNG.md`. Alles Folgende ist die CLAUDE.md des Arbeitsrepositorys zu diesem Stand und gilt hier mit diesen Einschränkungen:
+
+- Commit-Kennungen (`7fe2bd9`, `ee8f129`, `3da8b96`, `0a927f8` …) gibt es nur im Arbeitsrepository. `check_lib.py` (git show `ee8f129`) und `check_neuaufbau.py` (Klon `3da8b96`) schlagen hier fehl; `check_lib.py` braucht außerdem Nr. 25 und Nr. 3f in `knoten/referenzen/` (Bezug nach `VEROEFFENTLICHUNG.md`).
+- Datenblätter, Herstellerunterlagen und Buchseiten Dritter fehlen (`knoten/referenzen/` nur `QUELLEN.csv`, `doku/datenblaetter/` nur Notizen und eigene Fotos, `doku/vorgaben/Seeed_Studio_…_KICAD.zip` fehlt). Die `.gitignore` dort halten sie heraus; nicht wieder hinzufügen. Ebenso nie: `doku/bestellung/*/kosten/`, Fotos mit Standortdaten, unbearbeitete Handyfotos `IMG_*`, `firmware/src/zugang.h`.
+- Lizenzen: `LICENSE` (Hardware und Doku CERN-OHL-S-2.0, Firmware und Skripte MIT, fremde Bestandteile mit eigener Lizenz).
+- Neue Stände entstehen im Arbeitsrepository und kommen als eigener Commit hierher; `VEROEFFENTLICHUNG.md` nennt dann den neuen Bezugscommit. Dieser Abschnitt und der Abschnitt „Lizenz und veröffentlichte Fassung“ der README gehören nur zu dieser Fassung. Pushen nur auf ausdrückliche Anweisung des Nutzers.
+
 ## Projekt
 
 CAN-Lernprüfstand: Knotenplatine (Trägerplatine) für einen XIAO ESP32-S3 bzw. XIAO ESP32-S3 Plus und ein CAN-Modul DEBO CAN MCP2518 (Soldered 333020), dazu LED, Taster, Mess- und Erweiterungsleiste. Eine Platine je Knoten, baugleich mehrfach bestückt. Schaltplan, Bibliotheken, Platine und Prüfungen erzeugen Skripte, die sich vollständig reproduzieren lassen.
