@@ -1,0 +1,65 @@
+/* Seitengeruest: Grundstil, Kopf, Statusleiste, Raster, Fusszeile. Die Karten
+ * selbst stehen in karten.css; tokens.css kommt vor beiden. */
+
+/* ---------------------------------------------------------------- Basis */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--mono);font-size:14px;
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);letter-spacing:.04em;font-weight:500}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+::selection{background:var(--cyan-a25)}
+b,strong{color:var(--hell);font-weight:600}
+code{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:3px;
+  padding:1px 5px;font-size:.88em;color:var(--green)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* .chip setzt display selbst -- ohne diese Regel bliebe ein verborgener Chip sichtbar */
+[hidden]{display:none!important}
+
+/* ------------------------------------------------------------------ Kopf */
+header.site{border-bottom:1px solid var(--line);padding:34px 0 22px;
+  background:radial-gradient(900px 340px at 12% -10%,var(--cyan-a09),transparent 62%),
+             radial-gradient(720px 300px at 92% 0%,var(--red-a06),transparent 60%)}
+.eyebrow{font-family:var(--disp);letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:var(--dim)}
+header.site h1{font-size:clamp(28px,5.2vw,54px);line-height:1.04;margin:10px 0 2px;font-weight:600;
+  color:var(--hell);text-transform:uppercase}
+header.site h1 .accent{color:var(--cyan)}
+.byline{color:var(--mut);max-width:78ch;margin:10px 0 0}
+
+/* ---------------------------------------------------------- Statusleiste */
+.leiste{position:sticky;top:0;z-index:40;background:var(--bg-a94);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.leiste .wrap{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding-block:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+  padding:3px 11px;font-size:11px;color:var(--mut);background:var(--panel2);letter-spacing:.04em;
+  white-space:nowrap}
+.chip b{color:var(--txt);font-weight:600}
+.chip.ok{border-color:var(--green-a35);color:var(--green)}
+.chip.warn{border-color:var(--orange-a45);color:var(--orange)}
+.chip.bad{border-color:var(--red-a45);color:var(--red)}
+.punkt{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.chip.ok .punkt{animation:puls 2s ease-in-out infinite}
+@keyframes puls{50%{opacity:.35}}
+
+/* ---------------------------------------------------------------- Raster */
+main{padding-block:22px 8px}
+.dash{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.s5{grid-column:span 5}
+.s7{grid-column:span 7}
+@media (max-width:900px){.dash>.card{grid-column:1/-1}}
+
+/* ------------------------------------------------------------- Fusszeile */
+footer.site{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 36px;color:var(--dim);
+  font-size:11.5px;line-height:1.7}
+footer.site .sig{font-family:var(--disp);letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;margin-top:12px}
+
+/* Schmale Bildschirme: hier nur der Seitenrand, die Karten in karten.css */
+@media (max-width:480px){
+  .wrap{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}

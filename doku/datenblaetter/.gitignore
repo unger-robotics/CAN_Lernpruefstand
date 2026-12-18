@@ -1,0 +1,6 @@
+# Datenblätter und Buchseiten Dritter nicht veröffentlichen (Quellen in INDEX.md).
+# Versioniert sind Notizen (*.md) und eigene Fotos (Foto_*.HEIC, ohne GPS-Daten).
+*.pdf
+*.PDF
+*.png
+*.jpg

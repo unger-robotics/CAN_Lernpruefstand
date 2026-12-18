@@ -1,0 +1,958 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 3257" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titel beschreibung" version="1.1" style="display:block;width:100%;height:auto;max-width:100%" data-schaltbild-hoehe="1580">
+<title id="titel">CAN-Lernprüfstand: Schaltplan der Aktorplatine, H-Brücke aus zwei IRF4905 und zwei IRLZ44N mit Treibern TC4428, Relais K21 für die H4</title>
+<desc id="beschreibung">Funktionsschaltbild, Entwurf vom 21.11.2026. Zwei Halbbrücken A und B: oben je ein P-Kanal-MOSFET IRF4905 an +12 V, unten je ein N-Kanal-MOSFET IRLZ44N an Masse. Je Halbbrücke ein Treiber TC4428: Ausgang A invertiert und steuert den oberen, Ausgang B den unteren Transistor. RECHTS (D4) schaltet Q21 und Q24, LINKS (D5) schaltet Q23 und Q22. Die Transistoren Q26 und Q27 verriegeln beide Signale gegeneinander. Das Relais K21 (Schließer, an D7 über Q25) schaltet +12 V auf die Klemme 87 für die H4-Lampe. Rücklesung von Ausgang A an D6. Anforderung: Brücke und H4 laufen über J22, zusammen bis 8 A Dauerlast, F21 hat 10 A; die Packgrenze von 8 A gilt für J22 und den Eingang von U14 zusammen, J22 also höchstens etwa 6,7 A bei voll belastetem U14; X21 führt nur Steuerleitungen und Daten. Einen Bremszustand gibt es nicht: Sind beide Signale gleich, sperren alle vier MOSFET und der Motor läuft aus. Masseschutz: Der Laststrom fließt über J22 − zurück; die Bezugsader X21 Pin 9 liegt über die rückstellende Sicherung F22 (PTC, Haltestrom 0,1 A) an der Masse der Platine. Versorgung aus einem Akku mit 12 V über eine Sicherung mit 10 A; Akku, BMS und Sicherung stehen im Plan CAN-Lernpruefstand-Akku-BMS-Schaltplan.svg. Alle Typen und Bauteilwerte sind Annahmen. Das Leitungsverzeichnis folgt unter dem Schaltbild.</desc>
+<metadata id="schaltplan-metadaten">{
+ "titel": "CAN-Lernprüfstand · Aktorplatine · Schaltplan",
+ "datum": "2026-11-21",
+ "status": "entwurf",
+ "zeichnung": "Funktionsschaltbild, natives SVG mit editierbarem Text, erzeugt von gen_aktor_schaltplan.py",
+ "netze": {
+  "+12 V (Klemme 30)": "J22 + (vom Akku über F21 und den Shunt R43 der Strommessung am BMS-Knoten), C23, K21 Klemme 30 und 86, Kathode D21, Source Q21, Source Q23, VDD U21, VDD U22, C21, C22, R25, R27, Klemme +12 V",
+  "87": "K21 Klemme 87, Klemme 87 für die H4",
+  "85": "K21 Klemme 85, Anode D21, Kollektor Q25",
+  "GND (Klemme 31)": "J22 −, C23, Source Q22, Source Q24, GND U21, GND U22, Emitter Q25 bis Q27, F22, Klemme GND",
+  "Bezug (X21 Pin 9)": "X21 Pin 9 (GND des Aktorknotens über J5 Pin 9), F22; über F22 an GND (Klemme 31)",
+  "Ausgang A": "Drain Q21, Drain Q22, R32, Klemme A",
+  "Ausgang B": "Drain Q23, Drain Q24, Klemme B",
+  "D4 (RECHTS)": "X21 Pin 3 (D4, GPIO5), R29 nach GND, R34, über R37 an Basis Q27",
+  "D5 (LINKS)": "X21 Pin 4 (D5, GPIO6), R30 nach GND, R35, über R36 an Basis Q26",
+  "RE": "R34, Kollektor Q26, IN A U21 (Q21), IN B U22 (Q24)",
+  "LI": "R35, Kollektor Q27, IN A U22 (Q23), IN B U21 (Q22)",
+  "RELAIS": "X21 Pin 6 (D7, GPIO44), über R8 (330 Ω, Knotenplatine) und R38 (100 Ω) an Basis Q25, R31 von Basis nach GND",
+  "Q28 Basis": "R32 von Ausgang A, R33 und C24 nach GND",
+  "RÜCK": "Kollektor Q28, R39 an 3V3 (X21 Pin 10), über R40 an X21 Pin 5 (D6, GPIO43); invertiert: Ausgang A an ergibt LOW",
+  "P+ / P−": "P+ direkt vom Akku über F21 (10 A) und den Shunt R43 der Strommessung am BMS-Knoten an J22 +; P− vom BMS (trennt im Minuszweig) an J22 −"
+ },
+ "versorgung": "Akku 3S1P, BMS JBD SP04S010A (3S Li-ion, 20 A, seit 21.11.2026 statt Daly R05J), F21, Ladegerät und UART stehen im Plan CAN-Lernpruefstand-Akku-BMS-Schaltplan.svg; das BMS schaltet bei 3,0 V je Zelle ab (Einstellung per App, Werk 2,8 V), also bei etwa 9,0 V; Packgrenze 8 A für J22 und Eingang U14 zusammen",
+ "klemmen": {
+  "J22": "Akku +12 V, GND: Versorgung und Rückleiter für Brücke und H4, zusammen bis 8 A Dauerlast",
+  "J23": "A, B: immer nur eine Last",
+  "J24": "87, Masse: H4"
+ },
+ "lasten": {
+  "Motor Faulhaber 2619 S 012 SR": "J23 zwischen A und B, RECHTS oder LINKS mit PWM",
+  "LED-Streifen, 18 LEDs": "J23 über D22 (1N5819, Anode an A), A Plus und B Masse, RECHTS mit PWM; bei LINKS sperrt D22",
+  "Lampe 21 W": "J23 zwischen A und B, RECHTS mit PWM",
+  "H4, 55 W": "J24, 87 gegen Masse, RELAIS"
+ },
+ "X21": "Wannenstecker 2x5, Belegung 1:1 wie J5 der Knotenplatine V0.2: 1 D0 frei, 2 D1 frei, 3 D4, 4 D5, 5 D6, 6 D7, 7 und 8 frei, 9 GND (auf der Platine über F22 an Masse), 10 3V3",
+ "anforderung": {
+  "J22": "Brücke und H4 laufen über J22 + und J22 −, zusammen bis 8 A Dauerlast (Festlegung Nutzer, 21.11.2026)",
+  "F21": "10 A, vorher 7,5 A (Festlegung Nutzer, 21.11.2026)",
+  "X21": "führt nur Steuerleitungen und Daten, keinen Laststrom (Festlegung Nutzer, 21.11.2026)"
+ },
+ "zustaende": {
+  "aus": "RECHTS und LINKS beide 0 oder beide 1: alle vier MOSFET sperren, beide Ausgänge sind hochohmig, der Motor läuft aus; einen Bremszustand gibt es nicht, LED-Streifen und Lampe sind dunkel"
+ },
+ "masseschutz": {
+  "zweck": "Der Laststrom von Motor, Lampen und H4 fließt über J22 − zurück. X21 Pin 9 ist nur der Bezug der Steuersignale. Löst sich J22 −, begrenzt F22 den Strom über das Flachbandkabel.",
+  "F22": "rückstellende Sicherung (PTC): Haltestrom 0,1 A, Auslösestrom 0,2 A, 60 V, Widerstand 2,5 bis 7,5 Ω, löst bei 0,5 A in höchstens 4 s aus (Vorschlag Bourns MF-R010; Datenblatt MF-R, Recherche Claude im Chat, 21.11.2026, im Projekt nicht abgelegt)",
+  "fehlerbild": "J22 − offen und Last eingeschaltet: F22 löst aus, die Last geht aus; die Masse der Aktorplatine liegt dann bis nahe +12 V über der des Knotens"
+ },
+ "offen": [
+  "Summe an J22 einhalten: mit H4 (4,6 A) bleiben der Brücke 3,4 A, bei voll belastetem U14 (Packgrenze) nur 2,1 A; Überwachung über die Strommessung U41 am BMS-Knoten in der Firmware festlegen",
+  "Zellen INR18650-35E sind für 8 A dauernd angegeben, in 3S1P für den ganzen Pack: J22 und Eingang U14 zusammen (Klarstellung Nutzer, 21.11.2026); U14 zieht bei voller Last (10,4 W, 90 %, 9,0 V) 1,28 A, für J22 bleiben dann höchstens etwa 6,7 A; die 8 A an J22 betreffen nur den Aktorzweig; F21 mit 10 A schützt die Leitungen, nicht die Zellen",
+  "Leitungen hinter F21 für 10 A auslegen: P+ über J41 und J42 bis J22 und der Rückleiter mindestens 1,0 mm², besser 1,5 mm²; die Zuleitung zu U14 sonst mit eigener Sicherung",
+  "F21 mit 10 A beschaffen, vorhanden ist nur 7,5 A; in liste.md eingetragen (21.11.2026)",
+  "Strommessung: Der INA226 endet bei etwa 9 A; zwischen 9 A und dem Auslösen von F21 misst er nicht mehr richtig",
+  "Kühlung Q21 bis Q24 bei 8 A: IRF4905 mit 0,02 Ω gibt 1,28 W, IRLZ44N mit 0,022 Ω gibt 1,41 W (Höchstwerte bei 25 °C); ohne Kühlkörper bei 62 K/W rund 80 bis 90 K Übertemperatur, im warmen Zustand mehr; Kühlkörper vorsehen, die Kühlfahnen liegen auf Drain",
+  "Leiterbahnen für 8 A im Layout der Aktorplatine: bei 35 µm Kupfer rund 3,5 mm Breite für 20 K Erwärmung (IPC-2221, Abschätzung), besser Flächen",
+  "Rückleiter J22 −: Richtwert höchstens 12 mΩ (0,1 V bei 8 A), zum Beispiel 1,5 mm² bis etwa 0,8 m; ab etwa 31 mΩ kann F22 im Betrieb auslösen",
+  "F22: Typ festlegen und Datenblatt im Projekt ablegen (Vorschlag Bourns MF-R010)",
+  "Spannung zwischen J22 − und X21 Pin 9 bei Volllast messen: Richtwert unter 0,1 V; ab etwa 0,25 V (0,1 A mal 2,5 Ω) kann F22 im Betrieb auslösen",
+  "Fehlerfall prüfen: J22 − abziehen, Last einschalten; F22 löst aus, das Flachbandkabel bleibt kalt",
+  "Pegel an X21 bei ausgelöster F22 bewerten: Die Signalleitungen sehen bis etwa 12 V gegen den Knoten, begrenzt durch R34, R35, R38, R40 und die 330 Ω der Knotenplatine (Abschätzung: einige mA je Leitung, zu belegen)"
+ ],
+ "bauteile": [
+  {
+   "id": "C23",
+   "typ": "Kondensator",
+   "wert": "470 µF"
+  },
+  {
+   "id": "K21",
+   "typ": "Relais",
+   "wert": "Hella 4RA 933 791-061, Schließer 12 V / 40 A, Spule 86,1 Ω gemessen (Datenblatt 85 bis 95 Ω), zieht bei 8 V an"
+  },
+  {
+   "id": "D21",
+   "typ": "Diode",
+   "wert": "1N4007"
+  },
+  {
+   "id": "Q25",
+   "typ": "NPN-Transistor",
+   "wert": "BC337"
+  },
+  {
+   "id": "R38",
+   "typ": "Widerstand",
+   "wert": "100 Ω"
+  },
+  {
+   "id": "R31",
+   "typ": "Widerstand",
+   "wert": "4,7 kΩ"
+  },
+  {
+   "id": "R29",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "R34",
+   "typ": "Widerstand",
+   "wert": "1 kΩ"
+  },
+  {
+   "id": "Q26",
+   "typ": "NPN-Transistor",
+   "wert": "BC337"
+  },
+  {
+   "id": "R36",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "R30",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "R35",
+   "typ": "Widerstand",
+   "wert": "1 kΩ"
+  },
+  {
+   "id": "Q27",
+   "typ": "NPN-Transistor",
+   "wert": "BC337"
+  },
+  {
+   "id": "R37",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "R40",
+   "typ": "Widerstand",
+   "wert": "1 kΩ"
+  },
+  {
+   "id": "R39",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "F22",
+   "typ": "Rückstellende Sicherung (PTC)",
+   "wert": "Haltestrom 0,1 A, Auslösestrom 0,2 A, mind. 30 V, z. B. Bourns MF-R010; in der Bezugsader X21 Pin 9 (Vorschlag)"
+  },
+  {
+   "id": "U21",
+   "typ": "MOSFET-Treiber",
+   "wert": "TC4428, DIP-8"
+  },
+  {
+   "id": "C21",
+   "typ": "Kondensator",
+   "wert": "100 nF"
+  },
+  {
+   "id": "R21",
+   "typ": "Widerstand",
+   "wert": "33 Ω"
+  },
+  {
+   "id": "R25",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "Q21",
+   "typ": "P-Kanal-MOSFET",
+   "wert": "IRF4905"
+  },
+  {
+   "id": "R22",
+   "typ": "Widerstand",
+   "wert": "33 Ω"
+  },
+  {
+   "id": "R26",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "Q22",
+   "typ": "N-Kanal-MOSFET",
+   "wert": "IRLZ44N"
+  },
+  {
+   "id": "U22",
+   "typ": "MOSFET-Treiber",
+   "wert": "TC4428, DIP-8"
+  },
+  {
+   "id": "C22",
+   "typ": "Kondensator",
+   "wert": "100 nF"
+  },
+  {
+   "id": "R23",
+   "typ": "Widerstand",
+   "wert": "33 Ω"
+  },
+  {
+   "id": "R27",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "Q23",
+   "typ": "P-Kanal-MOSFET",
+   "wert": "IRF4905"
+  },
+  {
+   "id": "R24",
+   "typ": "Widerstand",
+   "wert": "33 Ω"
+  },
+  {
+   "id": "R28",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "Q24",
+   "typ": "N-Kanal-MOSFET",
+   "wert": "IRLZ44N"
+  },
+  {
+   "id": "D22",
+   "typ": "Schottky-Diode",
+   "wert": "1N5819, in Reihe am LED-Streifen: Anode an J23-A, Kathode an Streifen +"
+  },
+  {
+   "id": "R32",
+   "typ": "Widerstand",
+   "wert": "56 kΩ"
+  },
+  {
+   "id": "R33",
+   "typ": "Widerstand",
+   "wert": "15 kΩ"
+  },
+  {
+   "id": "C24",
+   "typ": "Kondensator",
+   "wert": "100 nF"
+  },
+  {
+   "id": "Q28",
+   "typ": "NPN-Transistor",
+   "wert": "BC337"
+  }
+ ]
+}</metadata>
+<style>
+  .bg{fill:#F2F6FA} .karte{fill:#FFFFFF;stroke:#C9D5E2;stroke-width:1.5} .block{fill:none;stroke:#5C6E82;stroke-width:1.5;stroke-dasharray:6 5}
+  .stk{fill:#F2F6FA;stroke:#C9D5E2;stroke-width:1.5} .relais{fill:none;stroke:#5C6E82;stroke-width:1.5;stroke-dasharray:10 4 2 4}
+  .d{fill:none;stroke:#1A2430;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .d.plus{stroke:#C21E3C} .d.gnd{stroke:#5C6E82} .d.a{stroke:#C25E0F} .d.b{stroke:#0B8A3E} .d.sig{stroke:#007A99}
+  .d.ext{stroke:#5C6E82;stroke-dasharray:7 6} .d.pl{stroke-width:3.2} .d.dd{stroke:#5C6E82;stroke-width:1.6} .d.fein{stroke-width:1.2}
+  .d.mech{stroke:#5C6E82;stroke-width:1.6;stroke-dasharray:4 4}
+  .k{fill:#FFFFFF;stroke:#1A2430;stroke-width:2.6;stroke-linejoin:round} .k.a{stroke:#C25E0F} .k.b{stroke:#0B8A3E} .k.plus{stroke:#C21E3C} .k.gnd{stroke:#5C6E82}
+  .k.ext{stroke:#5C6E82;stroke-dasharray:7 6}
+  .kd{fill:#FFFFFF;stroke:#5C6E82;stroke-width:1.6;stroke-linejoin:round} .ic{fill:#F2F6FA;stroke:#1A2430;stroke-width:2.6}
+  .p{fill:#1A2430} .p.plus{fill:#C21E3C} .p.gnd{fill:#5C6E82} .p.a{fill:#C25E0F} .p.b{fill:#0B8A3E} .p.sig{fill:#007A99} .pf{fill:#1A2430}
+  .f{stroke:none} .f.sig{fill:#007A99} .f.plus{fill:#C21E3C} .marke{fill:#007A99}
+  text{font-family:'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace;fill:#1A2430}
+  .kl{font-size:12px} .bz{font-size:14px;font-weight:700} .wt{font-size:14px;fill:#5C6E82} .pn{font-size:13px} .nr{font-size:11px;fill:#5C6E82}
+  .fl{font-size:14px;font-weight:700;fill:#FFFFFF} .tm{font-size:20px;font-weight:700} .tm.a{fill:#C25E0F} .tm.b{fill:#0B8A3E} .tm.plus{fill:#C21E3C} .tm.gnd{fill:#5C6E82}
+  .kick{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:15px;font-weight:700;letter-spacing:1.6px;fill:#5C6E82}
+  .h1{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:46px;font-weight:700;fill:#0B131E} .h2{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:21px;font-weight:700;fill:#007A99;letter-spacing:1px}
+  .sub{font-family:'DejaVu Sans', Arial, sans-serif;font-size:21px;fill:#5C6E82} .tx{font-family:'DejaVu Sans', Arial, sans-serif;font-size:15px} .txm{font-family:'DejaVu Sans', Arial, sans-serif;font-size:14px;fill:#5C6E82}
+  .icn{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:24px;font-weight:700;fill:#0B131E} .icn.klein{font-size:18px} .th{font-size:14px;font-weight:700;fill:#5C6E82} .td{font-size:15px}
+  .rail{font-size:17px;font-weight:700} .rail.plus{fill:#C21E3C} .rail.gnd{fill:#5C6E82}
+</style>
+<rect class="bg" x="0" y="0" width="1920" height="1580" />
+<g id="kopf">
+<rect class="marke" x="64" y="38" width="46" height="5" rx="2.5" />
+<text class="kick" x="124" y="47">SCHALTPLAN · ENTWURF</text>
+<text class="h1" x="64" y="106">CAN-Lernprüfstand · Aktorplatine</text>
+<text class="sub" x="64" y="142">H-Brücke aus zwei IRF4905 und zwei IRLZ44N · Treiber TC4428 · Relais K21 als Schließer für die H4</text>
+<rect class="karte" x="1548" y="46" width="324" height="78" rx="14" />
+<text class="kick" x="1710" y="79" text-anchor="middle">ENTWURF · NICHT FREIGEGEBEN</text>
+<text class="txm" x="1710" y="105" text-anchor="middle">Typen und Werte sind Annahmen</text>
+</g>
+<rect class="karte" x="48" y="168" width="1824" height="832" rx="18" />
+<g id="schaltung">
+<g id="versorgung-relais">
+<text class="kick" x="72" y="208">VERSORGUNG · RELAIS FÜR DIE H4</text>
+<circle class="k plus" cx="88" cy="260" r="7.5" />
+<text class="tm plus" x="88" y="287" text-anchor="middle">J22 +</text>
+<text class="txm" x="150" y="246" text-anchor="middle">P_LOAD</text>
+<path id="n-plus-schiene" class="d plus" d="M95.5 260 L1750 260" />
+<circle class="p plus" cx="200" cy="260" r="4.6" />
+<circle class="p plus" cx="262" cy="260" r="4.6" />
+<circle class="p plus" cx="384" cy="260" r="4.6" />
+<circle class="p plus" cx="474" cy="260" r="4.6" />
+<text class="rail plus" x="232" y="244">30 · +12 V</text>
+<g id="C23" class="bt" data-typ="Kondensator" data-wert="470 µF">
+<path class="d " d="M200 260 L200 297" />
+<path class="d " d="M200 307 L200 342" />
+<path class="d pl" d="M185 297 L215 297 M185 307 L215 307" />
+<text class="wt" x="224" y="293" text-anchor="middle">+</text>
+<text class="bz" x="178" y="300" text-anchor="end">C23</text>
+<text class="wt" x="178" y="317" text-anchor="end">470 µF</text>
+</g>
+<path class="d gnd" d="M188 342 L212 342 M192 348 L208 348 M196 354 L204 354" />
+<circle class="k gnd" cx="88" cy="525" r="7.5" />
+<text class="tm gnd" x="88" y="507" text-anchor="middle">J22 −</text>
+<path id="n-31" class="d gnd" d="M95.5 525 L575 525 L575 531" />
+<path class="d gnd" d="M563 531 L587 531 M567 537 L583 537 M571 543 L579 543" />
+<text class="rail gnd" x="590" y="515" text-anchor="end">31 · GND</text>
+<g id="K21" class="bt" data-typ="Relais" data-wert="Hella 4RA 933 791-061, Schließer 12 V / 40 A, Spule 86,1 Ω gemessen (Datenblatt 85 bis 95 Ω), zieht bei 8 V an">
+<rect class="relais" x="348" y="300" width="170" height="104" rx="4" />
+<text class="bz" x="526" y="334">K21</text>
+<text class="wt" x="526" y="351">Hella 4RA 933 791-061</text>
+<text class="wt" x="526" y="368">12 V / 40 A</text>
+<text class="wt" x="526" y="385">Spule 86,1 Ω</text>
+<path class="d plus" d="M384 260 L384 337" />
+<rect class="k" x="356" y="337" width="56" height="30" />
+<path class="d " d="M364 363 L404 341" />
+<path class="d " d="M384 367 L384 404" />
+<path class="d plus" d="M474 260 L474 334" />
+<path class="d plus" d="M474 372 L460 336" />
+<path class="d plus" d="M474 372 L474 404" />
+<path class="d mech" d="M412 352 L466 352" />
+<text class="kl" x="390" y="292">86 (1)</text>
+<text class="kl" x="480" y="292">30 (3)</text>
+<text class="kl" x="390" y="418">85 (2)</text>
+<text class="kl" x="480" y="418">87 (5)</text>
+</g>
+<path id="n-87" class="d plus" d="M474 404 L474 438.5" />
+<circle class="k plus" cx="474" cy="446" r="7.5" />
+<text class="tm plus" x="474" y="428" text-anchor="middle" />
+<text class="tm plus" x="494" y="453">87 · J24</text>
+<g id="last-H4">
+<path class="d ext" d="M474 453.5 L474 469" />
+<path class="d ext" d="M474 499 L474 525" />
+<circle class="k ext" cx="474" cy="484" r="15" />
+<path class="d dd" d="M463.4 473.4 L484.6 494.6 M463.4 494.6 L484.6 473.4" />
+<text class="txm" x="496" y="489">H4, 55 W</text>
+</g>
+<circle class="p gnd" cx="474" cy="525" r="4.6" />
+<path id="n-85" class="d " d="M384 404 L384 436" />
+<circle class="p " cx="384" cy="428" r="4.6" />
+<g id="D21" class="bt" data-typ="Diode" data-wert="1N4007">
+<path class="d " d="M262 428 L262 355" />
+<path class="d " d="M262 333 L262 260" />
+<path class="k" d="M251 355 L273 355 L262 333 Z" />
+<path class="d pl" d="M251 333 L273 333" />
+<text class="bz" x="282" y="342">D21</text>
+<text class="wt" x="282" y="359">1N4007</text>
+</g>
+<path class="d plus" d="M262 260 L262 333" />
+<path class="d " d="M262 428 L384 428" />
+<g id="Q25" class="bt" data-typ="NPN-Transistor" data-wert="BC337">
+<path class="d sig" d="M344 461 L370 461" />
+<path class="d pl" d="M370 447 L370 475" />
+<path class="d " d="M370 455 L384 443 L384 436" />
+<path class="d " d="M370 467 L384 479 L384 486" />
+<path class="pf" d="M383 478.1 L373.6 475.3 L378.8 469.3 Z" />
+<text class="bz" x="402" y="459">Q25</text>
+<text class="wt" x="402" y="476">BC337</text>
+</g>
+<path class="d gnd" d="M384 486 L384 525" />
+<circle class="p gnd" cx="384" cy="525" r="4.6" />
+<path class="f sig" d="M96 448 L165.6 448 L177.6 461 L165.6 474 L96 474 Z" />
+<text class="fl" x="132.8" y="466" text-anchor="middle">RELAIS</text>
+<g id="R38" class="bt" data-typ="Widerstand" data-wert="100 Ω">
+<path class="d sig" d="M177.6 461 L185 461" />
+<path class="d sig" d="M245 461 L300 461" />
+<rect class="k" x="185" y="450" width="60" height="22" />
+<text class="bz" x="215" y="442" text-anchor="middle">R38 · 100 Ω</text>
+</g>
+<circle class="p sig" cx="300" cy="461" r="4.6" />
+<path class="d sig" d="M300 461 L344 461" />
+<g id="R31" class="bt" data-typ="Widerstand" data-wert="4,7 kΩ">
+<path class="d " d="M300 461 L300 468" />
+<path class="d " d="M300 518 L300 525" />
+<rect class="k" x="289" y="468" width="22" height="50" />
+<text class="bz" x="282" y="491" text-anchor="end">R31</text>
+<text class="wt" x="282" y="508" text-anchor="end">4,7 kΩ</text>
+</g>
+<circle class="p gnd" cx="300" cy="525" r="4.6" />
+</g>
+<g id="stecker-X21-verriegelung">
+<text class="kick" x="72" y="566">X21 · 2×5 WIE J5 · 1, 2, 7, 8 FREI · VERRIEGELUNG</text>
+<rect class="stk" x="80" y="590" width="96" height="388" rx="8" />
+<text class="bz" x="92" y="623">3</text>
+<text class="pn" x="124" y="623">D4</text>
+<path class="d gnd fein" d="M176 618 L181.5 618" />
+<circle class="k" cx="188" cy="618" r="6.5" />
+<path class="d sig" d="M194.5 618 L226 618" />
+<circle class="p sig" cx="226" cy="618" r="4.6" />
+<g id="R29" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d " d="M226 618 L226 635" />
+<path class="d " d="M226 685 L226 696" />
+<rect class="k" x="215" y="635" width="22" height="50" />
+<text class="bz" x="244" y="658">R29</text>
+<text class="wt" x="244" y="675">10 kΩ</text>
+</g>
+<path class="d gnd" d="M214 696 L238 696 M218 702 L234 702 M222 708 L230 708" />
+<g id="R34" class="bt" data-typ="Widerstand" data-wert="1 kΩ">
+<path class="d sig" d="M226 618 L300 618" />
+<path class="d sig" d="M360 618 L470 618" />
+<rect class="k" x="300" y="607" width="60" height="22" />
+<text class="bz" x="330" y="599" text-anchor="middle">R34 · 1 kΩ</text>
+</g>
+<circle class="p sig" cx="470" cy="618" r="4.6" />
+<path id="n-RE" class="d sig" d="M470 618 L540 618" />
+<path class="f sig" d="M540 605 L575.2 605 L587.2 618 L575.2 631 L540 631 Z" />
+<text class="fl" x="559.6" y="623" text-anchor="middle">RE</text>
+<path class="d " d="M470 618 L470 645" />
+<g id="Q26" class="bt" data-typ="NPN-Transistor" data-wert="BC337">
+<path class="d sig" d="M430 670 L456 670" />
+<path class="d pl" d="M456 656 L456 684" />
+<path class="d " d="M456 664 L470 652 L470 645" />
+<path class="d " d="M456 676 L470 688 L470 695" />
+<path class="pf" d="M469 687.1 L459.6 684.3 L464.8 678.3 Z" />
+<text class="bz" x="488" y="668">Q26</text>
+<text class="wt" x="488" y="685">BC337</text>
+</g>
+<path class="d gnd" d="M470 695 L470 701" />
+<path class="d gnd" d="M458 701 L482 701 M462 707 L478 707 M466 713 L474 713" />
+<path class="f sig" d="M300.8 657 L336 657 L348 670 L336 683 L300.8 683 Z" />
+<text class="fl" x="320.4" y="675" text-anchor="middle">D5</text>
+<g id="R36" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d sig" d="M348 670 L356 670" />
+<path class="d sig" d="M416 670 L430 670" />
+<rect class="k" x="356" y="659" width="60" height="22" />
+<text class="bz" x="386" y="651" text-anchor="middle">R36 · 10 kΩ</text>
+</g>
+<text class="bz" x="92" y="753">4</text>
+<text class="pn" x="124" y="753">D5</text>
+<path class="d gnd fein" d="M176 748 L181.5 748" />
+<circle class="k" cx="188" cy="748" r="6.5" />
+<path class="d sig" d="M194.5 748 L226 748" />
+<circle class="p sig" cx="226" cy="748" r="4.6" />
+<g id="R30" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d " d="M226 748 L226 765" />
+<path class="d " d="M226 815 L226 826" />
+<rect class="k" x="215" y="765" width="22" height="50" />
+<text class="bz" x="244" y="788">R30</text>
+<text class="wt" x="244" y="805">10 kΩ</text>
+</g>
+<path class="d gnd" d="M214 826 L238 826 M218 832 L234 832 M222 838 L230 838" />
+<g id="R35" class="bt" data-typ="Widerstand" data-wert="1 kΩ">
+<path class="d sig" d="M226 748 L300 748" />
+<path class="d sig" d="M360 748 L470 748" />
+<rect class="k" x="300" y="737" width="60" height="22" />
+<text class="bz" x="330" y="729" text-anchor="middle">R35 · 1 kΩ</text>
+</g>
+<circle class="p sig" cx="470" cy="748" r="4.6" />
+<path id="n-LI" class="d sig" d="M470 748 L540 748" />
+<path class="f sig" d="M540 735 L575.2 735 L587.2 748 L575.2 761 L540 761 Z" />
+<text class="fl" x="559.6" y="753" text-anchor="middle">LI</text>
+<path class="d " d="M470 748 L470 775" />
+<g id="Q27" class="bt" data-typ="NPN-Transistor" data-wert="BC337">
+<path class="d sig" d="M430 800 L456 800" />
+<path class="d pl" d="M456 786 L456 814" />
+<path class="d " d="M456 794 L470 782 L470 775" />
+<path class="d " d="M456 806 L470 818 L470 825" />
+<path class="pf" d="M469 817.1 L459.6 814.3 L464.8 808.3 Z" />
+<text class="bz" x="488" y="798">Q27</text>
+<text class="wt" x="488" y="815">BC337</text>
+</g>
+<path class="d gnd" d="M470 825 L470 831" />
+<path class="d gnd" d="M458 831 L482 831 M462 837 L478 837 M466 843 L474 843" />
+<path class="f sig" d="M300.8 787 L336 787 L348 800 L336 813 L300.8 813 Z" />
+<text class="fl" x="320.4" y="805" text-anchor="middle">D4</text>
+<g id="R37" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d sig" d="M348 800 L356 800" />
+<path class="d sig" d="M416 800 L430 800" />
+<rect class="k" x="356" y="789" width="60" height="22" />
+<text class="bz" x="386" y="781" text-anchor="middle">R37 · 10 kΩ</text>
+</g>
+<text class="bz" x="92" y="877">5</text>
+<text class="pn" x="124" y="877">D6</text>
+<path class="d gnd fein" d="M176 872 L181.5 872" />
+<circle class="k" cx="188" cy="872" r="6.5" />
+<g id="R40" class="bt" data-typ="Widerstand" data-wert="1 kΩ">
+<path class="d sig" d="M194.5 872 L232 872" />
+<path class="d sig" d="M292 872 L320 872" />
+<rect class="k" x="232" y="861" width="60" height="22" />
+<text class="bz" x="262" y="853" text-anchor="middle">R40 · 1 kΩ</text>
+</g>
+<circle class="p sig" cx="320" cy="872" r="4.6" />
+<path class="d sig" d="M320 872 L340 872" />
+<path class="f sig" d="M340 872 L352 859 L404.4 859 L404.4 885 L352 885 Z" />
+<text class="fl" x="376.2" y="877" text-anchor="middle">RÜCK</text>
+<text class="bz" x="92" y="907">6</text>
+<text class="pn" x="124" y="907">D7</text>
+<path class="d gnd fein" d="M176 902 L181.5 902" />
+<circle class="k" cx="188" cy="902" r="6.5" />
+<path class="d sig" d="M194.5 902 L208 902" />
+<path class="f sig" d="M208 889 L277.6 889 L289.6 902 L277.6 915 L208 915 Z" />
+<text class="fl" x="244.8" y="907" text-anchor="middle">RELAIS</text>
+<text class="bz" x="92" y="937">10</text>
+<text class="pn" x="124" y="937">3V3</text>
+<path class="d gnd fein" d="M176 932 L181.5 932" />
+<circle class="k" cx="188" cy="932" r="6.5" />
+<path id="n-3V3" class="d " d="M194.5 932 L320 932" />
+<g id="R39" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d " d="M320 872 L320 877" />
+<path class="d " d="M320 927 L320 932" />
+<rect class="k" x="309" y="877" width="22" height="50" />
+<text class="bz" x="338" y="900">R39</text>
+<text class="wt" x="338" y="917">10 kΩ</text>
+</g>
+<text class="bz" x="92" y="967">9</text>
+<text class="pn" x="124" y="967">GND</text>
+<path class="d gnd fein" d="M176 962 L181.5 962" />
+<circle class="k" cx="188" cy="962" r="6.5" />
+<g id="F22" class="bt" data-typ="Rückstellende Sicherung (PTC)" data-wert="Haltestrom 0,1 A, Auslösestrom 0,2 A, mind. 30 V, z. B. Bourns MF-R010; in der Bezugsader X21 Pin 9 (Vorschlag)">
+<path class="d gnd" d="M194.5 962 L232 962" />
+<path class="d gnd" d="M292 962 L344 962" />
+<rect class="k" x="232" y="951" width="60" height="22" />
+<path class="d fein" d="M239 977 L249 977 L277 947" />
+<text class="bz" x="262" y="994" text-anchor="middle">F22 · PTC 0,1 A</text>
+</g>
+<path class="d gnd" d="M344 962 L344 968" />
+<path class="d gnd" d="M332 968 L356 968 M336 974 L352 974 M340 980 L348 980" />
+<text class="txm" x="366" y="967">Bezug · kein Laststrom</text>
+</g>
+<g id="halbbruecke-A">
+<text class="h2" x="730" y="222">HALBBRÜCKE A</text>
+<g id="U21" class="bt" data-typ="MOSFET-Treiber" data-wert="TC4428, DIP-8">
+<rect class="ic" x="730" y="330" width="120" height="460" rx="8" />
+<text class="icn" x="790" y="552" text-anchor="middle">TC4428</text>
+<text class="bz" x="790" y="576" text-anchor="middle">U21</text>
+<text class="nr" x="790" y="600" text-anchor="middle">Pin 1, 8 frei</text>
+<text class="pn" x="740" y="415">IN A</text>
+<text class="nr" x="722" y="402" text-anchor="end">2</text>
+<text class="pn" x="740" y="715">IN B</text>
+<text class="nr" x="722" y="702" text-anchor="end">4</text>
+<text class="pn" x="840" y="415" text-anchor="end">OUT A</text>
+<text class="nr" x="864" y="427">7</text>
+<text class="pn" x="840" y="715" text-anchor="end">OUT B</text>
+<text class="nr" x="864" y="727">5</text>
+<text class="pn" x="790" y="352" text-anchor="middle">VDD</text>
+<text class="nr" x="798" y="322">6</text>
+<text class="pn" x="790" y="780" text-anchor="middle">GND</text>
+<text class="nr" x="798" y="808">3</text>
+</g>
+<path class="d plus" d="M790 330 L790 260" />
+<circle class="p plus" cx="790" cy="260" r="4.6" />
+<circle class="p plus" cx="710" cy="260" r="4.6" />
+<g id="C21" class="bt" data-typ="Kondensator" data-wert="100 nF">
+<path class="d " d="M710 260 L710 291" />
+<path class="d " d="M710 301 L710 330" />
+<path class="d pl" d="M695 291 L725 291 M695 301 L725 301" />
+<text class="bz" x="688" y="294" text-anchor="end">C21</text>
+<text class="wt" x="688" y="311" text-anchor="end">100 nF</text>
+</g>
+<path class="d gnd" d="M698 330 L722 330 M702 336 L718 336 M706 342 L714 342" />
+<path class="d gnd" d="M790 790 L790 840" />
+<path class="f sig" d="M660.8 397 L696 397 L708 410 L696 423 L660.8 423 Z" />
+<text class="fl" x="680.4" y="415" text-anchor="middle">RE</text>
+<path class="d sig" d="M708 410 L730 410" />
+<path class="f sig" d="M660.8 697 L696 697 L708 710 L696 723 L660.8 723 Z" />
+<text class="fl" x="680.4" y="715" text-anchor="middle">LI</text>
+<path class="d sig" d="M708 710 L730 710" />
+<circle class="k" cx="855" cy="410" r="5" />
+<path id="n-G-Q21" class="d " d="M860 410 L880 410" />
+<g id="R21" class="bt" data-typ="Widerstand" data-wert="33 Ω">
+<path class="d " d="M940 410 L960 410" />
+<rect class="k" x="880" y="399" width="60" height="22" />
+<text class="bz" x="910" y="391" text-anchor="middle">R21 · 33 Ω</text>
+</g>
+<circle class="p " cx="960" cy="410" r="4.6" />
+<path class="d " d="M960 410 L982 410" />
+<g id="R25" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d " d="M960 260 L960 310" />
+<path class="d " d="M960 360 L960 410" />
+<rect class="k" x="949" y="310" width="22" height="50" />
+<text class="bz" x="978" y="333">R25</text>
+<text class="wt" x="978" y="350">10 kΩ</text>
+</g>
+<circle class="p plus" cx="960" cy="260" r="4.6" />
+<g id="Q21" class="bt" data-typ="P-Kanal-MOSFET" data-wert="IRF4905">
+<path class="d " d="M982 410 L1012 410" />
+<path class="d pl" d="M1012 388 L1012 432 M1020 384 L1020 396 M1020 404 L1020 416 M1020 424 L1020 436" />
+<path class="d " d="M1020 390 L1042 390 L1042 360" />
+<path class="d " d="M1020 430 L1042 430 L1042 460" />
+<path class="d " d="M1020 410 L1042 410 L1042 390" />
+<path class="pf" d="M1034 410 L1024 405 L1024 415 Z" />
+<path class="d dd" d="M1042 372 L1064 372 L1064 403 M1064 417 L1064 448 L1042 448 M1057 403 L1071 403" />
+<path class="kd" d="M1057 417 L1071 417 L1064 403 Z" />
+<text class="bz" x="1082" y="406">Q21</text>
+<text class="wt" x="1082" y="423">IRF4905</text>
+</g>
+<path class="d plus" d="M1042 360 L1042 260" />
+<circle class="p plus" cx="1042" cy="260" r="4.6" />
+<path id="n-G-Q22" class="d " d="M850 710 L880 710" />
+<g id="R22" class="bt" data-typ="Widerstand" data-wert="33 Ω">
+<path class="d " d="M940 710 L960 710" />
+<rect class="k" x="880" y="699" width="60" height="22" />
+<text class="bz" x="910" y="691" text-anchor="middle">R22 · 33 Ω</text>
+</g>
+<circle class="p " cx="960" cy="710" r="4.6" />
+<path class="d " d="M960 710 L982 710" />
+<g id="R26" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d " d="M960 710 L960 750" />
+<path class="d " d="M960 800 L960 840" />
+<rect class="k" x="949" y="750" width="22" height="50" />
+<text class="bz" x="978" y="773">R26</text>
+<text class="wt" x="978" y="790">10 kΩ</text>
+</g>
+<g id="Q22" class="bt" data-typ="N-Kanal-MOSFET" data-wert="IRLZ44N">
+<path class="d " d="M982 710 L1012 710" />
+<path class="d pl" d="M1012 688 L1012 732 M1020 684 L1020 696 M1020 704 L1020 716 M1020 724 L1020 736" />
+<path class="d " d="M1020 690 L1042 690 L1042 660" />
+<path class="d " d="M1020 730 L1042 730 L1042 760" />
+<path class="d " d="M1020 710 L1042 710 L1042 730" />
+<path class="pf" d="M1023 710 L1033 705 L1033 715 Z" />
+<path class="d dd" d="M1042 672 L1064 672 L1064 703 M1064 717 L1064 748 L1042 748 M1057 703 L1071 703" />
+<path class="kd" d="M1057 717 L1071 717 L1064 703 Z" />
+<text class="bz" x="1082" y="706">Q22</text>
+<text class="wt" x="1082" y="723">IRLZ44N</text>
+</g>
+<path class="d gnd" d="M1042 760 L1042 840" />
+<path class="d a" d="M1042 460 L1042 660" />
+<circle class="p a" cx="1042" cy="560" r="4.6" />
+<path id="n-Ausgang-A" class="d a" d="M1042 560 L1180 560" />
+<circle class="k a" cx="1180" cy="560" r="7.5" />
+<text class="tm a" x="1180" y="542" text-anchor="middle">A</text>
+</g>
+<g id="halbbruecke-B">
+<text class="h2" x="1730" y="222" text-anchor="end">HALBBRÜCKE B</text>
+<g id="U22" class="bt" data-typ="MOSFET-Treiber" data-wert="TC4428, DIP-8">
+<rect class="ic" x="1610" y="330" width="120" height="460" rx="8" />
+<text class="icn" x="1670" y="552" text-anchor="middle">TC4428</text>
+<text class="bz" x="1670" y="576" text-anchor="middle">U22</text>
+<text class="nr" x="1670" y="600" text-anchor="middle">Pin 1, 8 frei</text>
+<text class="pn" x="1720" y="415" text-anchor="end">IN A</text>
+<text class="nr" x="1738" y="402">2</text>
+<text class="pn" x="1720" y="715" text-anchor="end">IN B</text>
+<text class="nr" x="1738" y="702">4</text>
+<text class="pn" x="1620" y="415">OUT A</text>
+<text class="nr" x="1596" y="427" text-anchor="end">7</text>
+<text class="pn" x="1620" y="715">OUT B</text>
+<text class="nr" x="1596" y="727" text-anchor="end">5</text>
+<text class="pn" x="1670" y="352" text-anchor="middle">VDD</text>
+<text class="nr" x="1662" y="322" text-anchor="end">6</text>
+<text class="pn" x="1670" y="780" text-anchor="middle">GND</text>
+<text class="nr" x="1662" y="808" text-anchor="end">3</text>
+</g>
+<path class="d plus" d="M1670 330 L1670 260" />
+<circle class="p plus" cx="1670" cy="260" r="4.6" />
+<g id="C22" class="bt" data-typ="Kondensator" data-wert="100 nF">
+<path class="d " d="M1750 260 L1750 291" />
+<path class="d " d="M1750 301 L1750 330" />
+<path class="d pl" d="M1735 291 L1765 291 M1735 301 L1765 301" />
+<text class="bz" x="1772" y="294">C22</text>
+<text class="wt" x="1772" y="311">100 nF</text>
+</g>
+<path class="d gnd" d="M1738 330 L1762 330 M1742 336 L1758 336 M1746 342 L1754 342" />
+<path class="d gnd" d="M1670 790 L1670 840" />
+<path class="d sig" d="M1730 410 L1752 410" />
+<path class="f sig" d="M1752 410 L1764 397 L1799.2 397 L1799.2 423 L1764 423 Z" />
+<text class="fl" x="1779.6" y="415" text-anchor="middle">LI</text>
+<path class="d sig" d="M1730 710 L1752 710" />
+<path class="f sig" d="M1752 710 L1764 697 L1799.2 697 L1799.2 723 L1764 723 Z" />
+<text class="fl" x="1779.6" y="715" text-anchor="middle">RE</text>
+<circle class="k" cx="1605" cy="410" r="5" />
+<path id="n-G-Q23" class="d " d="M1600 410 L1580 410" />
+<g id="R23" class="bt" data-typ="Widerstand" data-wert="33 Ω">
+<path class="d " d="M1500 410 L1520 410" />
+<rect class="k" x="1520" y="399" width="60" height="22" />
+<text class="bz" x="1550" y="391" text-anchor="middle">R23 · 33 Ω</text>
+</g>
+<circle class="p " cx="1500" cy="410" r="4.6" />
+<path class="d " d="M1500 410 L1478 410" />
+<g id="R27" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d " d="M1500 260 L1500 310" />
+<path class="d " d="M1500 360 L1500 410" />
+<rect class="k" x="1489" y="310" width="22" height="50" />
+<text class="bz" x="1482" y="333" text-anchor="end">R27</text>
+<text class="wt" x="1482" y="350" text-anchor="end">10 kΩ</text>
+</g>
+<circle class="p plus" cx="1500" cy="260" r="4.6" />
+<g id="Q23" class="bt" data-typ="P-Kanal-MOSFET" data-wert="IRF4905">
+<path class="d " d="M1478 410 L1448 410" />
+<path class="d pl" d="M1448 388 L1448 432 M1440 384 L1440 396 M1440 404 L1440 416 M1440 424 L1440 436" />
+<path class="d " d="M1440 390 L1418 390 L1418 360" />
+<path class="d " d="M1440 430 L1418 430 L1418 460" />
+<path class="d " d="M1440 410 L1418 410 L1418 390" />
+<path class="pf" d="M1426 410 L1436 405 L1436 415 Z" />
+<path class="d dd" d="M1418 372 L1396 372 L1396 403 M1396 417 L1396 448 L1418 448 M1389 403 L1403 403" />
+<path class="kd" d="M1389 417 L1403 417 L1396 403 Z" />
+<text class="bz" x="1378" y="406" text-anchor="end">Q23</text>
+<text class="wt" x="1378" y="423" text-anchor="end">IRF4905</text>
+</g>
+<path class="d plus" d="M1418 360 L1418 260" />
+<circle class="p plus" cx="1418" cy="260" r="4.6" />
+<path id="n-G-Q24" class="d " d="M1610 710 L1580 710" />
+<g id="R24" class="bt" data-typ="Widerstand" data-wert="33 Ω">
+<path class="d " d="M1500 710 L1520 710" />
+<rect class="k" x="1520" y="699" width="60" height="22" />
+<text class="bz" x="1550" y="691" text-anchor="middle">R24 · 33 Ω</text>
+</g>
+<circle class="p " cx="1500" cy="710" r="4.6" />
+<path class="d " d="M1500 710 L1478 710" />
+<g id="R28" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d " d="M1500 710 L1500 750" />
+<path class="d " d="M1500 800 L1500 840" />
+<rect class="k" x="1489" y="750" width="22" height="50" />
+<text class="bz" x="1482" y="773" text-anchor="end">R28</text>
+<text class="wt" x="1482" y="790" text-anchor="end">10 kΩ</text>
+</g>
+<g id="Q24" class="bt" data-typ="N-Kanal-MOSFET" data-wert="IRLZ44N">
+<path class="d " d="M1478 710 L1448 710" />
+<path class="d pl" d="M1448 688 L1448 732 M1440 684 L1440 696 M1440 704 L1440 716 M1440 724 L1440 736" />
+<path class="d " d="M1440 690 L1418 690 L1418 660" />
+<path class="d " d="M1440 730 L1418 730 L1418 760" />
+<path class="d " d="M1440 710 L1418 710 L1418 730" />
+<path class="pf" d="M1437 710 L1427 705 L1427 715 Z" />
+<path class="d dd" d="M1418 672 L1396 672 L1396 703 M1396 717 L1396 748 L1418 748 M1389 703 L1403 703" />
+<path class="kd" d="M1389 717 L1403 717 L1396 703 Z" />
+<text class="bz" x="1378" y="706" text-anchor="end">Q24</text>
+<text class="wt" x="1378" y="723" text-anchor="end">IRLZ44N</text>
+</g>
+<path class="d gnd" d="M1418 760 L1418 840" />
+<path class="d b" d="M1418 460 L1418 660" />
+<circle class="p b" cx="1418" cy="560" r="4.6" />
+<path id="n-Ausgang-B" class="d b" d="M1418 560 L1280 560" />
+<circle class="k b" cx="1280" cy="560" r="7.5" />
+<text class="tm b" x="1280" y="542" text-anchor="middle">B</text>
+</g>
+<g id="schienen">
+<text class="rail plus" x="1230" y="246" text-anchor="middle">+12 V</text>
+<path id="n-GND-schiene" class="d gnd" d="M790 840 L1670 840" />
+<circle class="p gnd" cx="960" cy="840" r="4.6" />
+<circle class="p gnd" cx="1042" cy="840" r="4.6" />
+<circle class="p gnd" cx="1160" cy="840" r="4.6" />
+<circle class="p gnd" cx="1205" cy="840" r="4.6" />
+<circle class="p gnd" cx="1300" cy="840" r="4.6" />
+<circle class="p gnd" cx="1418" cy="840" r="4.6" />
+<circle class="p gnd" cx="1500" cy="840" r="4.6" />
+<circle class="p gnd" cx="1230" cy="840" r="4.6" />
+<path class="d gnd" d="M1230 840 L1230 852" />
+<path class="d gnd" d="M1218 852 L1242 852 M1222 858 L1238 858 M1226 864 L1234 864" />
+<text class="rail gnd" x="1252" y="866">GND</text>
+</g>
+<g id="last">
+<path class="d ext" d="M1188 560 L1200 560" />
+<path class="d ext" d="M1260 560 L1272 560" />
+<circle class="k ext" cx="1230" cy="560" r="30" />
+<text class="tm gnd" x="1230" y="567" text-anchor="middle">M</text>
+<text class="bz" x="1230" y="484" text-anchor="middle">J22 bis 8 A Dauerlast · Brücke + H4</text>
+<text class="txm" x="1230" y="506" text-anchor="middle">J23: Motor, LED-Streifen über D22 oder 21-W-Lampe</text>
+<g id="D22" class="bt" data-typ="Schottky-Diode" data-wert="1N5819, in Reihe am LED-Streifen: Anode an J23-A, Kathode an Streifen +">
+</g>
+</g>
+<g id="ruecklesung">
+<circle class="p a" cx="1160" cy="560" r="4.6" />
+<g id="R32" class="bt" data-typ="Widerstand" data-wert="56 kΩ">
+<path class="d sig" d="M1160 560 L1160 585" />
+<path class="d sig" d="M1160 635 L1160 660" />
+<rect class="k" x="1149" y="585" width="22" height="50" />
+<text class="bz" x="1142" y="608" text-anchor="end">R32</text>
+<text class="wt" x="1142" y="625" text-anchor="end">56 kΩ</text>
+</g>
+<circle class="p sig" cx="1160" cy="660" r="4.6" />
+<g id="R33" class="bt" data-typ="Widerstand" data-wert="15 kΩ">
+<path class="d sig" d="M1160 660 L1160 725" />
+<path class="d sig" d="M1160 775 L1160 840" />
+<rect class="k" x="1149" y="725" width="22" height="50" />
+<text class="bz" x="1142" y="748" text-anchor="end">R33</text>
+<text class="wt" x="1142" y="765" text-anchor="end">15 kΩ</text>
+</g>
+<path id="n-Q28-Basis" class="d sig" d="M1160 660 L1260 660" />
+<circle class="p sig" cx="1205" cy="660" r="4.6" />
+<g id="C24" class="bt" data-typ="Kondensator" data-wert="100 nF">
+<path class="d sig" d="M1205 660 L1205 745" />
+<path class="d sig" d="M1205 755 L1205 840" />
+<path class="d pl" d="M1190 745 L1220 745 M1190 755 L1220 755" />
+<text class="bz" x="1227" y="748">C24</text>
+<text class="wt" x="1227" y="765">100 nF</text>
+</g>
+<g id="Q28" class="bt" data-typ="NPN-Transistor" data-wert="BC337">
+<path class="d sig" d="M1260 660 L1286 660" />
+<path class="d pl" d="M1286 646 L1286 674" />
+<path class="d " d="M1286 654 L1300 642 L1300 635" />
+<path class="d " d="M1286 666 L1300 678 L1300 685" />
+<path class="pf" d="M1299 677.1 L1289.6 674.3 L1294.8 668.3 Z" />
+<text class="bz" x="1318" y="658">Q28</text>
+<text class="wt" x="1318" y="675">BC337</text>
+</g>
+<path class="d gnd" d="M1300 685 L1300 840" />
+<path id="n-RUECK" class="d sig" d="M1300 635 L1300 620 L1320 620" />
+<path class="f sig" d="M1320 607 L1372.4 607 L1384.4 620 L1372.4 633 L1320 633 Z" />
+<text class="fl" x="1348.2" y="625" text-anchor="middle">RÜCK</text>
+</g>
+<g id="legende">
+<path class="d plus" d="M640 950 L676 950" />
+<text class="txm" x="686" y="955">+12 V · Klemme 30</text>
+<path class="d gnd" d="M860 950 L896 950" />
+<text class="txm" x="906" y="955">GND · Klemme 31</text>
+<path class="d a" d="M1070 950 L1106 950" />
+<text class="txm" x="1116" y="955">Ausgang A</text>
+<path class="d b" d="M1230 950 L1266 950" />
+<text class="txm" x="1276" y="955">Ausgang B</text>
+<path class="d sig" d="M1390 950 L1426 950" />
+<text class="txm" x="1436" y="955">Steuersignal</text>
+</g>
+</g>
+<rect class="karte" x="48" y="1016" width="592" height="238" rx="18" />
+<g id="lasten">
+<text class="h2" x="76" y="1052">LASTEN</text>
+<text class="th" x="76" y="1084">Last</text>
+<text class="th" x="300" y="1084">Anschluss</text>
+<text class="th" x="456" y="1084">Signal</text>
+<path class="d gnd fein" d="M76 1093 L612 1093" />
+<text class="td" x="76" y="1116">Motor 2619 S 012 SR</text>
+<text class="td" x="300" y="1116">J23: A und B</text>
+<text class="td" x="456" y="1116">RECHTS/LINKS, PWM</text>
+<text class="td" x="76" y="1141">LED-Streifen über D22</text>
+<text class="td" x="300" y="1141">J23: A + und B −</text>
+<text class="td" x="456" y="1141">RECHTS, PWM</text>
+<text class="td" x="76" y="1166">Lampe 21 W</text>
+<text class="td" x="300" y="1166">J23: A und B</text>
+<text class="td" x="456" y="1166">RECHTS, PWM</text>
+<text class="td" x="76" y="1191">H4, 55 W</text>
+<text class="td" x="300" y="1191">J24: 87, Masse</text>
+<text class="td" x="456" y="1191">RELAIS</text>
+<text class="txm" x="76" y="1218">An J23 nur eine Last. D22 1N5819 sperrt den Streifen bei LINKS.</text>
+<text class="txm" x="76" y="1238">J22 höchstens 8 A, mit U14 voll nur 6,7 A: Brücke 3,4 bzw. 2,1 A.</text>
+</g>
+<rect class="karte" x="656" y="1016" width="560" height="238" rx="18" />
+<g id="zustaende">
+<text class="h2" x="684" y="1052">ZUSTÄNDE DER BRÜCKE</text>
+<text class="th" x="684" y="1084">RECHTS</text>
+<text class="th" x="764" y="1084">LINKS</text>
+<text class="th" x="834" y="1084">Ausgang A</text>
+<text class="th" x="944" y="1084">Ausgang B</text>
+<text class="th" x="1054" y="1084">Wirkung</text>
+<path class="d gnd fein" d="M684 1093 L1188 1093" />
+<text class="td" x="684" y="1116">0</text>
+<text class="td" x="764" y="1116">0</text>
+<text class="td" x="834" y="1116">hochohmig</text>
+<text class="td" x="944" y="1116">hochohmig</text>
+<text class="td" x="1054" y="1116">alles aus</text>
+<text class="td" x="684" y="1141">1</text>
+<text class="td" x="764" y="1141">0</text>
+<text class="td" x="834" y="1141">+12 V</text>
+<text class="td" x="944" y="1141">Masse</text>
+<text class="td" x="1054" y="1141">Rechtslauf</text>
+<text class="td" x="684" y="1166">0</text>
+<text class="td" x="764" y="1166">1</text>
+<text class="td" x="834" y="1166">Masse</text>
+<text class="td" x="944" y="1166">+12 V</text>
+<text class="td" x="1054" y="1166">Linkslauf</text>
+<text class="td" x="684" y="1191">1</text>
+<text class="td" x="764" y="1191">1</text>
+<text class="td" x="834" y="1191">hochohmig</text>
+<text class="td" x="944" y="1191">hochohmig</text>
+<text class="td" x="1054" y="1191">verriegelt: aus</text>
+<text class="txm" x="684" y="1218">PWM an RECHTS oder LINKS: 0 bis 100 %, auch Dauer-Plus.</text>
+<text class="txm" x="684" y="1238">Aus ist hochohmig: Der Motor läuft aus. Keine Bremse.</text>
+</g>
+<rect class="karte" x="1232" y="1016" width="640" height="238" rx="18" />
+<g id="hinweise">
+<text class="h2" x="1260" y="1052">HINWEISE</text>
+<rect class="marke" x="1260" y="1076" width="7" height="7" />
+<text class="tx" x="1278" y="1086">RECHTS schaltet Q21 und Q24, LINKS schaltet Q23 und Q22.</text>
+<rect class="marke" x="1260" y="1101" width="7" height="7" />
+<text class="tx" x="1278" y="1111">Q26 und Q27 verriegeln: beide Signale zugleich ergibt aus.</text>
+<rect class="marke" x="1260" y="1126" width="7" height="7" />
+<text class="tx" x="1278" y="1136">Ohne Knoten halten R29, R30 und R31 alles aus.</text>
+<rect class="marke" x="1260" y="1151" width="7" height="7" />
+<text class="tx" x="1278" y="1161">Richtungswechsel: erst aus, kurze Pause, dann umschalten.</text>
+<rect class="marke" x="1260" y="1176" width="7" height="7" />
+<text class="tx" x="1278" y="1186">TC4428: OUT A (Pin 7) invertiert, OUT B (Pin 5) nicht (Beleg).</text>
+<rect class="marke" x="1260" y="1201" width="7" height="7" />
+<text class="tx" x="1278" y="1211">K21 schaltet nur die H4. Die Brücke hängt direkt an +12 V.</text>
+<rect class="marke" x="1260" y="1226" width="7" height="7" />
+<text class="tx" x="1278" y="1236">Last nur über J22. X21 führt nur Steuerung und Daten (F22).</text>
+</g>
+<rect class="karte" x="48" y="1270" width="852" height="262" rx="18" />
+<g id="akku-bms" data-ort="außerhalb der Platine" data-plan="CAN-Lernpruefstand-Akku-BMS-Schaltplan.svg">
+<text class="h2" x="76" y="1306">VERSORGUNG · AKKU UND BMS IM EIGENEN PLAN</text>
+<rect class="ic" x="90" y="1336" width="150" height="132" rx="8" />
+<text class="icn klein" x="165" y="1394" text-anchor="middle">Akku 3S</text>
+<text class="nr" x="165" y="1416" text-anchor="middle">3 × INR18650-35E</text>
+<text class="nr" x="165" y="1432" text-anchor="middle">9,0 bis 12,6 V</text>
+<path id="n-P-plus" class="d plus" d="M240 1366 L330 1366" />
+<text class="pn" x="285" y="1356" text-anchor="middle">P+</text>
+<rect class="k plus" x="330" y="1356" width="64" height="20" />
+<path class="d plus dd" d="M330 1366 L394 1366" />
+<text class="bz" x="362" y="1348" text-anchor="middle">F21 · 10 A</text>
+<path id="n-P-plus-gesichert" class="d plus" d="M394 1366 L470 1366" />
+<rect class="block" x="470" y="1340" width="180" height="52" rx="8" />
+<text class="bz" x="560" y="1364" text-anchor="middle">Strommessung</text>
+<text class="nr" x="560" y="1382" text-anchor="middle">J41 · Shunt R43 · J42</text>
+<path class="d plus" d="M650 1366 L760.5 1366" />
+<path id="n-B-minus" class="d " d="M240 1438 L310 1438" />
+<text class="pn" x="275" y="1428" text-anchor="middle">B−</text>
+<rect class="ic" x="310" y="1412" width="280" height="52" rx="8" />
+<text class="icn klein" x="450" y="1437" text-anchor="middle">JBD SP04S010A 3S 20 A</text>
+<text class="nr" x="450" y="1455" text-anchor="middle">trennt im Minuszweig</text>
+<path id="n-P-minus" class="d gnd" d="M590 1438 L760.5 1438" />
+<text class="pn" x="675" y="1428" text-anchor="middle">P−</text>
+<circle class="k plus" cx="768" cy="1366" r="7.5" />
+<text class="tm plus" x="768" y="1348" text-anchor="middle">J22 +</text>
+<circle class="k gnd" cx="768" cy="1438" r="7.5" />
+<text class="tm gnd" x="768" y="1420" text-anchor="middle">J22 −</text>
+<text class="txm" x="788" y="1371">Klemme 30</text>
+<text class="txm" x="788" y="1443">Klemme 31</text>
+<text class="tx" x="76" y="1494">Einzelheiten: CAN-Lernpruefstand-Akku-BMS-Schaltplan.svg</text>
+<text class="txm" x="76" y="1518">Masse der Platine ist P−, nie B−. Das BMS schaltet bei 3,0 V je Zelle ab, also bei etwa 9,0 V.</text>
+</g>
+<rect class="karte" x="916" y="1270" width="956" height="262" rx="18" />
+<g id="akkuzustaende">
+<text class="h2" x="944" y="1306">PRÜFUNG BEI DREI AKKUZUSTÄNDEN</text>
+<text class="th" x="944" y="1336">Prüfpunkt</text>
+<text class="th" x="1210" y="1336">voll · 12,6 V</text>
+<text class="th" x="1425" y="1336">Nenn · 10,8 V</text>
+<text class="th" x="1640" y="1336">vor BMS-Aus · 9,0 V</text>
+<path class="d gnd fein" d="M944 1345 L1844 1345" />
+<text class="td" x="944" y="1368">Relais K21, Spule</text>
+<text class="td" x="1210" y="1368">146 mA</text>
+<text class="td" x="1425" y="1368">125 mA</text>
+<text class="td" x="1640" y="1368">105 mA, Anzug 8 V gem.</text>
+<text class="td" x="944" y="1393">Q25, Strom/Basisstrom</text>
+<text class="td" x="1210" y="1393">26</text>
+<text class="td" x="1425" y="1393">22</text>
+<text class="td" x="1640" y="1393">19</text>
+<text class="td" x="944" y="1418">TC4428, 4,5 bis 18 V</text>
+<text class="td" x="1210" y="1418">arbeitet</text>
+<text class="td" x="1425" y="1418">arbeitet</text>
+<text class="td" x="1640" y="1418">arbeitet</text>
+<text class="td" x="944" y="1443">Gates Q21 bis Q24</text>
+<text class="td" x="1210" y="1443">voll durch</text>
+<text class="td" x="1425" y="1443">voll durch</text>
+<text class="td" x="1640" y="1443">RDS(on) leicht höher</text>
+<text class="td" x="944" y="1468">Rücklesung ab 3,1 V</text>
+<text class="td" x="1210" y="1468">meldet</text>
+<text class="td" x="1425" y="1468">meldet</text>
+<text class="td" x="1640" y="1468">meldet</text>
+<text class="td" x="944" y="1493">Motor, Leerlauf</text>
+<text class="td" x="1210" y="1493">6200 min⁻¹</text>
+<text class="td" x="1425" y="1493">5300 min⁻¹</text>
+<text class="td" x="1640" y="1493">4400 min⁻¹</text>
+<text class="td" x="944" y="1518">LED-Streifen, Lampen</text>
+<text class="td" x="1210" y="1518">wie im Kfz</text>
+<text class="td" x="1425" y="1518">dunkler</text>
+<text class="td" x="1640" y="1518">deutlich dunkler</text>
+</g>
+<g id="fuss">
+<text class="txm" x="64" y="1562">Funktionsschaltbild · keine Pinlage auf der Platine · Typen und Werte bis zum Beleg in Stufe 1 Annahme</text>
+<text class="txm" x="1856" y="1562" text-anchor="end">21.11.2026 · 1920 × 1580 · SVG</text>
+</g>
+<g id="leitungsverzeichnis" transform="translate(0 1580)"><rect width="1920" height="1677" fill="white" /><text x="78" y="50" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#087379">AKTORPLATINE   /   KABELBAUM</text><text x="78" y="104" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:42px;font-weight:700;fill:#19334A">Leitungsverzeichnis</text><text x="78" y="145" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:21px;font-weight:400;fill:#19334A">Farbwahl für den Eigenbau · Linienfarben im Schaltbild zeigen die Netze · beide Aderenden gleich beschriften</text><text x="78" y="185" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21 ↔ J5 ist ein 10-poliges Flachbandkabel. Pin 1 am Dreieck ausrichten. Freie Positionen führen keine externe Funktion.</text><text x="78" y="213" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J22 + liegt hinter F21 und R43. An J23 wechselt die Polarität mit der Richtung. Für den LED-Streifen liegt D22 in Reihe mit Ausgang A.</text><text x="78" y="241" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J24 ist der eigene H4-Zweig. Klemme 87 führt geschaltetes Lastplus.</text><text x="78" y="269" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Brücke und H4 laufen über J22 + und J22 −, zusammen bis 8 A Dauerlast. Packgrenze 8 A mit U14: bei voll belastetem U14 J22 höchstens 6,7 A. F21 hat 10 A.</text><text x="78" y="297" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21 führt nur Steuerleitungen und Daten; X21/9 liegt auf der Aktorplatine über F22 (PTC 0,1 A) an Masse.</text><rect x="64" y="339" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="369" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">Akku, Ladung und Lastverteilung</text><text x="78" y="414" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="414" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="414" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="414" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="414" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="414" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="426" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="451" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Lastversorgung · gemessen</text><text x="380" y="451" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot</text><text x="585" y="451" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="451" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J42 (hinter R43)</text><text x="1090" y="451" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J22 +</text><text x="1480" y="451" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">P_LOAD</text><text x="78" y="488" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Lastrückleiter</text><text x="380" y="488" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz¹</text><text x="585" y="488" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="488" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J22 −</text><text x="1090" y="488" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Verteilung P− am U11 C−</text><text x="1480" y="488" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">0V_P</text><rect x="64" y="523" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="553" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">AKT · Flachband J5 ↔ X21</text><text x="78" y="598" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="598" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="598" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="598" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="598" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="598" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="610" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="635" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Steuerung · PWM</text><text x="380" y="635" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="635" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="635" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/3</text><text x="1090" y="635" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/3</text><text x="1480" y="635" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · RECHTS</text><text x="78" y="672" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Steuerung · PWM</text><text x="380" y="672" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="672" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="672" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/4</text><text x="1090" y="672" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/4</text><text x="1480" y="672" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · LINKS</text><rect x="64" y="684" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="709" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückmeldung</text><text x="380" y="709" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="709" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="709" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/5</text><text x="1090" y="709" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/5</text><text x="1480" y="709" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · RÜCK</text><text x="78" y="746" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Steuerung</text><text x="380" y="746" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="746" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="746" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/6</text><text x="1090" y="746" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/6</text><text x="1480" y="746" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · RELAIS</text><rect x="64" y="758" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="783" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Bezug · auf AKT über F22</text><text x="380" y="783" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="783" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="783" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/9</text><text x="1090" y="783" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/9</text><text x="1480" y="783" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 0V_P</text><text x="78" y="820" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung</text><text x="380" y="820" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="820" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="820" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/10</text><text x="1090" y="820" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/10</text><text x="1480" y="820" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 3V3</text><rect x="64" y="832" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="857" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="857" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau, Rand rot</text><text x="585" y="857" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="857" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/1</text><text x="1090" y="857" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/1</text><text x="1480" y="857" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · NC1</text><text x="78" y="894" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="894" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="894" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="894" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/2</text><text x="1090" y="894" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/2</text><text x="1480" y="894" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · NC2</text><rect x="64" y="906" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="931" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="931" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="931" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="931" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/7</text><text x="1090" y="931" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/7</text><text x="1480" y="931" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · NC7</text><text x="78" y="968" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="968" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="968" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="968" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/8</text><text x="1090" y="968" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/8</text><text x="1480" y="968" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · NC8</text><rect x="64" y="1003" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="1033" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">Wechsellasten · nur eine Last an J23</text><text x="78" y="1078" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="1078" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="1078" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="1078" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="1078" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="1078" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="1090" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1115" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Last · Brückenausgang</text><text x="380" y="1115" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Braun</text><text x="585" y="1115" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="1115" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J23 A</text><text x="1090" y="1115" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Motor A</text><text x="1480" y="1115" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">Motor · M_A</text><text x="78" y="1152" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Last · Brückenausgang</text><text x="380" y="1152" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Braun/Weiß</text><text x="585" y="1152" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="1152" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J23 B</text><text x="1090" y="1152" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Motor B</text><text x="1480" y="1152" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">Motor · M_B</text><rect x="64" y="1164" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1189" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Last · Brückenausgang</text><text x="380" y="1189" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Braun</text><text x="585" y="1189" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="1189" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J23 A</text><text x="1090" y="1189" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">D22 Anode → Streifen +</text><text x="1480" y="1189" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">LED-Streifen · M_A</text><text x="78" y="1226" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Last · Brückenausgang</text><text x="380" y="1226" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Braun/Weiß</text><text x="585" y="1226" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="1226" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J23 B</text><text x="1090" y="1226" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Streifen −</text><text x="1480" y="1226" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">LED-Streifen · M_B</text><rect x="64" y="1238" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1263" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Last · Brückenausgang</text><text x="380" y="1263" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Braun</text><text x="585" y="1263" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="1263" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J23 A</text><text x="1090" y="1263" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Lampe · Anschluss A</text><text x="1480" y="1263" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">Lampe 21 W · M_A</text><text x="78" y="1300" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Last · Brückenausgang</text><text x="380" y="1300" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Braun/Weiß</text><text x="585" y="1300" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="1300" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J23 B</text><text x="1090" y="1300" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Lampe · Anschluss B</text><text x="1480" y="1300" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">Lampe 21 W · M_B</text><rect x="64" y="1335" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="1365" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">Relaislast · J24</text><text x="78" y="1410" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="1410" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="1410" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="1410" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="1410" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="1410" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="1422" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1447" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Last · H4</text><text x="380" y="1447" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Blau</text><text x="585" y="1447" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="1447" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J24 87</text><text x="1090" y="1447" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">H4 Glühfaden 55 W</text><text x="1480" y="1447" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">H4_87</text><text x="78" y="1484" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Last · H4</text><text x="380" y="1484" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1484" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="1484" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J24 GND</text><text x="1090" y="1484" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">H4 Masse</text><text x="1480" y="1484" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">0V_P</text><text x="78" y="1533" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Farben sind Projektfestlegungen. CAN Weiß/Blau folgt dem Kabelbeispiel Beckhoff ZB5200. Grün-Gelb bleibt dem Schutzleiter vorbehalten.</text><text x="78" y="1559" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">¹ Bei Herstelleradern gilt die tatsächliche Belegung.</text><text x="78" y="1585" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Flachband: graue Adern, roter Rand an Pin 1 als Projektwahl. NC = unbeschaltet. Quellen und Geltungsbereich stehen in links.md.</text><text x="78" y="1611" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Querschnitt: Lastpfad 1,5 mm² (mindestens 1,0 für 10 A), Kabelbaum 5 V 0,75 mm² (Kontakte X15), CAN 0,5 mm² (Aderendhülsen Modul-K3).</text><text x="78" y="1637" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Flachband 0,08 mm² am vorhandenen Kabel prüfen. 0,25 mm² für Signale ist ein Vorschlag. Hersteller = Originalader, Querschnitt laut Lieferung.</text></g></svg>

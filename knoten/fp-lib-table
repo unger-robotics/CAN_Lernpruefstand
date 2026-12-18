@@ -1,0 +1,6 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "CAN_Lernpruefstand")(type "KiCad")(uri "${KIPRJMOD}/CAN_Lernpruefstand.pretty")(options "")(descr "Projektbibliothek CAN-Lernpruefstand"))
+  (lib (name "Connector_CAN_Lernpruefstand")(type "KiCad")(uri "${KIPRJMOD}/Connector_CAN_Lernpruefstand.pretty")(options "")(descr "Projektkopien aus KiCad 10.0.8, Silk 0,15 mm"))
+  (lib (name "TerminalBlock_CAN_Lernpruefstand")(type "KiCad")(uri "${KIPRJMOD}/TerminalBlock_CAN_Lernpruefstand.pretty")(options "")(descr "Projektkopien aus KiCad 10.0.8, Silk 0,15 mm"))
+)

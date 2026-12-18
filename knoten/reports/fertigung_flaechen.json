@@ -1,0 +1,20 @@
+{
+ "zonen": 1,
+ "gleich": true,
+ "flaechen": [
+  {
+   "gleich_exakt": false,
+   "zwischenpunkte_vorher": 183,
+   "zwischenpunkte_nachher": 184,
+   "flaeche": "GND_unten",
+   "lage": "B.Cu",
+   "polygone_vorher": 1,
+   "polygone_nachher": 1,
+   "punkte_vorher": 4792,
+   "punkte_nachher": 4793,
+   "mm2_vorher": 3078.977,
+   "mm2_nachher": 3078.977,
+   "gleich": true
+  }
+ ]
+}

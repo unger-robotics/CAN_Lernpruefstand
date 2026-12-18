@@ -1,0 +1,22 @@
+CAN-Lernprüfstand – Lizenzen
+Copyright (c) 2026 Jan Unger
+
+Hardware (CERN-OHL-S-2.0, Text: LICENSES/CERN-OHL-S-2.0.txt)
+  Schaltplan, Platine, Bibliotheken und Fertigungsdaten der Knotenplatine
+  (knoten/ ohne knoten/scripts/), Schaltbilder und Dokumentation (doku/,
+  README.md und alle übrigen Dateien, die unten nicht genannt sind).
+
+Software (MIT, Text: LICENSES/MIT.txt)
+  firmware/ (ausgenommen firmware/lib_fd/), knoten/scripts/ und alle Python-
+  und Shell-Skripte unter doku/.
+
+Fremde Bestandteile mit eigener Lizenz
+  firmware/lib_fd/ACAN2517FD/   MIT, Pierre Molinaro (siehe LICENSE dort),
+                                gepatchte Kopie
+  firmware/src/can/generiert/,  erzeugt mit cantools (MIT, Erik Moqvist),
+  firmware/can_4k/generiert/    Lizenzkopf in den Dateien
+
+Herstellerunterlagen (Datenblätter, Zeichnungen, Footprints) gehören nicht
+dazu und liegen nicht im Repository; siehe VEROEFFENTLICHUNG.md.
+
+SPDX-License-Identifier: CERN-OHL-S-2.0 AND MIT

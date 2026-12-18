@@ -1,0 +1,1587 @@
+<!doctype html>
+<!--
+  Dashboard des Testprogramms XIAO ESP32S3 -- rote LED an D0 (PWM), Taster an D1.
+  Liegt als Rohbytes in der Firmware (platformio.ini: board_build.embed_files) und
+  wird vom Board unter / ausgeliefert; die Werte kommen aus /api/zustand, Schema v2
+  (src/net/zustand_json.cpp).
+
+  src/dashboard.html ist erzeugt aus web/src mit tools/dashboard_bauen.py -- nicht
+  von Hand aendern. Geruest web/src/index.html mit den Markern @stile und @skripte,
+  Stile web/src/css, Skripte web/src/js; die Reihenfolge steht allein in
+  web/manifest.txt.
+
+  AMR-Farbdesign: latex/AMR-Dashboard-Farbdesign.pdf, Regeln nach
+  latex/AMR-Dashboard-Entwicklernotiz.md -- eine Datei, CSS und JS inline,
+  einzige externe Abhaengigkeit die Google Fonts (ohne Internet: Rueckfall-Schriften).
+  Farben nur ueber die Tokens in :root (web/src/css/tokens.css).
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B131E">
+<title>XIAO ESP32S3 · LED, PWM, Taster</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- nicht blockierend: im Access Point ohne Internet wartet die Seite nicht auf die Schriften -->
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@400;500;600;700&display=swap">
+<style>
+/* Design-Tokens des AMR-Farbdesigns (latex/AMR-Dashboard-Farbdesign.pdf).
+ * Farben nur ueber diese Tokens, nie als Literal in anderen Dateien. */
+:root{
+  --bg:#0B131E;    --panel:#111C2B;  --panel2:#0E1826;  --line:#1D2C40;
+  --cyan:#00E5FF;  --green:#00FF66;  --orange:#FF8A3D;  --red:#FF3B5C;
+  --txt:#E6EEF5;   --mut:#8FA3B8;    --dim:#5C6E82;     --hell:#EAF3FB;
+  --r:10px;
+  --bg-a94:rgba(11,19,30,.94);
+  --cyan-a09:rgba(0,229,255,.09);  --cyan-a15:rgba(0,229,255,.15);  --cyan-a25:rgba(0,229,255,.25);
+  --green-a35:rgba(0,255,102,.35); --orange-a45:rgba(255,138,61,.45);
+  --red-a06:rgba(255,59,92,.06);   --red-a12:rgba(255,59,92,.12);
+  --red-a25:rgba(255,59,92,.25);   --red-a45:rgba(255,59,92,.45);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --disp:'Oswald','Avenir Next Condensed','Helvetica Neue',system-ui,sans-serif;
+}
+
+/* Seitengeruest: Grundstil, Kopf, Statusleiste, Raster, Fusszeile. Die Karten
+ * selbst stehen in karten.css; tokens.css kommt vor beiden. */
+
+/* ---------------------------------------------------------------- Basis */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--mono);font-size:14px;
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);letter-spacing:.04em;font-weight:500}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+::selection{background:var(--cyan-a25)}
+b,strong{color:var(--hell);font-weight:600}
+code{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:3px;
+  padding:1px 5px;font-size:.88em;color:var(--green)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* .chip setzt display selbst -- ohne diese Regel bliebe ein verborgener Chip sichtbar */
+[hidden]{display:none!important}
+
+/* ------------------------------------------------------------------ Kopf */
+header.site{border-bottom:1px solid var(--line);padding:34px 0 22px;
+  background:radial-gradient(900px 340px at 12% -10%,var(--cyan-a09),transparent 62%),
+             radial-gradient(720px 300px at 92% 0%,var(--red-a06),transparent 60%)}
+.eyebrow{font-family:var(--disp);letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:var(--dim)}
+header.site h1{font-size:clamp(28px,5.2vw,54px);line-height:1.04;margin:10px 0 2px;font-weight:600;
+  color:var(--hell);text-transform:uppercase}
+header.site h1 .accent{color:var(--cyan)}
+.byline{color:var(--mut);max-width:78ch;margin:10px 0 0}
+
+/* ---------------------------------------------------------- Statusleiste */
+.leiste{position:sticky;top:0;z-index:40;background:var(--bg-a94);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.leiste .wrap{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding-block:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+  padding:3px 11px;font-size:11px;color:var(--mut);background:var(--panel2);letter-spacing:.04em;
+  white-space:nowrap}
+.chip b{color:var(--txt);font-weight:600}
+.chip.ok{border-color:var(--green-a35);color:var(--green)}
+.chip.warn{border-color:var(--orange-a45);color:var(--orange)}
+.chip.bad{border-color:var(--red-a45);color:var(--red)}
+.punkt{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.chip.ok .punkt{animation:puls 2s ease-in-out infinite}
+@keyframes puls{50%{opacity:.35}}
+
+/* ---------------------------------------------------------------- Raster */
+main{padding-block:22px 8px}
+.dash{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.s5{grid-column:span 5}
+.s7{grid-column:span 7}
+@media (max-width:900px){.dash>.card{grid-column:1/-1}}
+
+/* ------------------------------------------------------------- Fusszeile */
+footer.site{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 36px;color:var(--dim);
+  font-size:11.5px;line-height:1.7}
+footer.site .sig{font-family:var(--disp);letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;margin-top:12px}
+
+/* Schmale Bildschirme: hier nur der Seitenrand, die Karten in karten.css */
+@media (max-width:480px){
+  .wrap{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* Karten 01-06 und ihre Bausteine: Soll/Ist-Bloecke, Anzeigen, Bedienfelder,
+ * LED-Symbol, Signalbild, Skala, Prell-Historie, Tabellen. Karten 05 und 06
+ * (CAN, Partner) nutzen nur vorhandene Bausteine. */
+
+/* ---------------------------------------------------------------- Karten */
+.card{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--akzent);
+  border-radius:var(--r);padding:16px 20px 18px;min-width:0;transition:opacity .2s}
+.card.led{--akzent:var(--red)}
+.card.pwm{--akzent:var(--cyan)}
+.card.taster{--akzent:var(--green)}
+.card.board{--akzent:var(--mut)}
+.card.can{--akzent:var(--orange)}
+.card.partner{--akzent:var(--green)}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);
+  padding-bottom:9px;margin-bottom:14px}
+.sec-head .idx{font-family:var(--disp);color:var(--cyan);letter-spacing:.2em;font-size:12px}
+.sec-head h2{margin:0;font-size:clamp(18px,2.4vw,24px);color:var(--hell);text-transform:uppercase}
+.sec-head .note{color:var(--dim);font-size:11px;margin-left:auto}
+body.getrennt .card{opacity:.55}
+
+/* Soll = Zustand der Firmware (cyan), Ist = Pegelprobe am Pad (gruen/orange) */
+.block{border-left:2px solid var(--cyan);padding:2px 0 2px 12px;margin:16px 0 0}
+.block>.lbl{display:block;font-family:var(--disp);font-size:10.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+.block.ist{border-left-color:var(--green)}
+.block.ist>.lbl{color:var(--green)}
+.block.ist.warn{border-left-color:var(--orange)}
+.block.ist.warn>.lbl{color:var(--orange)}
+.block.ist.leer{border-left-color:var(--dim)}
+.block.ist.leer>.lbl{color:var(--dim)}
+.hinweis{font-size:11px;color:var(--dim);line-height:1.5;margin:6px 0 0}
+
+/* ------------------------------------------------------------- Anzeigen */
+/* Flex statt Grid: eine umgebrochene letzte Kachel fuellt ihre Zeile, statt eine leere Zelle zu lassen */
+.readouts{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:6px;overflow:hidden}
+.ro{flex:1 1 118px;background:var(--panel2);padding:10px 12px;min-width:0}
+.ro .v{font-family:var(--disp);font-weight:500;font-size:22px;line-height:1.1;color:var(--cyan);
+  overflow-wrap:anywhere}
+.ro .v small{font-size:13px;color:var(--mut);font-weight:400;margin-left:3px}
+.ro .v.green{color:var(--green)}
+.ro .v.orange{color:var(--orange)}
+.ro .v.mut{color:var(--mut)}
+.ro .l{font-size:10px;color:var(--dim);letter-spacing:.09em;text-transform:uppercase;
+  font-family:var(--disp);margin-top:4px}
+.verdict{border:1px solid var(--line);border-radius:6px;padding:9px 12px;margin-top:10px;
+  background:var(--panel2);font-size:12.5px;color:var(--mut)}
+.verdict b{color:inherit}
+.verdict.good{border-color:var(--green-a35);color:var(--green)}
+.verdict.warn{border-color:var(--orange-a45);color:var(--orange)}
+.verdict.bad{border-color:var(--red-a45);color:var(--red)}
+.callout{border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:0 6px 6px 0;
+  background:var(--panel2);padding:10px 14px;margin:0 0 16px;font-size:12.5px;color:var(--mut)}
+.callout>.t{display:block;font-family:var(--disp);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:3px}
+.callout.warn{border-left-color:var(--orange)}
+.callout.warn>.t{color:var(--orange)}
+
+/* ---------------------------------------------------------- Bedienfelder */
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+button.btn{font-family:var(--disp);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--mut);background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+  padding:7px 15px;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+button.btn:hover:not(:disabled){color:var(--txt);border-color:var(--mut)}
+button.btn[aria-pressed=true]{color:var(--bg);background:var(--cyan);border-color:var(--cyan);font-weight:600}
+button.btn:disabled{opacity:.45;cursor:not-allowed}
+.ctrl{margin-top:14px}
+.ctrl label{display:block;overflow:hidden;font-family:var(--disp);font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.ctrl label .val{float:right;margin-left:10px;font-family:var(--mono);letter-spacing:0;
+  text-transform:none;color:var(--cyan);font-size:13px;font-weight:500}
+.ctrl input[type=range]{width:100%;height:24px;margin:0;background:transparent;-webkit-appearance:none;
+  appearance:none;cursor:pointer}
+.ctrl input[type=range]:disabled{cursor:not-allowed;opacity:.45}
+.ctrl input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line);border-radius:2px}
+.ctrl input[type=range]::-moz-range-track{height:3px;background:var(--line);border-radius:2px}
+.ctrl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--cyan);margin-top:-6.5px;box-shadow:0 0 0 3px var(--cyan-a15)}
+.ctrl input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 0 3px var(--cyan-a15)}
+
+/* ------------------------------------------------------------------ LED */
+.led-kopf{display:flex;gap:16px;align-items:center}
+.led-kopf svg{width:84px;height:84px;flex:none}
+.led-schein{fill:var(--red-a25);transition:opacity .15s}
+.led-glas{fill:var(--red);transition:opacity .15s}
+.led-rand{fill:none;stroke:var(--line);stroke-width:2}
+.led-beine{stroke:var(--dim);stroke-width:2}
+
+/* ----------------------------------------------------------- Signalbild */
+.plot{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:6px;margin-top:10px}
+.plot svg{display:block;width:100%;touch-action:pan-y}
+.gitter{stroke:var(--line);stroke-width:1}
+.signal{fill:none;stroke:var(--cyan);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.leuchtet{fill:var(--red-a12)}
+.achsentext{fill:var(--dim);font-family:var(--mono);font-size:11px}
+.achsentext.pegel{fill:var(--mut)}
+.fadenkreuz{stroke:var(--mut);stroke-width:1}
+.tip{position:absolute;top:6px;pointer-events:none;background:var(--panel);border:1px solid var(--line);
+  border-radius:6px;padding:3px 8px;font-size:11px;color:var(--txt);white-space:nowrap;transform:translateX(-50%)}
+.legende{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--dim);margin-top:6px}
+.legende i{display:inline-block;width:14px;height:8px;margin-right:6px;vertical-align:middle}
+.legende .linie{height:2px;background:var(--cyan)}
+.legende .flaeche{background:var(--red-a25)}
+.legende .g{background:var(--green);border-radius:0 3px 3px 0}
+.legende .o{background:var(--orange);border-radius:0 3px 3px 0}
+
+/* Ist-Skala 0-100 % mit Soll-Marke, Toleranzband und Ist-Punkt */
+.skala{position:relative;height:26px;margin-top:4px;background:var(--panel2);border:1px solid var(--line);border-radius:6px}
+.skala .band{position:absolute;top:0;bottom:0;background:var(--cyan-a15)}
+.skala .soll{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--cyan);transform:translateX(-1px)}
+.skala .ist{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 2px var(--panel2);transform:translate(-50%,-50%);transition:left .25s}
+.skala .ist.warn{background:var(--orange)}
+.skala-ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-top:2px}
+
+/* --------------------------------------------------------------- Taster */
+.zustand{display:flex;align-items:center;gap:14px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:6px;padding:12px 14px}
+.zustand .taste{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--panel);
+  flex:none;transition:transform .08s,background .08s}
+.zustand .gross{font-family:var(--disp);font-size:clamp(24px,4vw,32px);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--mut);line-height:1}
+.zustand .klein{font-size:11px;color:var(--dim);margin-top:4px}
+.zustand.an{border-color:var(--green-a35)}
+.zustand.an .taste{background:var(--green);border-color:var(--green);transform:scale(.88)}
+.zustand.an .gross{color:var(--green)}
+.historie{display:grid;gap:1px;margin-top:8px;border:1px solid var(--line);border-radius:6px;overflow:hidden;
+  background:var(--line)}
+.zeile{display:grid;grid-template-columns:3.4em 4.4em 1.3em minmax(44px,1fr) 5.2em;gap:8px;align-items:center;
+  padding:5px 10px;background:var(--panel2);font-size:12px;font-variant-numeric:tabular-nums}
+.zeile.kopf{background:var(--panel);font-family:var(--disp);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--dim)}
+.zeile .nr,.zeile .alt{color:var(--dim)}
+.zeile .rich{color:var(--mut);text-align:center}
+.zeile .balken{display:flex;align-items:center;gap:8px;min-width:0}
+.zeile .roh{height:10px;min-width:4px;border-radius:0 4px 4px 0;background:var(--green);flex:none}
+.zeile .roh.prellt{background:var(--orange)}
+.zeile .zahl{color:var(--txt);white-space:nowrap}
+.zeile .zahl small{color:var(--dim)}
+.zeile .dauer{color:var(--mut);text-align:right;white-space:nowrap}
+.historie .leer{padding:10px;background:var(--panel2);color:var(--dim);font-size:12px}
+
+/* ---------------------------------------------------------------- Board */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:var(--disp);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  font-weight:500;white-space:nowrap;width:36%}
+td{overflow-wrap:anywhere}
+td small{color:var(--dim)}
+
+@media (pointer:coarse){
+  button.btn{min-height:44px;padding:10px 16px}
+  .ctrl input[type=range]{height:44px}
+  .ctrl input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10.5px}
+  .ctrl input[type=range]::-moz-range-thumb{width:24px;height:24px}
+}
+/* Schmale Bildschirme: Karten enger; der Seitenrand steht in layout.css */
+@media (max-width:480px){
+  .card{padding:14px 14px 16px}
+  .led-kopf svg{width:64px;height:64px}
+  .sec-head .note{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="eyebrow">AMR Dashboard · Labor · XIAO ESP32S3 · live vom Board</div>
+  <h1>LED · <span class="accent">PWM</span> · Taster</h1>
+  <p class="byline">Rote LED an D0 über LEDC-PWM, massegeschaltet (LOW = leuchtet) · Taster an D1 mit
+    externem 10-kΩ-Pull-up (LOW = gedrückt). <b>Soll</b> ist der Zustand der Firmware, <b>Ist</b> die
+    Pegelprobe am Pad.</p>
+</div></header>
+
+<div class="leiste"><div class="wrap">
+  <span class="chip bad" id="c-verbindung" aria-live="polite"><span class="punkt"></span><span id="c-verbindung-text">verbinde …</span></span>
+  <span class="chip">Netz <b id="c-netz">–</b></span>
+  <span class="chip">Adresse <b id="c-adresse">–</b></span>
+  <span class="chip">Laufzeit <b id="c-laufzeit">–</b></span>
+  <span class="chip" id="c-knoten" hidden>Knoten <b id="c-knoten-text">–</b></span>
+</div></div>
+
+<main><div class="wrap">
+  <div class="callout warn" id="hinweis" hidden><span class="t" id="hinweis-titel"></span><span id="hinweis-text"></span></div>
+
+  <div class="dash">
+
+    <section class="card led s5" aria-labelledby="h-led">
+      <div class="sec-head"><span class="idx">01</span><h2 id="h-led">Rote LED an D0</h2><span class="note">aktiv LOW</span></div>
+      <div class="led-kopf">
+        <svg viewBox="0 0 84 84" role="img" aria-label="LED-Symbol nach Soll-Zustand und Leuchtanteil">
+          <circle class="led-schein" id="led-schein" cx="42" cy="34" r="33"/>
+          <path class="led-glas" id="led-glas" d="M26 38a16 16 0 0 1 32 0v18H26z"/>
+          <path class="led-rand" d="M26 38a16 16 0 0 1 32 0v18H26z"/>
+          <line class="led-beine" x1="35" y1="56" x2="35" y2="82"/>
+          <line class="led-beine" x1="49" y1="56" x2="49" y2="76"/>
+        </svg>
+        <div>
+          <div class="chips">
+            <span class="chip">Soll <b id="led-soll">–</b></span>
+            <span class="chip">Quelle <b id="led-quelle">–</b></span>
+            <span class="chip">seit <b id="led-seit">–</b></span>
+          </div>
+          <p class="hinweis">Symbol, keine Helligkeitsmessung: die Deckkraft folgt dem eingestellten Leuchtanteil.</p>
+        </div>
+      </div>
+      <div class="block"><span class="lbl">Soll · Firmware</span>
+        <div class="readouts">
+          <div class="ro"><div class="v" id="led-zustand">–</div><div class="l">Zustand</div></div>
+          <div class="ro"><div class="v" id="led-anteil">–</div><div class="l">Leuchtanteil</div></div>
+          <div class="ro"><div class="v" id="led-high">–</div><div class="l">Tastgrad HIGH</div></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn" id="b-led" type="button" aria-pressed="false">LED umschalten</button>
+          <button class="btn" id="b-blinken" type="button">Blinktest ×3</button>
+        </div>
+        <div class="ctrl">
+          <label for="r-hell">Leuchtanteil <span class="val" id="r-hell-val">–</span></label>
+          <input type="range" id="r-hell" min="0" max="100" step="1" value="50">
+          <p class="hinweis">Taster, dieser Knopf und <code>l</code> im seriellen Monitor schalten dieselbe LED um –
+            jede Änderung erscheint hier sofort. Der Leuchtanteil gilt für jedes Einschalten.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card pwm s7" aria-labelledby="h-pwm">
+      <div class="sec-head"><span class="idx">02</span><h2 id="h-pwm">PWM an D0</h2><span class="note">LEDC · Kanal <span id="pwm-kanal">–</span> · <span id="pwm-bits">–</span> Bit</span></div>
+      <div class="block"><span class="lbl">Soll · Signal am Pad D0</span>
+        <div class="btnrow" role="group" aria-label="PWM-Frequenz" id="stufen" style="margin-top:0"></div>
+        <div class="plot" id="plot"><svg id="signal" role="img" aria-label="Sollverlauf an D0"></svg><div class="tip" id="tip" hidden></div></div>
+        <div class="legende"><span><i class="linie"></i>Pegel D0 (HIGH 3,3 V · LOW 0 V)</span><span><i class="flaeche"></i>LOW · LED leuchtet</span></div>
+        <div style="margin-top:10px" class="readouts">
+          <div class="ro"><div class="v" id="pwm-hz">–</div><div class="l">Frequenz laut LEDC</div></div>
+          <div class="ro"><div class="v" id="pwm-t">–</div><div class="l">Periode T</div></div>
+          <div class="ro"><div class="v" id="pwm-low">–</div><div class="l">LOW je Periode</div></div>
+        </div>
+      </div>
+      <div class="block ist leer" id="ist-block"><span class="lbl">Ist · Pegelprobe</span>
+        <div class="skala" id="skala" role="img" aria-label="noch keine Pegelprobe">
+          <div class="band" id="sk-band"></div><div class="soll" id="sk-soll"></div><div class="ist" id="sk-ist" hidden></div>
+        </div>
+        <div class="skala-ticks" aria-hidden="true"><span>0 %</span><span>50 %</span><span>100 %</span></div>
+        <div style="margin-top:8px" class="readouts">
+          <div class="ro"><div class="v" id="pg-ist">–</div><div class="l">Pad LOW · Ist</div></div>
+          <div class="ro"><div class="v mut" id="pg-soll">–</div><div class="l">Soll</div></div>
+          <div class="ro"><div class="v mut" id="pg-proben">–</div><div class="l">Proben</div></div>
+          <div class="ro"><div class="v mut" id="pg-fenster">–</div><div class="l">Fenster</div></div>
+        </div>
+        <div class="verdict" id="pg-urteil" aria-live="polite">noch keine Pegelprobe</div>
+        <div class="btnrow">
+          <button class="btn" id="b-pegel" type="button">Jetzt messen</button>
+          <span class="hinweis" id="pg-alter" style="margin:0"></span>
+        </div>
+        <p class="hinweis">digitalRead am Pad D0 über ganze Perioden, nicht im Takt der PWM – kein Oszilloskop.
+          Toleranz ±<span id="pg-tol">–</span> Prozentpunkte. Läuft nur, solange das Dashboard offen ist.</p>
+      </div>
+    </section>
+
+    <section class="card taster s7" aria-labelledby="h-taster">
+      <div class="sec-head"><span class="idx">03</span><h2 id="h-taster">Taster an D1</h2><span class="note">entprellt <span id="t-entprell">–</span> ms</span></div>
+      <div class="zustand" id="t-zustand">
+        <div class="taste" aria-hidden="true"></div>
+        <div><div class="gross" id="t-gross">–</div><div class="klein" id="t-klein">Pad D1 –</div></div>
+      </div>
+      <div style="margin-top:10px" class="readouts">
+        <div class="ro"><div class="v" id="t-betaetigungen">–</div><div class="l">Betätigungen</div></div>
+        <div class="ro"><div class="v" id="t-rohflanken">–</div><div class="l">Rohflanken gesamt</div></div>
+        <div class="ro"><div class="v mut" id="t-druck">–</div><div class="l">Druckdauer</div></div>
+      </div>
+      <div class="block ist"><span class="lbl">Prell-Historie · Rohflanken je entprellter Flanke</span>
+        <div class="historie" id="historie" role="list" aria-label="Letzte Tasterflanken"></div>
+        <div class="legende"><span><i class="g"></i>1 = sauber</span><span><i class="o"></i>mehr = geprellt</span><span id="t-verpasst"></span></div>
+        <p class="hinweis">Die Rohflanken sind eine Untergrenze: <b>*</b> markiert eine gerade Zahl – dort hat
+          die ISR mindestens eine Flanke nicht gezählt, denn ein Wechsel braucht eine ungerade.</p>
+      </div>
+    </section>
+
+    <section class="card board s5" aria-labelledby="h-board">
+      <div class="sec-head"><span class="idx">04</span><h2 id="h-board">Board &amp; WLAN</h2><span class="note" id="bd-bau"></span></div>
+      <div class="callout warn" id="ap-warnung" hidden><span class="t">Access Point offen</span>Ohne
+        <code>AP_PASSWORT</code> in <code>src/zugang.h</code> kann jedes Gerät in Reichweite schalten.</div>
+      <table>
+        <tbody>
+          <tr><th scope="row">Chip</th><td id="bd-chip">–</td></tr>
+          <tr><th scope="row">Flash</th><td id="bd-flash">–</td></tr>
+          <tr><th scope="row">PSRAM</th><td id="bd-psram">–</td></tr>
+          <tr><th scope="row">MAC</th><td id="bd-mac">–</td></tr>
+          <tr><th scope="row">ESP-IDF · Kern</th><td id="bd-idf">–</td></tr>
+          <tr><th scope="row">Pull-up D1</th><td id="bd-pullup">–</td></tr>
+          <tr><th scope="row">WLAN</th><td id="bd-wlan">–</td></tr>
+          <tr><th scope="row">Adresse</th><td id="bd-adresse">–</td></tr>
+          <tr><th scope="row">Heap</th><td id="bd-heap">–</td></tr>
+          <tr><th scope="row">Tasks</th><td id="bd-tasks">–</td></tr>
+          <tr><th scope="row">HTTP</th><td id="bd-http">–</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Karten 05 und 06 gibt es nur mit CAN (Stufe 2, can.aktiv); solo laesst sie verborgen. -->
+    <section class="card can s7" id="karte-can" aria-labelledby="h-can" hidden>
+      <div class="sec-head"><span class="idx">05</span><h2 id="h-can">CAN · MCP2518FD</h2><span class="note" id="can-note">–</span></div>
+      <div class="block"><span class="lbl">Soll · Firmware</span>
+        <div class="readouts">
+          <div class="ro"><div class="v" id="can-modus">–</div><div class="l">Modus</div></div>
+          <div class="ro"><div class="v mut" id="can-opmod">–</div><div class="l">OPMOD</div></div>
+          <div class="ro"><div class="v mut" id="can-begin">–</div><div class="l">begin()</div></div>
+        </div>
+        <!-- Nur FD-faehige Builds (can.fd_faehig, Stufe 3): Classic und FD zur Laufzeit. -->
+        <div class="btnrow" role="group" aria-label="CAN-Format" id="can-format" hidden>
+          <button type="button" class="btn" data-fd="0">Classic</button>
+          <button type="button" class="btn" data-fd="1">FD</button>
+        </div>
+      </div>
+      <div class="block ist leer" id="can-ist"><span class="lbl">Ist · Controller</span>
+        <div class="readouts">
+          <div class="ro"><div class="v" id="can-rx">–</div><div class="l">rx</div></div>
+          <div class="ro"><div class="v" id="can-tx">–</div><div class="l">tx</div></div>
+          <div class="ro"><div class="v mut" id="can-txvoll">–</div><div class="l">tx voll</div></div>
+        </div>
+        <div style="margin-top:8px" class="readouts">
+          <div class="ro"><div class="v mut" id="can-tecrec">–</div><div class="l">TEC / REC</div></div>
+          <div class="ro"><div class="v mut" id="can-ueberlauf">–</div><div class="l">rx Überlauf</div></div>
+          <div class="ro"><div class="v mut" id="can-stau">–</div><div class="l">rx Stau · fremd</div></div>
+        </div>
+        <div class="verdict" id="can-urteil">–</div>
+        <p class="hinweis" id="can-flut" hidden></p>
+        <p class="hinweis" id="can-flut-partner" hidden></p>
+        <p class="hinweis">CAN-Arbeit je Tick <span id="can-tick">–</span> · Polls <span id="can-polls">–</span>.
+          In der Schleife deuten TEC/REC ≠ 0 auf SPI oder Bitzeit, nicht auf den Bus. Den Modus schaltet nur
+          <code>x</code> im seriellen Monitor, das Format (FD-fähige Builds) auch <code>d</code>; der Partner wechselt
+          nicht mit.</p>
+      </div>
+    </section>
+
+    <section class="card partner s5" id="karte-partner" aria-labelledby="h-partner" hidden>
+      <div class="sec-head"><span class="idx">06</span><h2 id="h-partner">Partner · Kreuz</h2><span class="note" id="partner-note">–</span></div>
+      <div class="chips">
+        <span class="chip warn" id="partner-lage"><span class="punkt"></span><span id="partner-lage-text">unbekannt</span></span>
+        <span class="chip">Alter <b id="partner-alter">–</b></span>
+        <span class="chip">Alive <b id="partner-alive">–</b></span>
+      </div>
+      <div style="margin-top:10px" class="readouts">
+        <div class="ro"><div class="v mut" id="partner-verpasst">–</div><div class="l">verpasst</div></div>
+        <div class="ro"><div class="v mut" id="partner-timeouts">–</div><div class="l">Timeouts</div></div>
+        <div class="ro"><div class="v mut" id="partner-led">–</div><div class="l">LED des Partners</div></div>
+      </div>
+      <!-- Nur mit Diagnose des Partners (partner.diagnose, Format FD, Stufe 3). -->
+      <div class="block" id="partner-diagnose" hidden><span class="lbl">Partner · Diagnose über CAN FD</span>
+        <table>
+          <tbody>
+            <tr><th scope="row">Bau-Kennung</th><td id="pd-kennung">–</td></tr>
+            <tr><th scope="row">Heap frei · min.</th><td id="pd-heap">–</td></tr>
+            <tr><th scope="row">Takt max · HTTP max</th><td id="pd-takt">–</td></tr>
+            <tr><th scope="row">RTT p50 · p95 · max</th><td id="pd-rtt">–</td></tr>
+            <tr><th scope="row">Alter · Anzahl</th><td id="pd-alter">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block ist leer" id="latenz-block"><span class="lbl">Ist · Latenz</span>
+        <table>
+          <tbody>
+            <tr><th scope="row">L1 letzte · direkt</th><td id="lat-l1">–</td></tr>
+            <tr><th scope="row">L1 p95 · max</th><td id="lat-l1-p95">–</td></tr>
+            <tr><th scope="row">über der Grenze</th><td id="lat-deadline">–</td></tr>
+            <tr><th scope="row">RTT p50 · p95 · max</th><td id="lat-rtt">–</td></tr>
+            <tr><th scope="row">Pings · Pongs</th><td id="lat-pings">–</td></tr>
+          </tbody>
+        </table>
+        <div class="verdict" id="lat-urteil">–</div>
+        <p class="hinweis">L1 = (RTT − intern)/2 + intern. „direkt“ misst in der Schleife Druck bis <code>ledcWrite</code>
+          auf derselben Uhr.</p>
+      </div>
+    </section>
+
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div>Soll = Zustand der Firmware · Ist = digitalRead-Abtastung am Pad D0, kein Oszilloskop ·
+    Helligkeit nicht gemessen · Frequenz laut LEDC-Treiber.</div>
+  <div>Quelle <code>Code/esp32s3/src/</code> · Seite <code>web/src/</code> → <code>src/dashboard.html</code> ·
+    parallel bedienbar über den seriellen Monitor (<code>s</code>, <code>l</code>, <code>b</code>, <code>t</code>).</div>
+  <div class="sig">AMR Dashboard Serie · #0B131E / #00E5FF / #00FF66 / #FF8A3D · Oswald + JetBrains Mono</div>
+</div></footer>
+
+<script>
+/* Zahlen- und Zeittexte des Dashboards -- ohne DOM, deshalb auch unter
+ * node --test pruefbar (web/test/format.test.js).
+ *
+ * UMD: im Browser als window.Dash.format, unter Node als module.exports. */
+(function (wurzel, fabrik) {
+  'use strict';
+  const modul = fabrik();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = modul;
+  } else {
+    wurzel.Dash = wurzel.Dash || {};
+    wurzel.Dash.format = modul;
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const zahl = (v, stellen = 0) => Number(v).toLocaleString('de-DE',
+    {minimumFractionDigits: stellen, maximumFractionDigits: stellen});
+
+  function dauer(ms) {
+    if (ms < 1000) return `${Math.round(ms)} ms`;
+    const s = ms / 1000;
+    if (s < 60) return `${zahl(s, 1)} s`;
+    const min = Math.floor(s / 60);
+    if (min < 60) return `${min} min ${Math.floor(s % 60)} s`;
+    return `${Math.floor(min / 60)} h ${min % 60} min`;
+  }
+
+  function dauerKurz(ms) {
+    const s = Math.floor(ms / 1000);
+    if (s < 60) return `${s} s`;
+    if (s < 3600) return `${Math.floor(s / 60)} min`;
+    return `${Math.floor(s / 3600)} h`;
+  }
+
+  function zeitText(ms) {
+    if (ms >= 1) return `${zahl(ms, ms < 10 && ms % 1 ? 1 : 0)} ms`;
+    return `${Math.round(ms * 1000)} µs`;
+  }
+
+  const hzText = f => f >= 1000 ? `${zahl(f / 1000, f % 1000 ? 1 : 0)} kHz` : `${f} Hz`;
+
+  /* Aktiv LOW: die LED leuchtet im LOW-Anteil, also im Rest nach der HIGH-Zeit. */
+  function anteilLow(z) {
+    const a = (z.led.periode - z.led.tastgrad_high) / z.led.periode;
+    return Math.min(1, Math.max(0, a));
+  }
+
+  function tastgradHigh(prozent, periode) {
+    const high = periode - Math.floor(periode * prozent / 100);
+    return high >= periode ? periode : high;
+  }
+
+  const netzText = w => w.modus === 'heimnetz' ? 'Heimnetz'
+    : w.modus === 'access_point' ? 'Access Point' : 'verbinde';
+
+  return {zahl, dauer, dauerKurz, zeitText, hzText, anteilLow, tastgradHigh, netzText};
+});
+
+/* Modell des Dashboards: der zuletzt uebernommene Zustand vom Board, die
+ * Prell-Historie ueber mehrere Zustaende hinweg und je Karte ein
+ * Aenderungsflag. Ohne DOM, deshalb unter node --test pruefbar
+ * (web/test/modell.test.js).
+ *
+ * UMD: im Browser als window.Dash.modell, unter Node als module.exports. */
+(function (wurzel, fabrik) {
+  'use strict';
+  const modul = fabrik();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = modul;
+  } else {
+    wurzel.Dash = wurzel.Dash || {};
+    wurzel.Dash.modell = modul;
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /* Schema des JSON aus /api/zustand und /api/live, Feld "v". Weicht es ab,
+   * liest die Seite keine Felder daraus, sondern meldet es. Konstanten, die die
+   * Firmware kennt (Ringpuffer, Bauziel des Flash, Toleranz, Entprellzeit),
+   * stehen seit v=2 im Block "konst" -- nicht hier. */
+  const SCHEMA = 2;
+
+  /* Welche Abschnitte des Zustands jede Karte liest. Aendert sich einer davon,
+   * setzt uebernehmen() das Flag der Karte, und zeichnen() ruft nur diese
+   * Karten. Zeitabhaengige Texte (seit, vor, Laufzeit) haengen an Feldern, die
+   * das Board mit jedem Zustand neu rechnet -- sie ziehen deshalb mit. */
+  const KARTEN = {
+    kopf: ['wlan', 'laufzeit_ms'],
+    led: ['led'],
+    pwm: ['pwm', 'led'],
+    pegel: ['pegel', 'konst'],
+    taster: ['taster', 'laufzeit_ms', 'konst'],
+    board: ['knoten', 'board', 'pullup', 'wlan', 'heap', 'tasks', 'http', 'konst'],
+    can: ['can', 'knoten'],
+    partner: ['partner', 'latenz', 'can', 'konst'],
+  };
+
+  /* Stufe 2: Karten 05 und 06 nur mit CAN -- solo liefert can.aktiv false, eine
+   * Firmware von Stufe 1 gar keinen Block can. */
+  function mitCan(z) {
+    return !!(z && z.can && z.can.aktiv);
+  }
+
+  function neu() {
+    return {
+      zustand: null,
+      historie: new Map(),   /* nr -> Ereignis, Zeit als Laufzeit des Boards */
+      zuletztGesehen: 0,
+      verpasst: 0,
+      flags: {},             /* Karte -> seit dem letzten Zustand geaendert */
+      schluessel: {},        /* Karte -> Abschnitte des letzten Zustands als JSON */
+    };
+  }
+
+  function schemaHinweis(daten) {
+    const v = daten && typeof daten === 'object' && daten.v !== undefined ? daten.v : '–';
+    return {titel: 'Fremdes Schema',
+            text: `Das Board liefert v=${v}, die Seite erwartet v=${SCHEMA} – `
+              + 'Firmware und Dashboard stammen aus verschiedenen Ständen.'};
+  }
+
+  /* Uebernimmt die Flanken eines Zustands in die Historie. Springt nr ueber
+   * zuletztGesehen + 1, kamen zwischen zwei Zustaenden mehr Flanken, als der
+   * Ringpuffer des Boards haelt. Die Historie haelt so viele wie er. */
+  function historieNachziehen(m, z) {
+    const max = z.konst.ereignis_anzahl;
+    const liste = z.taster.ereignisse;
+    if (liste.length && m.zuletztGesehen && liste[0].nr > m.zuletztGesehen + 1) {
+      m.verpasst += liste[0].nr - m.zuletztGesehen - 1;
+    }
+    for (const e of liste) {
+      m.historie.set(e.nr, {nr: e.nr, d: e.d, roh: e.roh, ms: e.ms, t: z.laufzeit_ms - e.alter_ms});
+    }
+    if (liste.length) m.zuletztGesehen = Math.max(m.zuletztGesehen, liste[liste.length - 1].nr);
+    const nummern = [...m.historie.keys()].sort((x, y) => x - y);
+    while (nummern.length > max) m.historie.delete(nummern.shift());
+  }
+
+  function flagsSetzen(m, z) {
+    for (const karte of Object.keys(KARTEN)) {
+      const schluessel = JSON.stringify(KARTEN[karte].map(feld => z[feld]));
+      m.flags[karte] = schluessel !== m.schluessel[karte];
+      m.schluessel[karte] = schluessel;
+    }
+  }
+
+  /* Uebernimmt einen Zustand vom Board und liefert {ok, neustart, hinweis}.
+   * ok false: fremdes Schema, der alte Zustand bleibt stehen. neustart true:
+   * die Laufzeit ist gesunken, Historie und Zaehler beginnen von vorn. */
+  function uebernehmen(m, daten) {
+    if (!daten || typeof daten !== 'object' || daten.v !== SCHEMA) {
+      return {ok: false, neustart: false, hinweis: schemaHinweis(daten)};
+    }
+    const neustart = !!m.zustand && daten.laufzeit_ms < m.zustand.laufzeit_ms;
+    let hinweis = null;
+    if (neustart) {
+      m.historie.clear();
+      m.zuletztGesehen = 0;
+      m.verpasst = 0;
+      hinweis = {titel: 'Board neu gestartet',
+                 text: 'Die Laufzeit ist gesunken – Zähler und Prell-Historie beginnen von vorn.'};
+    }
+    m.zustand = daten;
+    historieNachziehen(m, daten);
+    flagsSetzen(m, daten);
+    return {ok: true, neustart, hinweis};
+  }
+
+  return {SCHEMA, KARTEN, neu, uebernehmen, mitCan};
+});
+
+/* DOM-Helfer fuer alle Karten: Element holen, Text nur bei Aenderung setzen,
+ * HTML- und SVG-Bausteine ohne innerHTML, eine gemeinsame Live-Region.
+ * Laeuft am Ende von <body> -- der Baum steht also schon. */
+(function () {
+  'use strict';
+  const Dash = window.Dash = window.Dash || {};
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+
+  /* Eine Live-Region fuer Zustandswechsel -- nicht fuer jede neue Zahl. */
+  const live = document.createElement('span');
+  live.className = 'sr';
+  live.setAttribute('aria-live', 'polite');
+  document.body.append(live);
+  $('c-verbindung').removeAttribute('aria-live');
+  $('pg-urteil').removeAttribute('aria-live');
+  const angesagt = {};
+
+  function ansagen(schluessel, text) {
+    if (angesagt[schluessel] === text) return;
+    angesagt[schluessel] = text;
+    live.textContent = text;
+  }
+
+  function setText(id, text) {
+    const e = $(id);
+    if (e.textContent !== text) e.textContent = text;
+  }
+
+  /* HTML-Element mit Klasse und Text; eine leere Klasse setzt kein Attribut. */
+  function el(name, klasse, text) {
+    const e = document.createElement(name);
+    if (klasse) e.className = klasse;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function svgEl(name, attribute, text) {
+    const e = document.createElementNS(SVGNS, name);
+    for (const k in attribute) e.setAttribute(k, attribute[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  Dash.dom = {$, ansagen, setText, el, svgEl};
+})();
+
+/* Verbindung zum Board.
+ *
+ * Normalfall: das Board schickt jede Aenderung sofort ueber /api/live
+ * (Server-Sent Events), sonst spaetestens jede Sekunde. Bleibt das aus, fragt
+ * die Seite /api/zustand im Takt POLL_MS ab, bis EventSource wieder verbunden
+ * ist. Der WebServer des Kerns wartet bis zu 5 s auf eine Anfrage -- TIMEOUT_MS
+ * bleibt darunter.
+ *
+ * Kennt keine Karten: starten() bekommt Rueckrufe fuer neue Daten, fuer den
+ * Verbindungsstatus, fuer Hinweise und fuer die Sperre der Bedienung. */
+(function () {
+  'use strict';
+  const Dash = window.Dash = window.Dash || {};
+
+  const LIVE_STILL_MS = 2500;
+  const POLL_MS = 300;
+  const TIMEOUT_MS = 3000;
+  const BACKOFF_MAX_MS = 5000;
+  const LANGSAM_MS = 1000;
+  const FEHLER_GETRENNT = 3;
+
+  /* Fuer die Anzeige lesbar, geschrieben nur in dieser Datei. */
+  const lage = {fehlerInFolge: 0, antwortMs: 0, letzterErfolg: 0};
+  let timer = 0;
+  let abrufLaeuft = false;
+  let liveQuelle = null;        /* EventSource auf api/live */
+  let liveSeit = -Infinity;     /* performance.now() des letzten Ereignisses */
+  let rueck = null;             /* {daten, status, hinweis, gesperrt} aus starten() */
+
+  async function holen(url, optionen = {}) {
+    const abbruch = new AbortController();
+    const t0 = performance.now();
+    const wecker = setTimeout(() => abbruch.abort(), TIMEOUT_MS);
+    try {
+      const antwort = await fetch(url, {cache: 'no-store', signal: abbruch.signal, ...optionen});
+      const daten = await antwort.json().catch(() => null);
+      return {ok: antwort.ok, status: antwort.status, daten, ms: performance.now() - t0};
+    } finally {
+      clearTimeout(wecker);
+    }
+  }
+
+  const liveLaeuft = () => performance.now() - liveSeit < LIVE_STILL_MS;
+
+  function erfolg(daten, ms) {
+    lage.fehlerInFolge = 0;
+    if (ms !== null) lage.antwortMs = ms;
+    lage.letzterErfolg = performance.now();
+    rueck.daten(daten);
+  }
+
+  function fehlschlag() {
+    lage.fehlerInFolge += 1;
+    rueck.status();
+  }
+
+  function liveStarten() {
+    if (liveQuelle || !('EventSource' in window)) return;
+    liveQuelle = new EventSource('api/live');
+    liveQuelle.onmessage = ev => {
+      let daten;
+      try { daten = JSON.parse(ev.data); } catch (e) { return; }
+      liveSeit = performance.now();
+      erfolg(daten, null);
+    };
+    /* EventSource verbindet selbst neu; bis dahin uebernimmt die Abfrage. */
+    liveQuelle.onerror = () => {
+      liveSeit = -Infinity;
+      rueck.status();
+      planen();
+    };
+  }
+
+  function liveBeenden() {
+    if (liveQuelle) liveQuelle.close();
+    liveQuelle = null;
+    liveSeit = -Infinity;
+  }
+
+  async function abrufen() {
+    if (abrufLaeuft || document.hidden) return;
+    if (liveLaeuft()) {
+      rueck.status();
+      planen();
+      return;
+    }
+    abrufLaeuft = true;
+    clearTimeout(timer);
+    try {
+      const r = await holen('api/zustand');
+      if (!r.ok || !r.daten) throw new Error(`HTTP ${r.status}`);
+      erfolg(r.daten, r.ms);
+    } catch (e) {
+      fehlschlag();
+    } finally {
+      abrufLaeuft = false;
+      planen();
+    }
+  }
+
+  function planen() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    const warten = lage.fehlerInFolge === 0 ? POLL_MS
+      : Math.min(BACKOFF_MAX_MS, POLL_MS * 2 ** lage.fehlerInFolge);
+    timer = setTimeout(abrufen, warten);
+  }
+
+  async function aktion(url, felder = {}) {
+    if (rueck.gesperrt()) return;
+    try {
+      const r = await holen(url, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: new URLSearchParams(felder).toString(),
+      });
+      if (r.ok && r.daten) {
+        erfolg(r.daten, r.ms);
+      } else {
+        rueck.hinweis(`Befehl abgelehnt · HTTP ${r.status}`,
+          r.daten && r.daten.fehler ? r.daten.fehler : url);
+      }
+    } catch (e) {
+      fehlschlag();
+      rueck.hinweis('Befehl nicht angekommen', `${url} – keine Antwort binnen ${TIMEOUT_MS / 1000} s`);
+    }
+  }
+
+  /* Verdeckt: Live-Verbindung schliessen und nicht abfragen -- das gibt den Platz
+   * auf dem Board frei (LIVE_ANZAHL). */
+  function sichtbarkeitGeaendert() {
+    if (document.hidden) {
+      clearTimeout(timer);
+      liveBeenden();
+    } else {
+      liveStarten();
+      abrufen();
+    }
+  }
+
+  /* rueckrufe: daten(zustand), status(), hinweis(titel, text), gesperrt() */
+  function starten(rueckrufe) {
+    rueck = rueckrufe;
+    document.addEventListener('visibilitychange', sichtbarkeitGeaendert);
+    liveStarten();
+    abrufen();
+  }
+
+  Dash.transport = {starten, aktion, liveLaeuft, lage, TIMEOUT_MS, LANGSAM_MS, FEHLER_GETRENNT};
+})();
+
+/* Karte 01 -- rote LED an D0: Soll-Zustand, Quelle, Leuchtanteil, Tastgrad HIGH
+ * und LED-Symbol. Den Regler bedient start.js; hier wird er nur nachgezogen,
+ * solange niemand zieht und kein Wert unterwegs ist. */
+(function () {
+  'use strict';
+  const Dash = window.Dash;
+  const {$, setText} = Dash.dom;
+  const {dauer, tastgradHigh} = Dash.format;
+
+  const QUELLE = {start: 'Start', taster: 'Taster', befehl: 'serieller Befehl',
+                  dashboard: 'Dashboard', blinktest: 'Blinktest', can: 'CAN'};
+
+  /* regler: {zieht, wunsch, unterwegs} aus start.js */
+  function zeigen(z, regler) {
+    const l = z.led;
+    setText('led-soll', l.soll ? 'an' : 'aus');
+    setText('led-quelle', QUELLE[l.quelle] || l.quelle);
+    setText('led-seit', dauer(l.seit_ms));
+    setText('led-zustand', l.blinkt ? 'blinkt' : l.soll ? 'an' : 'aus');
+    setText('led-anteil', `${l.hell_prozent} %`);
+    setText('led-high', `${l.tastgrad_high}/${l.periode}`);
+    $('led-glas').style.opacity = l.soll ? 0.2 + 0.8 * l.hell_prozent / 100 : 0.1;
+    $('led-schein').style.opacity = l.soll ? l.hell_prozent / 100 : 0;
+    $('b-led').setAttribute('aria-pressed', String(l.soll));
+    const r = $('r-hell');
+    if (!regler.zieht && !regler.unterwegs && regler.wunsch === null) r.value = l.hell_prozent;
+    reglerLabel(Number(r.value), z);
+  }
+
+  /* z darf null sein, solange kein Zustand da ist: dann gilt die Periode 256. */
+  function reglerLabel(prozent, z) {
+    const periode = z ? z.led.periode : 256;
+    const high = tastgradHigh(prozent, periode);
+    setText('r-hell-val', `${prozent} % · HIGH ${high}/${periode}`);
+    $('r-hell').setAttribute('aria-valuetext', `${prozent} Prozent, Tastgrad HIGH ${high} von ${periode}`);
+  }
+
+  Dash.karten = Dash.karten || {};
+  Dash.karten.led = {zeigen, reglerLabel};
+})();
+
+/* Karte 02 -- PWM an D0: Frequenzstufen, Sollverlauf ueber drei Perioden mit
+ * Fadenkreuz, Kennwerte; darunter der Ist-Block der Pegelprobe (pegelZeigen). */
+(function () {
+  'use strict';
+  const Dash = window.Dash;
+  const {$, setText, ansagen, svgEl} = Dash.dom;
+  const {zahl, dauer, zeitText, hzText, anteilLow} = Dash.format;
+
+  let signalSchluessel = '';
+  let signalGeo = null;
+  let stufenSchluessel = '';
+
+  function zeigen(z) {
+    const p = z.pwm;
+    setText('pwm-kanal', String(p.kanal));
+    setText('pwm-bits', String(p.bits));
+    const schluessel = p.stufen.join(',');
+    if (schluessel !== stufenSchluessel) {
+      stufenSchluessel = schluessel;
+      $('stufen').replaceChildren(...p.stufen.map(f => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn';
+        b.dataset.hz = f;
+        b.textContent = hzText(f);
+        b.addEventListener('click', () => Dash.transport.aktion('api/pwm', {hz: f}));
+        return b;
+      }));
+    }
+    for (const b of $('stufen').children) b.setAttribute('aria-pressed', String(Number(b.dataset.hz) === p.hz));
+    if (!p.hz) {
+      setText('pwm-hz', 'Fehler');
+      return;
+    }
+    const a = anteilLow(z);
+    setText('pwm-hz', hzText(p.hz));
+    setText('pwm-t', zeitText(1000 / p.hz));
+    setText('pwm-low', a === 0 ? '0' : zeitText(a * 1000 / p.hz));
+    signalZeichnen(p.hz, a, false);
+  }
+
+  /* Sollverlauf ueber drei Perioden. LEDC laeuft mit hpoint 0: jede Periode
+   * beginnt HIGH und endet LOW. Gezeichnet in Pixeln der Plotbreite, damit die
+   * Schrift bei jeder Breite 11 px bleibt. */
+  function signalZeichnen(f, a, erzwingen) {
+    const plot = $('plot');
+    const w = Math.max(240, Math.round(plot.clientWidth));
+    const h = 150;
+    const schluessel = `${w}|${f}|${a}`;
+    if (!erzwingen && schluessel === signalSchluessel) return;
+    signalSchluessel = schluessel;
+
+    const L = 46, R = 14, O = 14, U = 30, PERIODEN = 3;
+    const x0 = L, x1 = w - R, yH = O + 10, yL = h - U - 10;
+    const breite = (x1 - x0) / PERIODEN;
+    const svg = $('signal');
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('height', h);
+    svg.replaceChildren();
+
+    for (let k = 0; k <= PERIODEN; k++) {
+      const x = x0 + k * breite;
+      svg.append(svgEl('line', {class: 'gitter', x1: x, x2: x, y1: O, y2: h - U}));
+    }
+    svg.append(svgEl('line', {class: 'gitter', x1: x0, x2: x1, y1: yH, y2: yH}));
+    svg.append(svgEl('line', {class: 'gitter', x1: x0, x2: x1, y1: yL, y2: yL}));
+
+    const high = 1 - a;
+    let d;
+    if (a <= 0) {
+      d = `M${x0},${yH}H${x1}`;
+    } else if (a >= 1) {
+      svg.append(svgEl('rect', {class: 'leuchtet', x: x0, y: O, width: x1 - x0, height: h - U - O}));
+      d = `M${x0},${yL}H${x1}`;
+    } else {
+      d = `M${x0},${yH}`;
+      for (let k = 0; k < PERIODEN; k++) {
+        const xa = x0 + k * breite;
+        const xw = xa + high * breite;
+        const xe = xa + breite;
+        svg.append(svgEl('rect', {class: 'leuchtet', x: xw, y: O, width: xe - xw, height: h - U - O}));
+        d += `H${xw}V${yL}H${xe}` + (k < PERIODEN - 1 ? `V${yH}` : '');
+      }
+    }
+    svg.append(svgEl('path', {class: 'signal', d}));
+
+    svg.append(svgEl('text', {class: 'achsentext pegel', x: L - 8, y: yH + 4, 'text-anchor': 'end'}, 'HIGH'));
+    svg.append(svgEl('text', {class: 'achsentext pegel', x: L - 8, y: yL + 4, 'text-anchor': 'end'}, 'LOW'));
+    const T = 1000 / f;
+    const eng = breite < 96;
+    for (let k = 0; k <= PERIODEN; k++) {
+      const anker = k === 0 ? 'start' : k === PERIODEN ? 'end' : 'middle';
+      const text = k === 0 ? '0' : eng ? `${k}T` : `${k}T = ${zeitText(k * T)}`;
+      svg.append(svgEl('text', {class: 'achsentext', x: x0 + k * breite, y: h - 10, 'text-anchor': anker}, text));
+    }
+    svg.setAttribute('aria-label', `Sollverlauf an D0 bei ${hzText(f)}: je Periode ${zahl(high * 100, 1)} % HIGH, `
+      + `danach ${zahl(a * 100, 1)} % LOW, in der LOW-Zeit leuchtet die LED`);
+    signalGeo = {x0, x1, breite, high, a, T, O, unten: h - U};
+  }
+
+  function fadenkreuz(ev) {
+    const g = signalGeo;
+    if (!g) return;
+    const svg = $('signal');
+    const r = svg.getBoundingClientRect();
+    const x = ev.clientX - r.left;
+    if (x < g.x0 || x > g.x1) { fadenkreuzWeg(); return; }
+    const rel = (x - g.x0) / g.breite;
+    const phase = rel - Math.floor(rel);
+    const low = g.a >= 1 || (g.a > 0 && phase >= g.high);
+    let linie = svg.querySelector('.fadenkreuz');
+    if (!linie) {
+      linie = svgEl('line', {class: 'fadenkreuz'});
+      svg.append(linie);
+    }
+    for (const [k, v] of [['x1', x], ['x2', x], ['y1', g.O], ['y2', g.unten]]) linie.setAttribute(k, v);
+    const tip = $('tip');
+    tip.hidden = false;
+    tip.textContent = `t = ${zeitText(rel * g.T)} · ${low ? 'LOW · LED leuchtet' : 'HIGH · LED aus'}`;
+    tip.style.left = `${Math.min(Math.max(x, 90), r.width - 90)}px`;
+  }
+
+  function fadenkreuzWeg() {
+    $('tip').hidden = true;
+    const linie = $('signal').querySelector('.fadenkreuz');
+    if (linie) linie.remove();
+  }
+
+  function pegelZeigen(z) {
+    const p = z.pegel;
+    const block = $('ist-block');
+    const urteil = $('pg-urteil');
+    setText('pg-tol', zahl(z.konst.toleranz_pp, 0));
+    if (!p.nr) {
+      block.className = 'block ist leer';
+      urteil.className = 'verdict';
+      setText('pg-urteil', 'noch keine Pegelprobe');
+      $('sk-ist').hidden = true;
+      return;
+    }
+    const ist = p.ist_prozent;
+    const soll = p.soll_prozent;
+    const tol = z.konst.toleranz_pp;
+    const von = Math.max(0, soll - tol);
+    $('sk-band').style.left = `${von}%`;
+    $('sk-band').style.width = `${Math.min(100, soll + tol) - von}%`;
+    $('sk-soll').style.left = `${soll}%`;
+    const punkt = $('sk-ist');
+    punkt.hidden = !p.gueltig;
+    punkt.style.left = `${ist}%`;
+    punkt.classList.toggle('warn', !p.ok);
+    $('skala').setAttribute('aria-label', p.gueltig
+      ? `Pegelprobe: Pad LOW ${zahl(ist, 1)} Prozent, Soll ${soll} Prozent, Toleranz plus minus ${zahl(tol, 0)}`
+      : 'Pegelprobe ungültig');
+
+    setText('pg-ist', p.gueltig ? `${zahl(ist, 1)} %` : '–');
+    $('pg-ist').className = `v ${!p.gueltig ? 'mut' : p.ok ? 'green' : 'orange'}`;
+    setText('pg-soll', `${soll} %`);
+    setText('pg-proben', zahl(p.proben, 0));
+    setText('pg-fenster', `${p.perioden} T · ${zeitText(p.fenster_us / 1000)}`);
+    block.className = `block ist${p.gueltig && p.ok ? '' : ' warn'}`;
+
+    let wort;
+    if (!p.gueltig) {
+      urteil.className = 'verdict warn';
+      wort = 'ungültig';
+      setText('pg-urteil', 'ungültig – keine Probe im Fenster');
+    } else if (p.ok) {
+      urteil.className = 'verdict good';
+      wort = 'ok';
+      setText('pg-urteil', `ok – Pad ${zahl(ist, 1)} % LOW gegen Soll ${soll} %, `
+        + `${zahl(Math.abs(ist - soll), 1)} Prozentpunkte daneben`);
+    } else {
+      urteil.className = 'verdict warn';
+      wort = 'Abweichung';
+      setText('pg-urteil', `Abweichung – Pad ${zahl(ist, 1)} % LOW gegen Soll ${soll} %: zieht außen etwas an D0?`);
+    }
+    ansagen('pegel', `Pegelprobe ${wort}`);
+    setText('pg-alter', `Probe #${p.nr} · vor ${dauer(p.alter_ms)} · bei ${hzText(p.hz)}`);
+  }
+
+  /* Fadenkreuz ueber dem Signalbild und Neuzeichnen, wenn sich die Plotbreite
+   * aendert. modell: das Modell aus start.js (liest nur modell.zustand). */
+  function einrichten(modell) {
+    $('plot').addEventListener('pointermove', fadenkreuz);
+    $('plot').addEventListener('pointerleave', fadenkreuzWeg);
+    new ResizeObserver(() => {
+      const z = modell.zustand;
+      if (z && z.pwm.hz) signalZeichnen(z.pwm.hz, anteilLow(z), true);
+    }).observe($('plot'));
+  }
+
+  Dash.karten = Dash.karten || {};
+  Dash.karten.pwm = {zeigen, pegelZeigen, einrichten};
+})();
+
+/* Karte 03 -- Taster an D1: entprellter Zustand, Zaehler, Druckdauer und die
+ * Prell-Historie. Die Historie selbst fuehrt modell.js; hier wird sie nur
+ * gezeichnet, aus DOM-Bausteinen statt innerHTML. */
+(function () {
+  'use strict';
+  const Dash = window.Dash;
+  const {$, setText, el} = Dash.dom;
+  const {zahl, dauer, dauerKurz} = Dash.format;
+
+  let historieSchluessel = '';
+
+  /* modell: {historie, verpasst} aus modell.js */
+  function zeigen(z, modell) {
+    const t = z.taster;
+    setText('t-entprell', String(z.konst.entprell_ms));
+    $('t-zustand').classList.toggle('an', t.gedrueckt);
+    setText('t-gross', t.gedrueckt ? 'gedrückt' : 'offen');
+    setText('t-klein', `Pad D1 ${t.pad_high ? 'HIGH' : 'LOW'} · entprellt ${t.gedrueckt ? 'gedrückt' : 'offen'}`);
+    setText('t-betaetigungen', zahl(t.betaetigungen, 0));
+    setText('t-rohflanken', zahl(t.rohflanken, 0));
+
+    const losgelassen = [...modell.historie.values()].filter(e => !e.d).sort((x, y) => y.nr - x.nr)[0];
+    setText('t-druck', t.gedrueckt ? dauer(t.druck_ms) : losgelassen ? `${dauer(losgelassen.ms)}` : '–');
+    setText('t-verpasst', modell.verpasst ? `${modell.verpasst} Flanken nicht abgerufen` : '');
+    historieZeigen(z, modell);
+  }
+
+  function historieZeigen(z, modell) {
+    const eintraege = [...modell.historie.values()].sort((x, y) => y.nr - x.nr);
+    const schluessel = `${eintraege.length ? eintraege[0].nr : 0}|${eintraege.length}|${Math.floor(z.laufzeit_ms / 1000)}`;
+    if (schluessel === historieSchluessel) return;
+    historieSchluessel = schluessel;
+    const box = $('historie');
+    if (!eintraege.length) {
+      box.replaceChildren(el('div', 'leer', 'noch keine Tasterflanke seit dem Start des Boards'));
+      return;
+    }
+    const kopf = el('div', 'zeile kopf');
+    kopf.setAttribute('aria-hidden', 'true');
+    const kopfDauer = el('span', '', 'Dauer');
+    kopfDauer.setAttribute('style', 'text-align:right');
+    kopf.append(el('span', '', '#'), el('span', '', 'vor'), el('span'), el('span', '', 'Rohflanken'), kopfDauer);
+
+    const skala = Math.max(5, ...eintraege.map(e => e.roh));
+    const zeilen = eintraege.map(e => zeileBauen(z, e, skala));
+    box.replaceChildren(kopf, ...zeilen);
+  }
+
+  /* Eine Zeile: #nr, Alter, Richtung, Balken mit Rohflanken, Druckdauer. Eine
+   * gerade Zahl Rohflanken bekommt ein * -- dort fehlt mindestens eine. */
+  function zeileBauen(z, e, skala) {
+    const zeile = el('div', 'zeile');
+    zeile.setAttribute('role', 'listitem');
+    const roh = Number(e.roh);
+    const breite = Math.max(4, Math.round(roh / skala * 70));
+    const richtung = e.d ? 'gedrückt' : 'losgelassen';
+
+    const rich = el('span', 'rich', e.d ? '↓' : '↑');
+    rich.setAttribute('aria-hidden', 'true');
+
+    const strich = el('span', `roh${roh > 1 ? ' prellt' : ''}`);
+    strich.setAttribute('style', `width:${breite}%`);
+    const anzahl = el('span', 'zahl', roh % 2 === 0 ? `${roh} ` : `${roh}`);
+    if (roh % 2 === 0) anzahl.append(el('small', '', '*'));
+    anzahl.append(el('span', 'sr', ` Rohflanken${roh > 1 ? ', geprellt' : ', sauber'}`));
+    const balken = el('span', 'balken');
+    balken.append(strich, anzahl);
+
+    zeile.append(
+      el('span', 'nr', `#${Number(e.nr)}`),
+      el('span', 'alt', dauerKurz(z.laufzeit_ms - e.t)),
+      rich,
+      el('span', 'sr', `${richtung},`),
+      balken,
+      el('span', 'dauer', e.d ? '–' : dauer(Number(e.ms))));
+    return zeile;
+  }
+
+  Dash.karten = Dash.karten || {};
+  Dash.karten.taster = {zeigen};
+})();
+
+/* Karte 04 -- Board und WLAN: Chip, Flash, PSRAM, MAC, Kern, Pull-up-Gegenprobe,
+ * WLAN, Adresse, Heap, Takt der Tasks, HTTP. */
+(function () {
+  'use strict';
+  const Dash = window.Dash;
+  const {$, setText} = Dash.dom;
+  const {zahl, netzText, zeitText} = Dash.format;
+
+  function zeigen(z) {
+    const b = z.board;
+    const w = z.wlan;
+    const t = z.tasks;
+    setText('bd-bau', `Bau ${z.knoten.bau}`);
+    setText('bd-chip', `${b.chip} Rev. ${b.rev} · ${b.kerne} Kerne · ${b.mhz} MHz`);
+    const gebaut = z.konst.flash_gebaut_mb ? `gebaut für ${z.konst.flash_gebaut_mb} MB` : 'Bauziel unbekannt';
+    setText('bd-flash', `${b.flash_mb} MB laut Flash-ID · ${gebaut}`);
+    setText('bd-psram', `${zahl(b.psram_mb, 2)} MB als Heap`);
+    setText('bd-mac', b.mac);
+    setText('bd-idf', `${b.idf} · Arduino-Kern ${b.kern}`);
+    setText('bd-pullup', z.pullup.gehalten
+      ? 'extern, hält gegen den internen Pull-down · ok (Probe beim Start)'
+      : 'FEHLT? D1 fiel gegen den internen Pull-down auf LOW – oder der Taster war gedrückt');
+    $('bd-pullup').style.color = z.pullup.gehalten ? 'var(--green)' : 'var(--orange)';
+    let netz = `${netzText(w)} „${w.ssid}“`;
+    if (w.modus === 'heimnetz') netz += w.verbunden ? ` · RSSI ${w.rssi} dBm` : ' · getrennt';
+    if (w.modus === 'access_point') netz += ` · ${w.ap_offen ? 'offen' : 'WPA2'} · ${w.geraete} Gerät(e)`;
+    if (w.modem_sleep) netz += ' · Modem-Sleep an';
+    setText('bd-wlan', netz);
+    setText('bd-adresse', w.modus === 'heimnetz' ? `http://${w.ip}/ · http://${w.host}/` : `http://${w.ip}/`);
+    $('ap-warnung').hidden = !(w.modus === 'access_point' && w.ap_offen);
+    setText('bd-heap', `${zahl(z.heap.frei / 1024, 0)} KiB frei · min. ${zahl(z.heap.min_frei / 1024, 0)} KiB · `
+      + `PSRAM ${zahl(z.heap.psram_frei / 1048576, 2)} MiB frei`);
+    /* Takt von task_anwendung: Abweichung vom 1-ms-Abstand (LNFA-06). */
+    setText('bd-tasks', `Takt ±${zeitText(t.tick_max_us_1s / 1000)} letzte Sekunde · `
+      + `±${zeitText(t.tick_max_us / 1000)} seit Start · ${zahl(t.tick_verfehlt, 0)} verfehlt · `
+      + `Tick-Arbeit max ${zeitText(t.anwendung_max_us / 1000)}`);
+    setText('bd-http', `${zahl(z.http.anfragen, 0)} Anfragen · längste ${zahl(t.http_max_ms, 1)} ms · `
+      + `${z.http.live ?? 0} Live-Verbindung(en)`);
+  }
+
+  Dash.karten = Dash.karten || {};
+  Dash.karten.board = {zeigen};
+})();
+
+/* Karte 05 -- CAN ueber den MCP2518FD: Modus, OPMOD und begin() als Soll; Rahmen,
+ * Fehlerzaehler, Ueberlauf und Urteil als Ist; die eigene Flut, solange sie laeuft oder eine
+ * hinter ihr liegt, und ausser der Schleife die Flut des Partners mit der Bilanz dieses
+ * Knotens als Empfaenger (docs/entwurf/stufe-2b.md, 8); dazu der Chip Knoten in der Leiste. In FD-faehigen
+ * Builds der Umschalter Classic | FD (docs/entwurf/stufe-3.md, 7.3).
+ * Sichtbar nur mit can.aktiv (start.js). Felder: src/net/zustand_json.cpp, Block can. */
+(function () {
+  'use strict';
+  const Dash = window.Dash;
+  const {$, setText, ansagen} = Dash.dom;
+  const {zahl, dauer, zeitText} = Dash.format;
+
+  const MODUS = {normal: 'Normal', schleife_extern: 'Schleife extern', schleife_intern: 'Schleife intern'};
+  const ENDE = {vollstaendig: 'vollständig', abwesend: 'abgebrochen: Partner abwesend',
+                neustart: 'abgebrochen: Neustart des Partners', moduswechsel: 'abgebrochen: Moduswechsel'};
+
+  const hex8 = n => `0x${Number(n).toString(16).toUpperCase().padStart(8, '0')}`;
+
+  let formatVerbunden = false;
+
+  function bitrateText(c) {
+    const nominal = `${zahl(c.bitrate / 1000, 0)} kbit/s`;
+    return c.format === 'fd' ? `${nominal} + ${zahl(c.bitrate_daten / 1e6, 0)} Mbit/s FD` : `${nominal} Classic`;
+  }
+
+  /* Umschalter Classic | FD -- einmal verbinden; waehrend eines Wechsels gesperrt. */
+  function formatZeigen(c) {
+    const zeile = $('can-format');
+    zeile.hidden = !c.fd_faehig;
+    if (!c.fd_faehig) return;
+    if (!formatVerbunden) {
+      formatVerbunden = true;
+      for (const b of zeile.children) {
+        b.addEventListener('click', () => Dash.transport.aktion('api/can_format', {fd: b.dataset.fd}));
+      }
+    }
+    for (const b of zeile.children) {
+      b.setAttribute('aria-pressed', String((b.dataset.fd === '1') === (c.format === 'fd')));
+      b.disabled = Boolean(c.wechsel);
+    }
+  }
+
+  function urteil(c) {
+    if (c.fehler_treiber) {
+      return ['bad', `begin() meldet ${hex8(c.fehler_treiber)} – 5 V am Modul, SPI-Leitungen, Quarz?`];
+    }
+    if (c.zustand === 'bus_off') return ['bad', 'Bus-Off – der Controller sendet nicht mehr'];
+    if (c.wechsel || c.zustand === 'konfig') return ['warn', 'Moduswechsel läuft'];
+    if (c.mischbetrieb && c.mischbetrieb.erkannt) {
+      return ['bad', `Mischbetrieb Classic/FD – der Partner sendet nicht ${c.format === 'fd' ? 'FD' : 'Classic'}`
+        + ` (rx Format ${zahl(c.rx_format, 0)}); Format an beiden Knoten gleich stellen`];
+    }
+    if (c.zustand === 'eingeschraenkt') {
+      const ohne = c.modus === 'normal' ? ' – ohne Partner oder Abschluss fehlt die Bestätigung' : '';
+      return ['warn', `eingeschränkt: TEC ${c.tec}, REC ${c.rec}${ohne}`];
+    }
+    return ['good', `normal – ${MODUS[c.modus] || c.modus}, TEC ${c.tec}, REC ${c.rec}`];
+  }
+
+  /* empfangen null (Stufe 2b, Normal): den Empfang zaehlt der Partner -- zahl(null) ergaebe 0. */
+  function flutText(f) {
+    const zaehlt = f.empfangen !== null && f.empfangen !== undefined;
+    const rest = zaehlt
+      ? ` · empfangen ${zahl(f.empfangen, 0)} · Lücken ${zahl(f.luecken, 0)} · tx voll ${zahl(f.tx_voll, 0)}`
+      : ` · tx voll ${zahl(f.tx_voll, 0)} · Empfang zählt der Partner`;
+    if (f.laeuft || f.nachlauf) {
+      const lage = f.laeuft ? `Flut läuft, noch ${dauer(f.rest_ms)}` : 'Flut im Nachlauf';
+      return `${lage} · gesendet ${zahl(f.gesendet, 0)}${rest}`;
+    }
+    if (f.nr) {
+      return `letzte Flut (#${f.nr}): gesendet ${zahl(f.gesendet, 0)}${rest}`;
+    }
+    return '';
+  }
+
+  /* Bilanz als Empfaenger -- in der Schleife rechnet der Sender selbst ab. */
+  function flutPartnerText(c) {
+    const p = c.flut_partner;
+    if (!p || c.schleife) return '';
+    const bilanz = `empfangen ${zahl(p.empfangen, 0)} · Lücken ${zahl(p.luecken, 0)}`;
+    if (p.laeuft) {
+      return `Flut des Partners läuft seit ${dauer(p.dauer_ms)} · ${bilanz}${p.ab_anfang ? '' : ' · ohne Anfang'}`;
+    }
+    if (p.nr) {
+      const summe = p.empfangen + p.luecken;
+      const verlust = summe ? ` · Verlust ${zahl(100 * p.luecken / summe, 3)} %` : '';
+      return `letzte Flut des Partners (#${p.nr}): ${bilanz}${verlust} · rx Überlauf ${zahl(p.rx_ueberlauf, 0)} · `
+        + `${ENDE[p.ende] || p.ende}${p.ab_anfang ? '' : ' · ohne Anfang'}`;
+    }
+    return '';
+  }
+
+  function zeigen(z) {
+    const c = z.can;
+    const modus = MODUS[c.modus] || c.modus;
+    setText('c-knoten-text', `${z.knoten.rolle} · ${modus}${c.fd_faehig ? (c.format === 'fd' ? ' · FD' : ' · Classic') : ''}`);
+    setText('can-note', `${bitrateText(c)} · INT gepollt`);
+    formatZeigen(c);
+    setText('can-modus', c.wechsel ? `${modus} …` : modus);
+    setText('can-opmod', String(c.opmod));
+    setText('can-begin', c.fehler_treiber ? hex8(c.fehler_treiber) : '0 · ok');
+    setText('can-rx', zahl(c.rx, 0));
+    setText('can-tx', zahl(c.tx, 0));
+    setText('can-txvoll', zahl(c.tx_voll, 0));
+    setText('can-tecrec', `${c.tec} / ${c.rec}`);
+    setText('can-ueberlauf', c.ueberlauf_gesaettigt ? '≥ 255' : zahl(c.rx_ueberlauf, 0));
+    setText('can-stau', `${zahl(c.rx_stau, 0)} · ${zahl(c.rx_fremd, 0)}`);
+    setText('can-tick', `max ${zeitText(c.max_us_1s / 1000)} letzte Sekunde, ${zeitText(c.max_us / 1000)} seit Start`);
+    setText('can-polls', zahl(c.polls, 0));
+
+    const [klasse, text] = urteil(c);
+    $('can-urteil').className = `verdict ${klasse}`;
+    setText('can-urteil', text);
+    $('can-ist').className = `block ist${klasse === 'good' ? '' : ' warn'}`;
+    ansagen('can', `CAN ${c.zustand}`);
+
+    const flut = flutText(c.flut);
+    $('can-flut').hidden = !flut;
+    setText('can-flut', flut);
+    const partner = flutPartnerText(c);
+    $('can-flut-partner').hidden = !partner;
+    setText('can-flut-partner', partner);
+  }
+
+  Dash.karten = Dash.karten || {};
+  Dash.karten.can = {zeigen};
+})();
+
+/* Karte 06 -- Partner und Kreuz: Lage aus den Heartbeats, Alter, Alive, Luecken,
+ * Timeouts und seine LED; darunter L1 und RTT mit Urteil. In der Schleife ist der
+ * Partner dieser Knoten selbst (Auftrag, Abschnitt 3). Im Format FD dazu die Diagnose des
+ * Partners (docs/entwurf/stufe-3.md, 10). Sichtbar nur mit can.aktiv (start.js). Felder:
+ * src/net/zustand_json.cpp, Bloecke partner und latenz. */
+(function () {
+  'use strict';
+  const Dash = window.Dash;
+  const {$, setText, ansagen} = Dash.dom;
+  const {zahl, dauer, zeitText} = Dash.format;
+
+  /* Soll aus dem Auftrag -- die Firmware kennt nur die Grenze (konst.l1_deadline_us):
+   * LNFA-11 L1 in der Schleife hoechstens 3 ms, LNFA-01 L1 zwischen zwei Knoten 5 ms. */
+  const SOLL_SCHLEIFE_US = 3000;
+  const SOLL_KNOTEN_US = 5000;
+
+  const QUELLE = {start: 'Start', taster: 'Taster', befehl: 'serieller Befehl',
+                  dashboard: 'Dashboard', blinktest: 'Blinktest', can: 'CAN'};
+  const LAGE = {lebt: 'ok', abwesend: 'bad', unbekannt: 'warn'};
+
+  const us = v => zeitText(v / 1000);
+
+  function ledText(led) {
+    if (!led.bekannt) return '–';
+    if (led.blinkt) return 'blinkt';
+    return `${led.soll ? 'an' : 'aus'} · ${QUELLE[led.quelle] || led.quelle}`;
+  }
+
+  function urteil(l, schleife, grenze) {
+    if (!l.l1_anzahl) return ['', 'noch keine Quittung – Taster drücken'];
+    const soll = schleife ? SOLL_SCHLEIFE_US : SOLL_KNOTEN_US;
+    if (l.l1_p95_us <= soll && !l.deadline_verfehlt) {
+      return ['good', `ok – L1 p95 ${us(l.l1_p95_us)} höchstens ${us(soll)} (${schleife ? 'LNFA-11' : 'LNFA-01'})`];
+    }
+    if (!l.deadline_verfehlt) {
+      return ['warn', `über dem Soll – L1 p95 ${us(l.l1_p95_us)} gegen ${us(soll)}, Grenze ${us(grenze)} gehalten`];
+    }
+    return ['bad', `Grenze verletzt – ${zahl(l.deadline_verfehlt, 0)}-mal über ${us(grenze)}`];
+  }
+
+  /* Kommt nur im Format FD -- bis dahin verborgen. */
+  function diagnoseZeigen(d) {
+    $('partner-diagnose').hidden = !d;
+    if (!d) return;
+    setText('pd-kennung', d.kennung);
+    setText('pd-heap', `${zahl(d.heap_frei / 1024, 0)} KiB · ${zahl(d.heap_min / 1024, 0)} KiB`);
+    setText('pd-takt', `${us(d.tick_max_us)} · ${us(d.http_max_us)}`);
+    setText('pd-rtt', `${us(d.rtt_p50_us)} · ${us(d.rtt_p95_us)} · ${us(d.rtt_max_us)}`);
+    setText('pd-alter', `${dauer(d.alter_ms)} · ${zahl(d.anzahl, 0)}`);
+  }
+
+  function zeigen(z) {
+    const p = z.partner;
+    const l = z.latenz;
+    const schleife = z.can.schleife;
+    const bekannt = p.alive_empfangen > 0; /* nie gehoert: kein Alter, kein Alive -- auch wenn abwesend */
+    setText('partner-note', schleife ? 'Schleife · Partner = dieser Knoten' : `Knoten ${p.id === 1 ? 'A' : 'B'}`);
+    $('partner-lage').className = `chip ${LAGE[p.zustand] || 'warn'}`;
+    setText('partner-lage-text', p.zustand);
+    ansagen('partner', `Partner ${p.zustand}`);
+    setText('partner-alter', bekannt ? dauer(p.alter_ms) : '–');
+    setText('partner-alive', bekannt ? String(p.alive) : '–');
+    setText('partner-verpasst', zahl(p.verpasst, 0));
+    setText('partner-timeouts', zahl(p.timeouts, 0));
+    setText('partner-led', ledText(p.led));
+    diagnoseZeigen(p.diagnose);
+
+    const direkt = schleife && l.l1_direkt_us ? us(l.l1_direkt_us) : '–';
+    setText('lat-l1', l.l1_anzahl ? `${us(l.l1_letzte_us)} · ${direkt}` : '–');
+    setText('lat-l1-p95', l.l1_anzahl ? `${us(l.l1_p95_us)} · ${us(l.l1_max_us)} · ${zahl(l.l1_anzahl, 0)} Drücke` : '–');
+    setText('lat-deadline', `${zahl(l.deadline_verfehlt, 0)} von ${zahl(l.l1_anzahl, 0)} über ${us(z.konst.l1_deadline_us)}`
+      + ` · Quittungen fremd ${zahl(l.quittung_fremd, 0)}`);
+    setText('lat-rtt', l.pongs ? `${us(l.rtt_p50_us)} · ${us(l.rtt_p95_us)} · ${us(l.rtt_max_us)}` : '–');
+    setText('lat-pings', `${zahl(l.pings, 0)} · ${zahl(l.pongs, 0)} · fremd ${zahl(l.pong_fremd, 0)}`);
+
+    const [klasse, text] = urteil(l, schleife, z.konst.l1_deadline_us);
+    $('lat-urteil').className = klasse ? `verdict ${klasse}` : 'verdict';
+    setText('lat-urteil', text);
+    $('latenz-block').className = `block ist${!l.l1_anzahl ? ' leer' : klasse === 'good' ? '' : ' warn'}`;
+  }
+
+  Dash.karten = Dash.karten || {};
+  Dash.karten.partner = {zeigen};
+})();
+
+/* Start des Dashboards: haelt das Modell, zeichnet die geaenderten Karten,
+ * zeigt Kopf, Verbindung und Hinweise, sperrt die Bedienung, verdrahtet Knoepfe
+ * und Regler und startet den Transport. Laeuft als letzte Datei
+ * (web/manifest.txt) -- alle anderen Module stehen dann in window.Dash. */
+(function () {
+  'use strict';
+  const Dash = window.Dash;
+  const {$, setText, ansagen} = Dash.dom;
+  const {dauer, netzText} = Dash.format;
+  const transport = Dash.transport;
+  const karten = Dash.karten;
+
+  const modell = Dash.modell.neu();
+  const regler = {zieht: false, wunsch: null, unterwegs: false};
+  let hinweisTimer = 0;
+  let canSichtbar = false;
+
+  const gesperrt = () => !modell.zustand || transport.lage.fehlerInFolge >= transport.FEHLER_GETRENNT;
+
+  function hinweisZeigen(titel, text) {
+    setText('hinweis-titel', titel);
+    setText('hinweis-text', text);
+    $('hinweis').hidden = false;
+    clearTimeout(hinweisTimer);
+    hinweisTimer = setTimeout(() => { $('hinweis').hidden = true; }, 15000);
+  }
+
+  /* Neuer Zustand vom Transport. Bei fremdem Schema bleibt der alte stehen. */
+  function daten(d) {
+    const r = Dash.modell.uebernehmen(modell, d);
+    if (r.hinweis) hinweisZeigen(r.hinweis.titel, r.hinweis.text);
+    if (!r.ok) {
+      verbindungZeigen();
+      return;
+    }
+    zeichnen();
+  }
+
+  /* Nur Karten, deren Abschnitte sich geaendert haben (modell.js, KARTEN);
+   * Verbindung und Sperre immer. */
+  function zeichnen() {
+    const z = modell.zustand;
+    const geaendert = modell.flags;
+    if (geaendert.kopf) kopfZeigen(z);
+    if (geaendert.led) karten.led.zeigen(z, regler);
+    if (geaendert.pwm) karten.pwm.zeigen(z);
+    if (geaendert.pegel) karten.pwm.pegelZeigen(z);
+    if (geaendert.taster) karten.taster.zeigen(z, modell);
+    if (geaendert.board) karten.board.zeigen(z);
+    canKartenZeigen(z, geaendert);
+    verbindungZeigen();
+  }
+
+  /* Stufe 2: Karten 05 und 06 samt Chip Knoten nur mit CAN (modell.mitCan). Werden
+   * sie sichtbar, zeichnen sie sofort, auch ohne Aenderungsflag. */
+  function canKartenZeigen(z, geaendert) {
+    const can = Dash.modell.mitCan(z);
+    const neu = can && !canSichtbar;
+    if (can !== canSichtbar) {
+      canSichtbar = can;
+      for (const id of ['karte-can', 'karte-partner', 'c-knoten']) $(id).hidden = !can;
+    }
+    if (!can) return;
+    if (neu || geaendert.can) karten.can.zeigen(z);
+    if (neu || geaendert.partner) karten.partner.zeigen(z);
+  }
+
+  function verbindungZeigen() {
+    const lage = transport.lage;
+    let klasse = 'ok';
+    let wort = 'verbunden';
+    let text = `Abfrage · ${Math.round(lage.antwortMs)} ms`;
+    if (!modell.zustand) {
+      klasse = 'bad'; wort = 'verbinde'; text = lage.fehlerInFolge ? 'keine Antwort …' : 'verbinde …';
+    } else if (lage.fehlerInFolge >= transport.FEHLER_GETRENNT) {
+      klasse = 'bad'; wort = 'getrennt';
+      text = `getrennt · Stand vor ${dauer(performance.now() - lage.letzterErfolg)}`;
+    } else if (transport.liveLaeuft()) {
+      wort = 'live'; text = 'live · Push vom Board';
+    } else if (lage.fehlerInFolge > 0 || lage.antwortMs > transport.LANGSAM_MS) {
+      klasse = 'warn'; wort = 'langsam'; text = `langsam · ${Math.round(lage.antwortMs)} ms`;
+    }
+    $('c-verbindung').className = `chip ${klasse}`;
+    setText('c-verbindung-text', text);
+    ansagen('verbindung', `Verbindung ${wort}`);
+    document.body.classList.toggle('getrennt', !!modell.zustand && lage.fehlerInFolge >= transport.FEHLER_GETRENNT);
+    bedienungSperren();
+  }
+
+  function bedienungSperren() {
+    const aus = gesperrt();
+    const blinkt = !!(modell.zustand && modell.zustand.led.blinkt);
+    $('b-led').disabled = aus;
+    $('r-hell').disabled = aus;
+    $('b-blinken').disabled = aus || blinkt;
+    $('b-pegel').disabled = aus || blinkt;
+    for (const b of $('stufen').children) b.disabled = aus;
+  }
+
+  function kopfZeigen(z) {
+    const w = z.wlan;
+    setText('c-netz', netzText(w) + (w.modus === 'access_point' ? (w.ap_offen ? ' · offen' : ' · WPA2') : ''));
+    setText('c-adresse', w.ip);
+    setText('c-laufzeit', dauer(z.laufzeit_ms));
+  }
+
+  /* Hoechstens eine Anfrage unterwegs; danach geht der zuletzt gewuenschte Wert. */
+  async function reglerSenden(prozent) {
+    regler.wunsch = prozent;
+    if (regler.unterwegs) return;
+    regler.unterwegs = true;
+    while (regler.wunsch !== null) {
+      const wert = regler.wunsch;
+      regler.wunsch = null;
+      if (modell.zustand && modell.zustand.led.hell_prozent === wert) continue;
+      await transport.aktion('api/hell', {prozent: wert});
+    }
+    regler.unterwegs = false;
+  }
+
+  /* ----------------------------------------------------------- Bedienung */
+  $('b-led').addEventListener('click', () => transport.aktion('api/led'));
+  $('b-blinken').addEventListener('click', () => transport.aktion('api/blinken'));
+  $('b-pegel').addEventListener('click', () => transport.aktion('api/pegel'));
+
+  const r = $('r-hell');
+  r.addEventListener('input', () => {
+    regler.zieht = true;
+    karten.led.reglerLabel(Number(r.value), modell.zustand);
+    reglerSenden(Number(r.value));
+  });
+  r.addEventListener('change', () => {
+    regler.zieht = false;
+    reglerSenden(Number(r.value));
+  });
+
+  karten.pwm.einrichten(modell);
+  bedienungSperren();
+  transport.starten({daten, status: verbindungZeigen, hinweis: hinweisZeigen, gesperrt});
+})();
+</script>
+</body>
+</html>

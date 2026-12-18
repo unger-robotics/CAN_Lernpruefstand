@@ -1,0 +1,19 @@
+# Firmware XIAO ESP32-S3: ignoriert wird, was erzeugt wird oder geheim ist.
+# Uebernommen aus der frueheren Code/.gitignore (automatisiertes-fahren).
+
+# Zugangsdaten des Dashboards -- nie ins Repository (make zugang)
+src/zugang.h
+
+# Bau-Kennung, schreibt tools/pio_vorbau.py vor jedem Bau
+src/konfig/bau_kennung.h
+
+# PlatformIO-Bau (make clean) und cantools-Umgebung (make can-venv)
+.pio/
+.venv/
+
+# Werkzeugcaches
+compile_commands.json
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

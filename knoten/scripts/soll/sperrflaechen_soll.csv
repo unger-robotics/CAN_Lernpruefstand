@@ -1,0 +1,16 @@
+Name;Art;x;y;Mass;Quelle
+H1;Sperrkreis Radius;4.00;4.00;2.89;V0.2, von Hand am 20.11.2026: PLATZIERUNG.md (Stufe 3 freigegeben 17.11.2026) H1 Mitte (4,00 | 4,00), Freiraum 2,89 mm (Hülsenecke DI 10MM, Nr. 24)
+H2;Sperrkreis Radius;39.11;4.00;2.89;V0.2: PLATZIERUNG.md H2 Mitte (39,11 | 4,00), Freiraum 2,89 mm
+H3;Sperrkreis Radius;4.00;88.55;2.89;V0.2: PLATZIERUNG.md H3 Mitte (4,00 | 88,55), Freiraum 2,89 mm
+H4;Sperrkreis Radius;39.11;88.55;2.89;V0.2: PLATZIERUNG.md H4 Mitte (39,11 | 88,55), Freiraum 2,89 mm
+Modul-H2;Sperrkreis Radius;3.50;51.05;3.50;V0.2: J2 bei (0,50 | 48,05) (PLATZIERUNG.md) + Modul-H2 (3,0 | 3,0) (Anforderungen S1); Unterlegscheibe Ø 7 mm (Anforderungen, Platz für die Hülse)
+H1;NPTH-Sperrkreis Durchmesser;4.00;4.00;3.80;Loch 3,2 mm (F6) + 2 x 0,30 mm Loch zu Kupfer
+H2;NPTH-Sperrkreis Durchmesser;39.11;4.00;3.80;Loch 3,2 mm (F6) + 2 x 0,30 mm Loch zu Kupfer
+H3;NPTH-Sperrkreis Durchmesser;4.00;88.55;3.80;Loch 3,2 mm (F6) + 2 x 0,30 mm Loch zu Kupfer
+H4;NPTH-Sperrkreis Durchmesser;39.11;88.55;3.80;Loch 3,2 mm (F6) + 2 x 0,30 mm Loch zu Kupfer
+Modul-H2;NPTH-Sperrkreis Durchmesser;3.50;51.05;3.80;Loch 3,2 mm (F5) + 2 x 0,30 mm Loch zu Kupfer
+Modul-H1;NPTH-Sperrkreis Durchmesser;35.50;51.05;3.80;V0.2: J2 bei (0,50 | 48,05) + Modul-H1 (35,0 | 3,0) (S1); Loch 3,2 mm (F5) + 2 x 0,30 mm
+Kante oben;Sperrstreifen Breite;0;0;0.50;Kupfer zur Kante 0,5 mm (Nutzer, Stufe 4 Teil B)
+Kante unten;Sperrstreifen Breite;0;92.55;0.50;Kupfer zur Kante 0,5 mm; V0.2 Unterkante bei 92,55 mm (PLATZIERUNG.md)
+Kante links;Sperrstreifen Breite;0;0;0.50;Kupfer zur Kante 0,5 mm
+Kante rechts;Sperrstreifen Breite;43.11;0;0.50;Kupfer zur Kante 0,5 mm

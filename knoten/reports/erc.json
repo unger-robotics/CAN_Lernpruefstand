@@ -1,0 +1,20 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-17T18:46:16",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/22d12fe0-eabb-580c-96d2-e5354f7d75cc",
+            "violations": []
+        }
+    ],
+    "source": "CAN_Lernpruefstand.kicad_sch"
+}

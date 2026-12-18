@@ -1,0 +1,15 @@
+/* Design-Tokens des AMR-Farbdesigns (latex/AMR-Dashboard-Farbdesign.pdf).
+ * Farben nur ueber diese Tokens, nie als Literal in anderen Dateien. */
+:root{
+  --bg:#0B131E;    --panel:#111C2B;  --panel2:#0E1826;  --line:#1D2C40;
+  --cyan:#00E5FF;  --green:#00FF66;  --orange:#FF8A3D;  --red:#FF3B5C;
+  --txt:#E6EEF5;   --mut:#8FA3B8;    --dim:#5C6E82;     --hell:#EAF3FB;
+  --r:10px;
+  --bg-a94:rgba(11,19,30,.94);
+  --cyan-a09:rgba(0,229,255,.09);  --cyan-a15:rgba(0,229,255,.15);  --cyan-a25:rgba(0,229,255,.25);
+  --green-a35:rgba(0,255,102,.35); --orange-a45:rgba(255,138,61,.45);
+  --red-a06:rgba(255,59,92,.06);   --red-a12:rgba(255,59,92,.12);
+  --red-a25:rgba(255,59,92,.25);   --red-a45:rgba(255,59,92,.45);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --disp:'Oswald','Avenir Next Condensed','Helvetica Neue',system-ui,sans-serif;
+}

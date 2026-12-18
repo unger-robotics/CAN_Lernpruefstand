@@ -1,0 +1,3123 @@
+(export
+	(version "E")
+	(design
+		(source "/Users/jan/daten/projekts/KiCad/CAN_Lernpruefstand/knoten/CAN_Lernpruefstand.kicad_sch")
+		(date "2026-11-17T18:46:17")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "CAN-Lernprüfstand – Knotenplatine V0.2")
+				(company)
+				(rev "V0.2")
+				(date "2026-11-17")
+				(source "CAN_Lernpruefstand.kicad_sch")
+				(comment
+					(number "1")
+					(value "Quelle: doku/Anforderungen.md (V0.2, Stand 2026-11-17)")
+				)
+				(comment
+					(number "2")
+					(value "erzeugt durch knoten/scripts/gen_schematic.py, nicht von Hand ändern")
+				)
+				(comment
+					(number "3")
+					(value "Ein Knoten; baugleich für vier Knoten bestückt (Festlegungen A1, A5)")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "D1")
+			(value "1N5817")
+			(footprint "CAN_Lernpruefstand:D_DO-41_SOD81_P10.16mm_Horizontal")
+			(description "Schottky-Diode 1N5817, DO-41: Anode an J6-1 (5V_EXT), Kathode an 5V_D1 (F12)")
+			(fields
+				(field
+					(name "Hersteller") "onsemi oder Vishay")
+				(field
+					(name "MPN") "1N5817")
+				(field
+					(name "Bezug") "Reichelt 1N 5817")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:D_DO-41_SOD81_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schottky-Diode 1N5817, DO-41: Anode an J6-1 (5V_EXT), Kathode an 5V_D1 (F12)")
+			)
+			(libsource
+				(lib "Diode")
+				(part "1N5817")
+				(description "20V 1A Schottky Barrier Rectifier Diode, DO-41")
+			)
+			(property
+				(name "Hersteller")
+				(value "onsemi oder Vishay")
+			)
+			(property
+				(name "MPN")
+				(value "1N5817")
+			)
+			(property
+				(name "Bezug")
+				(value "Reichelt 1N 5817")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*DO?41*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c25913ff-ada0-511b-822e-27cd0bd49a53")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H1")
+			(value "M3")
+			(footprint "CAN_Lernpruefstand:MountingHole_3.2mm_M3")
+			(description "Befestigungsloch M3 in der Ecke, NPTH 3,2 mm")
+			(fields
+				(field
+					(name "Hersteller")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "Bezug") "kein Bestellteil")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Befestigungsloch M3 in der Ecke, NPTH 3,2 mm")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Hersteller")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "Bezug")
+				(value "kein Bestellteil")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "071809de-8fcf-5726-9d2f-07e8c10c3a6e")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H2")
+			(value "M3")
+			(footprint "CAN_Lernpruefstand:MountingHole_3.2mm_M3")
+			(description "Befestigungsloch M3 in der Ecke, NPTH 3,2 mm")
+			(fields
+				(field
+					(name "Hersteller")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "Bezug") "kein Bestellteil")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Befestigungsloch M3 in der Ecke, NPTH 3,2 mm")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Hersteller")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "Bezug")
+				(value "kein Bestellteil")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a126f0b1-2e4e-5c66-8bda-ddb0591881e8")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H3")
+			(value "M3")
+			(footprint "CAN_Lernpruefstand:MountingHole_3.2mm_M3")
+			(description "Befestigungsloch M3 in der Ecke, NPTH 3,2 mm")
+			(fields
+				(field
+					(name "Hersteller")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "Bezug") "kein Bestellteil")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Befestigungsloch M3 in der Ecke, NPTH 3,2 mm")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Hersteller")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "Bezug")
+				(value "kein Bestellteil")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8856a11a-782a-5834-be60-dc6612a55e88")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H4")
+			(value "M3")
+			(footprint "CAN_Lernpruefstand:MountingHole_3.2mm_M3")
+			(description "Befestigungsloch M3 in der Ecke, NPTH 3,2 mm")
+			(fields
+				(field
+					(name "Hersteller")
+				)
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "Bezug") "kein Bestellteil")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Befestigungsloch M3 in der Ecke, NPTH 3,2 mm")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Hersteller")
+				(value "")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "Bezug")
+				(value "kein Bestellteil")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f7885403-7e80-5df5-8001-7de8740dfc57")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "2x MPE 094-1-007")
+			(footprint "CAN_Lernpruefstand:XIAO_ESP32S3_Sockel_2x07_P2.54mm_Reihe15.24mm")
+			(description "Aufnahme XIAO ESP32-S3 / Plus aus 2 Buchsenleisten 1x7, 2,54 mm, Höhe 8,50 mm")
+			(fields
+				(field
+					(name "Hersteller") "Binder")
+				(field
+					(name "MPN") "MPE 094-1-007, 2 Stück")
+				(field
+					(name "Bezug") "Reichelt MPE 094-1-007")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:XIAO_ESP32S3_Sockel_2x07_P2.54mm_Reihe15.24mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Aufnahme XIAO ESP32-S3 / Plus aus 2 Buchsenleisten 1x7, 2,54 mm, Höhe 8,50 mm")
+			)
+			(libsource
+				(lib "CAN_Lernpruefstand")
+				(part "XIAO_ESP32S3_14P")
+				(description "Aufnahme XIAO ESP32-S3 / Plus, 14 Randanschluesse (2 x Buchsenleiste 1x07). Pin 1-7 = D0-D6, Pin 8-14 = D7, D8, D9, D10, 3V3, GND, 5V. D-Nummer = GPIO laut Seeed-Wiki (S5).")
+			)
+			(property
+				(name "Hersteller")
+				(value "Binder")
+			)
+			(property
+				(name "MPN")
+				(value "MPE 094-1-007, 2 Stück")
+			)
+			(property
+				(name "Bezug")
+				(value "Reichelt MPE 094-1-007")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "XIAO ESP32S3 socket connector")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0989f97d-1963-5c9e-a980-926f674bf07d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "2x MPE 094-1-006")
+			(footprint "CAN_Lernpruefstand:Soldered_333020_Sockel_2x06_P2.54mm_Reihe19.00mm")
+			(description "Aufnahme CAN-Modul DEBO CAN MCP2518 (Soldered 333020) aus 2 Buchsenleisten 1x6, 2,54 mm, Höhe 8,50 mm")
+			(fields
+				(field
+					(name "Hersteller") "Binder")
+				(field
+					(name "MPN") "MPE 094-1-006, 2 Stück")
+				(field
+					(name "Bezug") "Reichelt MPE 094-1-006")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:Soldered_333020_Sockel_2x06_P2.54mm_Reihe19.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Aufnahme CAN-Modul DEBO CAN MCP2518 (Soldered 333020) aus 2 Buchsenleisten 1x6, 2,54 mm, Höhe 8,50 mm")
+			)
+			(libsource
+				(lib "CAN_Lernpruefstand")
+				(part "Soldered_333020_12P")
+				(description "Aufnahme CAN-Modul Soldered 333020 (DEBO CAN MCP2518), 2 x Buchsenleiste 1x06. Pin 1-6 = Modul-K2-1..6 (VCC, GND, SCK, SDO, SDI, NCS), Pin 7-12 = Modul-K1-1..6 (VCC, GND, INT1, INT0, INT, CLKO). VCC = 5V. S1.")
+			)
+			(property
+				(name "Hersteller")
+				(value "Binder")
+			)
+			(property
+				(name "MPN")
+				(value "MPE 094-1-006, 2 Stück")
+			)
+			(property
+				(name "Bezug")
+				(value "Reichelt MPE 094-1-006")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "CAN MCP2518FD Soldered module socket connector")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "117ca476-deba-58a1-8222-b61213c62195")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "MKDS 1,5/2-5,08")
+			(footprint "TerminalBlock_CAN_Lernpruefstand:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+			(description "GND-Klemme, 2-polig, beide Pole GND")
+			(fields
+				(field
+					(name "Hersteller") "Phoenix Contact")
+				(field
+					(name "MPN") "MKDS 1,5/2-5,08 (1715721)")
+				(field
+					(name "Bezug") "Reichelt MKDS 1,5 2 5,08")
+				(field
+					(name "Footprint") "TerminalBlock_CAN_Lernpruefstand:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "GND-Klemme, 2-polig, beide Pole GND")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Screw_Terminal_01x02")
+				(description "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Hersteller")
+				(value "Phoenix Contact")
+			)
+			(property
+				(name "MPN")
+				(value "MKDS 1,5/2-5,08 (1715721)")
+			)
+			(property
+				(name "Bezug")
+				(value "Reichelt MKDS 1,5 2 5,08")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "screw terminal")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TerminalBlock*:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "aac5e389-acb3-5ee3-ab09-945253ffbaa7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "MPE 087-1-006")
+			(footprint "Connector_CAN_Lernpruefstand:PinHeader_1x06_P2.54mm_Vertical")
+			(description "Messleiste, Stiftleiste 1x6: 1 GND, 2 SCK, 3 MOSI, 4 MISO, 5 nCS, 6 INT")
+			(fields
+				(field
+					(name "Hersteller") "Binder")
+				(field
+					(name "MPN") "MPE 087-1-006")
+				(field
+					(name "Bezug") "Reichelt MPE 087-1-006")
+				(field
+					(name "Footprint") "Connector_CAN_Lernpruefstand:PinHeader_1x06_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Messleiste, Stiftleiste 1x6: 1 GND, 2 SCK, 3 MOSI, 4 MISO, 5 nCS, 6 INT")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x06_Pin")
+				(description "Generic connector, single row, 01x06, script generated")
+			)
+			(property
+				(name "Hersteller")
+				(value "Binder")
+			)
+			(property
+				(name "MPN")
+				(value "MPE 087-1-006")
+			)
+			(property
+				(name "Bezug")
+				(value "Reichelt MPE 087-1-006")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6fe3f9fc-207c-5dd5-ba81-aa1344837268")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "Wannenstecker 2x5")
+			(footprint "Connector_CAN_Lernpruefstand:IDC-Header_2x05_P2.54mm_Vertical")
+			(description "Erweiterung, Wannenstecker 2x5, 2,54 mm: 1 D0, 2 D1, 3 D4, 4 D5, 5 D6, 6 D7 (über R3 bis R8), 7 und 8 frei, 9 GND, 10 3V3 (F9)")
+			(fields
+				(field
+					(name "Hersteller") "offen")
+				(field
+					(name "MPN") "Typ offen, Maße nach CNC Tech 3020-10-0100-00 (Nr. 34)")
+				(field
+					(name "Bezug") "vorhanden beim Nutzer")
+				(field
+					(name "Footprint") "Connector_CAN_Lernpruefstand:IDC-Header_2x05_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Erweiterung, Wannenstecker 2x5, 2,54 mm: 1 D0, 2 D1, 3 D4, 4 D5, 5 D6, 6 D7 (über R3 bis R8), 7 und 8 frei, 9 GND, 10 3V3 (F9)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_02x05_Odd_Even")
+				(description "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Hersteller")
+				(value "offen")
+			)
+			(property
+				(name "MPN")
+				(value "Typ offen, Maße nach CNC Tech 3020-10-0100-00 (Nr. 34)")
+			)
+			(property
+				(name "Bezug")
+				(value "vorhanden beim Nutzer")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_2x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ca5f901e-48ce-5005-9533-239e3ffb7337")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "10")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J6")
+			(value "MKDS 1,5/2-5,08")
+			(footprint "TerminalBlock_CAN_Lernpruefstand:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+			(description "Einspeisung 5 V, Klemme 2-polig: 1 5V_EXT, 2 GND (F12)")
+			(fields
+				(field
+					(name "Hersteller") "Phoenix Contact")
+				(field
+					(name "MPN") "MKDS 1,5/2-5,08 (1715721)")
+				(field
+					(name "Bezug") "Reichelt MKDS 1,5 2 5,08")
+				(field
+					(name "Footprint") "TerminalBlock_CAN_Lernpruefstand:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Einspeisung 5 V, Klemme 2-polig: 1 5V_EXT, 2 GND (F12)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Screw_Terminal_01x02")
+				(description "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Hersteller")
+				(value "Phoenix Contact")
+			)
+			(property
+				(name "MPN")
+				(value "MKDS 1,5/2-5,08 (1715721)")
+			)
+			(property
+				(name "Bezug")
+				(value "Reichelt MKDS 1,5 2 5,08")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "screw terminal")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TerminalBlock*:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3410778b-5fdf-5850-8f97-d2dc2be2c56b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP2")
+			(value "MPE 087-1-002")
+			(footprint "Connector_CAN_Lernpruefstand:PinHeader_1x02_P2.54mm_Vertical")
+			(description "Steckbrücke LED1: Pin 1 Kathode LED1, Pin 2 D0 (F11)")
+			(fields
+				(field
+					(name "Hersteller") "Binder; MPE-Garry")
+				(field
+					(name "MPN") "MPE 087-1-002 mit Kurzschlussbrücke MPE 149")
+				(field
+					(name "Bezug") "Stiftleiste vorhanden, Kurzschlussbrücke kaufen")
+				(field
+					(name "Footprint") "Connector_CAN_Lernpruefstand:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Steckbrücke LED1: Pin 1 Kathode LED1, Pin 2 D0 (F11)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
+			)
+			(property
+				(name "Hersteller")
+				(value "Binder; MPE-Garry")
+			)
+			(property
+				(name "MPN")
+				(value "MPE 087-1-002 mit Kurzschlussbrücke MPE 149")
+			)
+			(property
+				(name "Bezug")
+				(value "Stiftleiste vorhanden, Kurzschlussbrücke kaufen")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "85094c3c-fee3-57e4-9ea3-1adbb484ef96")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP3")
+			(value "MPE 087-1-002")
+			(footprint "Connector_CAN_Lernpruefstand:PinHeader_1x02_P2.54mm_Vertical")
+			(description "Steckbrücke S1: Pin 1 Knoten R2/S1, Pin 2 D1 (F11)")
+			(fields
+				(field
+					(name "Hersteller") "Binder; MPE-Garry")
+				(field
+					(name "MPN") "MPE 087-1-002 mit Kurzschlussbrücke MPE 149")
+				(field
+					(name "Bezug") "Stiftleiste vorhanden, Kurzschlussbrücke kaufen")
+				(field
+					(name "Footprint") "Connector_CAN_Lernpruefstand:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Steckbrücke S1: Pin 1 Knoten R2/S1, Pin 2 D1 (F11)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
+			)
+			(property
+				(name "Hersteller")
+				(value "Binder; MPE-Garry")
+			)
+			(property
+				(name "MPN")
+				(value "MPE 087-1-002 mit Kurzschlussbrücke MPE 149")
+			)
+			(property
+				(name "Bezug")
+				(value "Stiftleiste vorhanden, Kurzschlussbrücke kaufen")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "01d9e323-9c4f-575e-8204-893dce243dee")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP4")
+			(value "MPE 087-1-002")
+			(footprint "Connector_CAN_Lernpruefstand:PinHeader_1x02_P2.54mm_Vertical")
+			(description "Steckbrücke Einspeisung: Pin 1 5V_D1, Pin 2 5V; USB-Kabel nur bei gezogener JP4 (F12, F13)")
+			(fields
+				(field
+					(name "Hersteller") "Binder; MPE-Garry")
+				(field
+					(name "MPN") "MPE 087-1-002 mit Kurzschlussbrücke MPE 149")
+				(field
+					(name "Bezug") "Stiftleiste vorhanden, Kurzschlussbrücke kaufen")
+				(field
+					(name "Footprint") "Connector_CAN_Lernpruefstand:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Steckbrücke Einspeisung: Pin 1 5V_D1, Pin 2 5V; USB-Kabel nur bei gezogener JP4 (F12, F13)")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
+			)
+			(property
+				(name "Hersteller")
+				(value "Binder; MPE-Garry")
+			)
+			(property
+				(name "MPN")
+				(value "MPE 087-1-002 mit Kurzschlussbrücke MPE 149")
+			)
+			(property
+				(name "Bezug")
+				(value "Stiftleiste vorhanden, Kurzschlussbrücke kaufen")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "77eea1d1-f25a-59c2-b877-2adff41fc0f6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "LED1")
+			(value "L-7104SURDK rot")
+			(footprint "CAN_Lernpruefstand:LED_D3.0mm")
+			(description "LED rot, 3 mm")
+			(fields
+				(field
+					(name "Hersteller") "Kingbright")
+				(field
+					(name "MPN") "L-7104SURDK")
+				(field
+					(name "Bezug") "Reichelt KBT L-7104SURDK (Art. 391941)")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:LED_D3.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "LED rot, 3 mm")
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Hersteller")
+				(value "Kingbright")
+			)
+			(property
+				(name "MPN")
+				(value "L-7104SURDK")
+			)
+			(property
+				(name "Bezug")
+				(value "Reichelt KBT L-7104SURDK (Art. 391941)")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "38dadf2f-2128-541a-b459-a8e0b2590e96")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "3k9")
+			(footprint "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(description "LED-Vorwiderstand 3,9 kOhm")
+			(fields
+				(field
+					(name "Hersteller") "Yageo")
+				(field
+					(name "MPN") "MF0207FTE52-3K9")
+				(field
+					(name "Bezug") "Reichelt METALL 3,90K (Art. 11706)")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "LED-Vorwiderstand 3,9 kOhm")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Hersteller")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "MF0207FTE52-3K9")
+			)
+			(property
+				(name "Bezug")
+				(value "Reichelt METALL 3,90K (Art. 11706)")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ee893280-0aaa-5f57-af16-59b7a82f7a8d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "10k")
+			(footprint "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(description "Pull-up für S1, 10 kOhm")
+			(fields
+				(field
+					(name "Hersteller") "Yageo")
+				(field
+					(name "MPN") "MF0207FTE52-10K")
+				(field
+					(name "Bezug") "Reichelt METALL 10,0K (Art. 11449)")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Pull-up für S1, 10 kOhm")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Hersteller")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "MF0207FTE52-10K")
+			)
+			(property
+				(name "Bezug")
+				(value "Reichelt METALL 10,0K (Art. 11449)")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f78287e7-2abb-5253-81bd-6df059d19cc9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "330")
+			(footprint "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(description "Schutzwiderstand 330 Ohm zwischen D0 und J5-1 (F10)")
+			(fields
+				(field
+					(name "Hersteller") "Yageo")
+				(field
+					(name "MPN") "MF0207FTE52-330R")
+				(field
+					(name "Bezug") "Sortiment des Nutzers; Reichelt METALL 330")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schutzwiderstand 330 Ohm zwischen D0 und J5-1 (F10)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Hersteller")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "MF0207FTE52-330R")
+			)
+			(property
+				(name "Bezug")
+				(value "Sortiment des Nutzers; Reichelt METALL 330")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "61c682ed-e337-552a-a817-74c1edae7ef9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "330")
+			(footprint "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(description "Schutzwiderstand 330 Ohm zwischen D1 und J5-2 (F10)")
+			(fields
+				(field
+					(name "Hersteller") "Yageo")
+				(field
+					(name "MPN") "MF0207FTE52-330R")
+				(field
+					(name "Bezug") "Sortiment des Nutzers; Reichelt METALL 330")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schutzwiderstand 330 Ohm zwischen D1 und J5-2 (F10)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Hersteller")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "MF0207FTE52-330R")
+			)
+			(property
+				(name "Bezug")
+				(value "Sortiment des Nutzers; Reichelt METALL 330")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0aabeb0a-2f31-52d9-b3a5-31ab1090ea3c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "330")
+			(footprint "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(description "Schutzwiderstand 330 Ohm zwischen D4 und J5-3 (F10)")
+			(fields
+				(field
+					(name "Hersteller") "Yageo")
+				(field
+					(name "MPN") "MF0207FTE52-330R")
+				(field
+					(name "Bezug") "Sortiment des Nutzers; Reichelt METALL 330")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schutzwiderstand 330 Ohm zwischen D4 und J5-3 (F10)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Hersteller")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "MF0207FTE52-330R")
+			)
+			(property
+				(name "Bezug")
+				(value "Sortiment des Nutzers; Reichelt METALL 330")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "21277c9c-da6d-597a-bbef-c0458a243bdd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "330")
+			(footprint "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(description "Schutzwiderstand 330 Ohm zwischen D5 und J5-4 (F10)")
+			(fields
+				(field
+					(name "Hersteller") "Yageo")
+				(field
+					(name "MPN") "MF0207FTE52-330R")
+				(field
+					(name "Bezug") "Sortiment des Nutzers; Reichelt METALL 330")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schutzwiderstand 330 Ohm zwischen D5 und J5-4 (F10)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Hersteller")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "MF0207FTE52-330R")
+			)
+			(property
+				(name "Bezug")
+				(value "Sortiment des Nutzers; Reichelt METALL 330")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8a0eec98-07e0-5e22-8a79-7226f9d6149e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "330")
+			(footprint "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(description "Schutzwiderstand 330 Ohm zwischen D6 und J5-5 (F10)")
+			(fields
+				(field
+					(name "Hersteller") "Yageo")
+				(field
+					(name "MPN") "MF0207FTE52-330R")
+				(field
+					(name "Bezug") "Sortiment des Nutzers; Reichelt METALL 330")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schutzwiderstand 330 Ohm zwischen D6 und J5-5 (F10)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Hersteller")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "MF0207FTE52-330R")
+			)
+			(property
+				(name "Bezug")
+				(value "Sortiment des Nutzers; Reichelt METALL 330")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dadaabdc-24a9-5d9c-bfcd-b9c085dc59c3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "330")
+			(footprint "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+			(description "Schutzwiderstand 330 Ohm zwischen D7 und J5-6 (F10)")
+			(fields
+				(field
+					(name "Hersteller") "Yageo")
+				(field
+					(name "MPN") "MF0207FTE52-330R")
+				(field
+					(name "Bezug") "Sortiment des Nutzers; Reichelt METALL 330")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schutzwiderstand 330 Ohm zwischen D7 und J5-6 (F10)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Hersteller")
+				(value "Yageo")
+			)
+			(property
+				(name "MPN")
+				(value "MF0207FTE52-330R")
+			)
+			(property
+				(name "Bezug")
+				(value "Sortiment des Nutzers; Reichelt METALL 330")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2f616e46-8074-554b-ad12-fca494682db2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "S1")
+			(value "B3F-1002")
+			(footprint "CAN_Lernpruefstand:SW_PUSH_6mm")
+			(description "Taster, Schließer, 6 mm x 6 mm")
+			(fields
+				(field
+					(name "Hersteller") "Omron")
+				(field
+					(name "MPN") "B3F-1002")
+				(field
+					(name "Bezug") "Reichelt OMR B3F-1002 (Art. 258312)")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:SW_PUSH_6mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Taster, Schließer, 6 mm x 6 mm")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Hersteller")
+				(value "Omron")
+			)
+			(property
+				(name "MPN")
+				(value "B3F-1002")
+			)
+			(property
+				(name "Bezug")
+				(value "Reichelt OMR B3F-1002 (Art. 258312)")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a14fdda7-148a-5506-93e5-8b4002925550")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP1")
+			(value "Keystone 5011")
+			(footprint "CAN_Lernpruefstand:TestPoint_Keystone_5010-5014_Multipurpose")
+			(description "GND-Messöse für das Oszilloskop, schwarz")
+			(fields
+				(field
+					(name "Hersteller") "Keystone")
+				(field
+					(name "MPN") "5011")
+				(field
+					(name "Bezug") "offen")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:TestPoint_Keystone_5010-5014_Multipurpose")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "GND-Messöse für das Oszilloskop, schwarz")
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Hersteller")
+				(value "Keystone")
+			)
+			(property
+				(name "MPN")
+				(value "5011")
+			)
+			(property
+				(name "Bezug")
+				(value "offen")
+			)
+			(property
+				(name "Sheetname")
+				(value "CAN_Lernpruefstand")
+			)
+			(property
+				(name "Sheetfile")
+				(value "CAN_Lernpruefstand.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "70ffb2ca-c90e-5303-9a87-0274c32db44c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "CAN_Lernpruefstand")
+			(part "Soldered_333020_12P")
+			(description "Aufnahme CAN-Modul Soldered 333020 (DEBO CAN MCP2518), 2 x Buchsenleiste 1x06. Pin 1-6 = Modul-K2-1..6 (VCC, GND, SCK, SDO, SDI, NCS), Pin 7-12 = Modul-K1-1..6 (VCC, GND, INT1, INT0, INT, CLKO). VCC = 5V. S1.")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Soldered_333020_12P")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:Soldered_333020_Sockel_2x06_P2.54mm_Reihe19.00mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Aufnahme CAN-Modul Soldered 333020 (DEBO CAN MCP2518), 2 x Buchsenleiste 1x06. Pin 1-6 = Modul-K2-1..6 (VCC, GND, SCK, SDO, SDI, NCS), Pin 7-12 = Modul-K1-1..6 (VCC, GND, INT1, INT0, INT, CLKO). VCC = 5V. S1.")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "SCK")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "SDO")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "SDI")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "NCS")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "INT1")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "INT0")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "INT")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "CLKO")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "CAN_Lernpruefstand")
+			(part "XIAO_ESP32S3_14P")
+			(description "Aufnahme XIAO ESP32-S3 / Plus, 14 Randanschluesse (2 x Buchsenleiste 1x07). Pin 1-7 = D0-D6, Pin 8-14 = D7, D8, D9, D10, 3V3, GND, 5V. D-Nummer = GPIO laut Seeed-Wiki (S5).")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "XIAO_ESP32S3_14P")
+				(field
+					(name "Footprint") "CAN_Lernpruefstand:XIAO_ESP32S3_Sockel_2x07_P2.54mm_Reihe15.24mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Aufnahme XIAO ESP32-S3 / Plus, 14 Randanschluesse (2 x Buchsenleiste 1x07). Pin 1-7 = D0-D6, Pin 8-14 = D7, D8, D9, D10, 3V3, GND, 5V. D-Nummer = GPIO laut Seeed-Wiki (S5).")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "D0")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "D1")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D2")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "D3")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "D4")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "D5")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "D6")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "D7")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "D8")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "D9")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "D10")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "3V3")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "5V")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
+			(part "Conn_01x02_Pin")
+			(description "Generic connector, single row, 01x02, script generated")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02_Pin")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
+			(part "Conn_01x06_Pin")
+			(description "Generic connector, single row, 01x06, script generated")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x06_Pin")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x06, script generated")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
+			(part "Screw_Terminal_01x02")
+			(description "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "TerminalBlock*:*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Screw_Terminal_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
+			(part "TestPoint")
+			(description "test point")
+			(footprints
+				(fp "Pin*")
+				(fp "Test*")
+			)
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TestPoint")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "test point")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_02x05_Odd_Even")
+			(description "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_2x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_02x05_Odd_Even")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "Pin_7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "Pin_8")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "Pin_9")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "Pin_10")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "LED")
+			(description "Light emitting diode")
+			(footprints
+				(fp "LED*")
+				(fp "LED_SMD:*")
+				(fp "LED_THT:*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Light emitting diode")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Diode")
+			(part "1N5817")
+			(description "20V 1A Schottky Barrier Rectifier Diode, DO-41")
+			(docs "http://www.vishay.com/docs/88525/1n5817.pdf")
+			(footprints
+				(fp "D*DO?41*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "1N5817")
+				(field
+					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet") "http://www.vishay.com/docs/88525/1n5817.pdf")
+				(field
+					(name "Description") "20V 1A Schottky Barrier Rectifier Diode, DO-41")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Mechanical")
+			(part "MountingHole")
+			(description "Mounting Hole without connection")
+			(footprints
+				(fp "MountingHole*")
+			)
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "MountingHole")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+		)
+		(libpart
+			(lib "Switch")
+			(part "SW_Push")
+			(description "Push button switch, generic, two pins")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SW_Push")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Push button switch, generic, two pins")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "CAN_Lernpruefstand")
+			(uri "${KIPRJMOD}/CAN_Lernpruefstand.kicad_sym")
+		)
+		(library
+			(logical "Connector")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
+		)
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Diode")
+			(uri "${KICAD10_SYMBOL_DIR}/Diode.kicad_sym")
+		)
+		(library
+			(logical "Mechanical")
+			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
+		)
+		(library
+			(logical "Switch")
+			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "3V3")
+			(class "Versorgung")
+			(node
+				(ref "J1")
+				(pin "12")
+				(pinfunction "3V3_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "10")
+				(pinfunction "Pin_10_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "5V")
+			(class "Versorgung")
+			(node
+				(ref "J1")
+				(pin "14")
+				(pinfunction "5V_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "VCC_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "7")
+				(pinfunction "VCC_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP4")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "5V_D1")
+			(class "Versorgung")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP4")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "5V_EXT")
+			(class "Versorgung")
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "D4")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "D4_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "D5")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "6")
+				(pinfunction "D5_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "D6")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "7")
+				(pinfunction "D6_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "D7")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "D7_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "GND")
+			(class "Versorgung")
+			(node
+				(ref "J1")
+				(pin "13")
+				(pinfunction "GND_13")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "9")
+				(pinfunction "Pin_9_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "S1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "INT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "D2_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "11")
+				(pinfunction "INT_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "J5_D0")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "J5_D1")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "J5_D4")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "J5_D5")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "J5_D6")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "J5_D7")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "LED")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "D0_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP2")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "LED_K")
+			(class "Default")
+			(node
+				(ref "JP2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "LED1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "MISO")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "10")
+				(pinfunction "D9_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "SDO_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "MOSI")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "11")
+				(pinfunction "D10_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "5")
+				(pinfunction "SDI_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "Net-(LED1-A)")
+			(class "Default")
+			(node
+				(ref "LED1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "SCK")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "9")
+				(pinfunction "D8_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "SCK_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "TASTER")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "D1_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "TASTER_S1")
+			(class "Default")
+			(node
+				(ref "JP3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "S1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "nCS")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "D3_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "6")
+				(pinfunction "NCS_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "unconnected-(J2-CLKO-Pad12)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "12")
+				(pinfunction "CLKO_12")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "27")
+			(name "unconnected-(J2-INT0-Pad10)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "10")
+				(pinfunction "INT0_10")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "28")
+			(name "unconnected-(J2-INT1-Pad9)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "9")
+				(pinfunction "INT1_9")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "29")
+			(name "unconnected-(J5-Pin_7-Pad7)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "30")
+			(name "unconnected-(J5-Pin_8-Pad8)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "8")
+				(pinfunction "Pin_8_8")
+				(pintype "passive+no_connect")
+			)
+		)
+	)
+)

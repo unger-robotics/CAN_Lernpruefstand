@@ -1,0 +1,6 @@
+# Herstellerunterlagen nicht veröffentlichen: nur das Verzeichnis QUELLEN.csv ist versioniert.
+# Wer die Dateien nach QUELLEN.csv lädt, legt sie hier ab (check_lib.py braucht Nr. 25 und 3f).
+*
+!.gitignore
+!.gitattributes
+!QUELLEN.csv

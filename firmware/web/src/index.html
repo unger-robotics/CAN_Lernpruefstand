@@ -1,0 +1,254 @@
+<!doctype html>
+<!--
+  Dashboard des Testprogramms XIAO ESP32S3 -- rote LED an D0 (PWM), Taster an D1.
+  Liegt als Rohbytes in der Firmware (platformio.ini: board_build.embed_files) und
+  wird vom Board unter / ausgeliefert; die Werte kommen aus /api/zustand, Schema v2
+  (src/net/zustand_json.cpp).
+
+  src/dashboard.html ist erzeugt aus web/src mit tools/dashboard_bauen.py -- nicht
+  von Hand aendern. Geruest web/src/index.html mit den Markern @stile und @skripte,
+  Stile web/src/css, Skripte web/src/js; die Reihenfolge steht allein in
+  web/manifest.txt.
+
+  AMR-Farbdesign: latex/AMR-Dashboard-Farbdesign.pdf, Regeln nach
+  latex/AMR-Dashboard-Entwicklernotiz.md -- eine Datei, CSS und JS inline,
+  einzige externe Abhaengigkeit die Google Fonts (ohne Internet: Rueckfall-Schriften).
+  Farben nur ueber die Tokens in :root (web/src/css/tokens.css).
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B131E">
+<title>XIAO ESP32S3 · LED, PWM, Taster</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- nicht blockierend: im Access Point ohne Internet wartet die Seite nicht auf die Schriften -->
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@400;500;600;700&display=swap">
+<!-- @stile -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="eyebrow">AMR Dashboard · Labor · XIAO ESP32S3 · live vom Board</div>
+  <h1>LED · <span class="accent">PWM</span> · Taster</h1>
+  <p class="byline">Rote LED an D0 über LEDC-PWM, massegeschaltet (LOW = leuchtet) · Taster an D1 mit
+    externem 10-kΩ-Pull-up (LOW = gedrückt). <b>Soll</b> ist der Zustand der Firmware, <b>Ist</b> die
+    Pegelprobe am Pad.</p>
+</div></header>
+
+<div class="leiste"><div class="wrap">
+  <span class="chip bad" id="c-verbindung" aria-live="polite"><span class="punkt"></span><span id="c-verbindung-text">verbinde …</span></span>
+  <span class="chip">Netz <b id="c-netz">–</b></span>
+  <span class="chip">Adresse <b id="c-adresse">–</b></span>
+  <span class="chip">Laufzeit <b id="c-laufzeit">–</b></span>
+  <span class="chip" id="c-knoten" hidden>Knoten <b id="c-knoten-text">–</b></span>
+</div></div>
+
+<main><div class="wrap">
+  <div class="callout warn" id="hinweis" hidden><span class="t" id="hinweis-titel"></span><span id="hinweis-text"></span></div>
+
+  <div class="dash">
+
+    <section class="card led s5" aria-labelledby="h-led">
+      <div class="sec-head"><span class="idx">01</span><h2 id="h-led">Rote LED an D0</h2><span class="note">aktiv LOW</span></div>
+      <div class="led-kopf">
+        <svg viewBox="0 0 84 84" role="img" aria-label="LED-Symbol nach Soll-Zustand und Leuchtanteil">
+          <circle class="led-schein" id="led-schein" cx="42" cy="34" r="33"/>
+          <path class="led-glas" id="led-glas" d="M26 38a16 16 0 0 1 32 0v18H26z"/>
+          <path class="led-rand" d="M26 38a16 16 0 0 1 32 0v18H26z"/>
+          <line class="led-beine" x1="35" y1="56" x2="35" y2="82"/>
+          <line class="led-beine" x1="49" y1="56" x2="49" y2="76"/>
+        </svg>
+        <div>
+          <div class="chips">
+            <span class="chip">Soll <b id="led-soll">–</b></span>
+            <span class="chip">Quelle <b id="led-quelle">–</b></span>
+            <span class="chip">seit <b id="led-seit">–</b></span>
+          </div>
+          <p class="hinweis">Symbol, keine Helligkeitsmessung: die Deckkraft folgt dem eingestellten Leuchtanteil.</p>
+        </div>
+      </div>
+      <div class="block"><span class="lbl">Soll · Firmware</span>
+        <div class="readouts">
+          <div class="ro"><div class="v" id="led-zustand">–</div><div class="l">Zustand</div></div>
+          <div class="ro"><div class="v" id="led-anteil">–</div><div class="l">Leuchtanteil</div></div>
+          <div class="ro"><div class="v" id="led-high">–</div><div class="l">Tastgrad HIGH</div></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn" id="b-led" type="button" aria-pressed="false">LED umschalten</button>
+          <button class="btn" id="b-blinken" type="button">Blinktest ×3</button>
+        </div>
+        <div class="ctrl">
+          <label for="r-hell">Leuchtanteil <span class="val" id="r-hell-val">–</span></label>
+          <input type="range" id="r-hell" min="0" max="100" step="1" value="50">
+          <p class="hinweis">Taster, dieser Knopf und <code>l</code> im seriellen Monitor schalten dieselbe LED um –
+            jede Änderung erscheint hier sofort. Der Leuchtanteil gilt für jedes Einschalten.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card pwm s7" aria-labelledby="h-pwm">
+      <div class="sec-head"><span class="idx">02</span><h2 id="h-pwm">PWM an D0</h2><span class="note">LEDC · Kanal <span id="pwm-kanal">–</span> · <span id="pwm-bits">–</span> Bit</span></div>
+      <div class="block"><span class="lbl">Soll · Signal am Pad D0</span>
+        <div class="btnrow" role="group" aria-label="PWM-Frequenz" id="stufen" style="margin-top:0"></div>
+        <div class="plot" id="plot"><svg id="signal" role="img" aria-label="Sollverlauf an D0"></svg><div class="tip" id="tip" hidden></div></div>
+        <div class="legende"><span><i class="linie"></i>Pegel D0 (HIGH 3,3 V · LOW 0 V)</span><span><i class="flaeche"></i>LOW · LED leuchtet</span></div>
+        <div style="margin-top:10px" class="readouts">
+          <div class="ro"><div class="v" id="pwm-hz">–</div><div class="l">Frequenz laut LEDC</div></div>
+          <div class="ro"><div class="v" id="pwm-t">–</div><div class="l">Periode T</div></div>
+          <div class="ro"><div class="v" id="pwm-low">–</div><div class="l">LOW je Periode</div></div>
+        </div>
+      </div>
+      <div class="block ist leer" id="ist-block"><span class="lbl">Ist · Pegelprobe</span>
+        <div class="skala" id="skala" role="img" aria-label="noch keine Pegelprobe">
+          <div class="band" id="sk-band"></div><div class="soll" id="sk-soll"></div><div class="ist" id="sk-ist" hidden></div>
+        </div>
+        <div class="skala-ticks" aria-hidden="true"><span>0 %</span><span>50 %</span><span>100 %</span></div>
+        <div style="margin-top:8px" class="readouts">
+          <div class="ro"><div class="v" id="pg-ist">–</div><div class="l">Pad LOW · Ist</div></div>
+          <div class="ro"><div class="v mut" id="pg-soll">–</div><div class="l">Soll</div></div>
+          <div class="ro"><div class="v mut" id="pg-proben">–</div><div class="l">Proben</div></div>
+          <div class="ro"><div class="v mut" id="pg-fenster">–</div><div class="l">Fenster</div></div>
+        </div>
+        <div class="verdict" id="pg-urteil" aria-live="polite">noch keine Pegelprobe</div>
+        <div class="btnrow">
+          <button class="btn" id="b-pegel" type="button">Jetzt messen</button>
+          <span class="hinweis" id="pg-alter" style="margin:0"></span>
+        </div>
+        <p class="hinweis">digitalRead am Pad D0 über ganze Perioden, nicht im Takt der PWM – kein Oszilloskop.
+          Toleranz ±<span id="pg-tol">–</span> Prozentpunkte. Läuft nur, solange das Dashboard offen ist.</p>
+      </div>
+    </section>
+
+    <section class="card taster s7" aria-labelledby="h-taster">
+      <div class="sec-head"><span class="idx">03</span><h2 id="h-taster">Taster an D1</h2><span class="note">entprellt <span id="t-entprell">–</span> ms</span></div>
+      <div class="zustand" id="t-zustand">
+        <div class="taste" aria-hidden="true"></div>
+        <div><div class="gross" id="t-gross">–</div><div class="klein" id="t-klein">Pad D1 –</div></div>
+      </div>
+      <div style="margin-top:10px" class="readouts">
+        <div class="ro"><div class="v" id="t-betaetigungen">–</div><div class="l">Betätigungen</div></div>
+        <div class="ro"><div class="v" id="t-rohflanken">–</div><div class="l">Rohflanken gesamt</div></div>
+        <div class="ro"><div class="v mut" id="t-druck">–</div><div class="l">Druckdauer</div></div>
+      </div>
+      <div class="block ist"><span class="lbl">Prell-Historie · Rohflanken je entprellter Flanke</span>
+        <div class="historie" id="historie" role="list" aria-label="Letzte Tasterflanken"></div>
+        <div class="legende"><span><i class="g"></i>1 = sauber</span><span><i class="o"></i>mehr = geprellt</span><span id="t-verpasst"></span></div>
+        <p class="hinweis">Die Rohflanken sind eine Untergrenze: <b>*</b> markiert eine gerade Zahl – dort hat
+          die ISR mindestens eine Flanke nicht gezählt, denn ein Wechsel braucht eine ungerade.</p>
+      </div>
+    </section>
+
+    <section class="card board s5" aria-labelledby="h-board">
+      <div class="sec-head"><span class="idx">04</span><h2 id="h-board">Board &amp; WLAN</h2><span class="note" id="bd-bau"></span></div>
+      <div class="callout warn" id="ap-warnung" hidden><span class="t">Access Point offen</span>Ohne
+        <code>AP_PASSWORT</code> in <code>src/zugang.h</code> kann jedes Gerät in Reichweite schalten.</div>
+      <table>
+        <tbody>
+          <tr><th scope="row">Chip</th><td id="bd-chip">–</td></tr>
+          <tr><th scope="row">Flash</th><td id="bd-flash">–</td></tr>
+          <tr><th scope="row">PSRAM</th><td id="bd-psram">–</td></tr>
+          <tr><th scope="row">MAC</th><td id="bd-mac">–</td></tr>
+          <tr><th scope="row">ESP-IDF · Kern</th><td id="bd-idf">–</td></tr>
+          <tr><th scope="row">Pull-up D1</th><td id="bd-pullup">–</td></tr>
+          <tr><th scope="row">WLAN</th><td id="bd-wlan">–</td></tr>
+          <tr><th scope="row">Adresse</th><td id="bd-adresse">–</td></tr>
+          <tr><th scope="row">Heap</th><td id="bd-heap">–</td></tr>
+          <tr><th scope="row">Tasks</th><td id="bd-tasks">–</td></tr>
+          <tr><th scope="row">HTTP</th><td id="bd-http">–</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Karten 05 und 06 gibt es nur mit CAN (Stufe 2, can.aktiv); solo laesst sie verborgen. -->
+    <section class="card can s7" id="karte-can" aria-labelledby="h-can" hidden>
+      <div class="sec-head"><span class="idx">05</span><h2 id="h-can">CAN · MCP2518FD</h2><span class="note" id="can-note">–</span></div>
+      <div class="block"><span class="lbl">Soll · Firmware</span>
+        <div class="readouts">
+          <div class="ro"><div class="v" id="can-modus">–</div><div class="l">Modus</div></div>
+          <div class="ro"><div class="v mut" id="can-opmod">–</div><div class="l">OPMOD</div></div>
+          <div class="ro"><div class="v mut" id="can-begin">–</div><div class="l">begin()</div></div>
+        </div>
+        <!-- Nur FD-faehige Builds (can.fd_faehig, Stufe 3): Classic und FD zur Laufzeit. -->
+        <div class="btnrow" role="group" aria-label="CAN-Format" id="can-format" hidden>
+          <button type="button" class="btn" data-fd="0">Classic</button>
+          <button type="button" class="btn" data-fd="1">FD</button>
+        </div>
+      </div>
+      <div class="block ist leer" id="can-ist"><span class="lbl">Ist · Controller</span>
+        <div class="readouts">
+          <div class="ro"><div class="v" id="can-rx">–</div><div class="l">rx</div></div>
+          <div class="ro"><div class="v" id="can-tx">–</div><div class="l">tx</div></div>
+          <div class="ro"><div class="v mut" id="can-txvoll">–</div><div class="l">tx voll</div></div>
+        </div>
+        <div style="margin-top:8px" class="readouts">
+          <div class="ro"><div class="v mut" id="can-tecrec">–</div><div class="l">TEC / REC</div></div>
+          <div class="ro"><div class="v mut" id="can-ueberlauf">–</div><div class="l">rx Überlauf</div></div>
+          <div class="ro"><div class="v mut" id="can-stau">–</div><div class="l">rx Stau · fremd</div></div>
+        </div>
+        <div class="verdict" id="can-urteil">–</div>
+        <p class="hinweis" id="can-flut" hidden></p>
+        <p class="hinweis" id="can-flut-partner" hidden></p>
+        <p class="hinweis">CAN-Arbeit je Tick <span id="can-tick">–</span> · Polls <span id="can-polls">–</span>.
+          In der Schleife deuten TEC/REC ≠ 0 auf SPI oder Bitzeit, nicht auf den Bus. Den Modus schaltet nur
+          <code>x</code> im seriellen Monitor, das Format (FD-fähige Builds) auch <code>d</code>; der Partner wechselt
+          nicht mit.</p>
+      </div>
+    </section>
+
+    <section class="card partner s5" id="karte-partner" aria-labelledby="h-partner" hidden>
+      <div class="sec-head"><span class="idx">06</span><h2 id="h-partner">Partner · Kreuz</h2><span class="note" id="partner-note">–</span></div>
+      <div class="chips">
+        <span class="chip warn" id="partner-lage"><span class="punkt"></span><span id="partner-lage-text">unbekannt</span></span>
+        <span class="chip">Alter <b id="partner-alter">–</b></span>
+        <span class="chip">Alive <b id="partner-alive">–</b></span>
+      </div>
+      <div style="margin-top:10px" class="readouts">
+        <div class="ro"><div class="v mut" id="partner-verpasst">–</div><div class="l">verpasst</div></div>
+        <div class="ro"><div class="v mut" id="partner-timeouts">–</div><div class="l">Timeouts</div></div>
+        <div class="ro"><div class="v mut" id="partner-led">–</div><div class="l">LED des Partners</div></div>
+      </div>
+      <!-- Nur mit Diagnose des Partners (partner.diagnose, Format FD, Stufe 3). -->
+      <div class="block" id="partner-diagnose" hidden><span class="lbl">Partner · Diagnose über CAN FD</span>
+        <table>
+          <tbody>
+            <tr><th scope="row">Bau-Kennung</th><td id="pd-kennung">–</td></tr>
+            <tr><th scope="row">Heap frei · min.</th><td id="pd-heap">–</td></tr>
+            <tr><th scope="row">Takt max · HTTP max</th><td id="pd-takt">–</td></tr>
+            <tr><th scope="row">RTT p50 · p95 · max</th><td id="pd-rtt">–</td></tr>
+            <tr><th scope="row">Alter · Anzahl</th><td id="pd-alter">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block ist leer" id="latenz-block"><span class="lbl">Ist · Latenz</span>
+        <table>
+          <tbody>
+            <tr><th scope="row">L1 letzte · direkt</th><td id="lat-l1">–</td></tr>
+            <tr><th scope="row">L1 p95 · max</th><td id="lat-l1-p95">–</td></tr>
+            <tr><th scope="row">über der Grenze</th><td id="lat-deadline">–</td></tr>
+            <tr><th scope="row">RTT p50 · p95 · max</th><td id="lat-rtt">–</td></tr>
+            <tr><th scope="row">Pings · Pongs</th><td id="lat-pings">–</td></tr>
+          </tbody>
+        </table>
+        <div class="verdict" id="lat-urteil">–</div>
+        <p class="hinweis">L1 = (RTT − intern)/2 + intern. „direkt“ misst in der Schleife Druck bis <code>ledcWrite</code>
+          auf derselben Uhr.</p>
+      </div>
+    </section>
+
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div>Soll = Zustand der Firmware · Ist = digitalRead-Abtastung am Pad D0, kein Oszilloskop ·
+    Helligkeit nicht gemessen · Frequenz laut LEDC-Treiber.</div>
+  <div>Quelle <code>Code/esp32s3/src/</code> · Seite <code>web/src/</code> → <code>src/dashboard.html</code> ·
+    parallel bedienbar über den seriellen Monitor (<code>s</code>, <code>l</code>, <code>b</code>, <code>t</code>).</div>
+  <div class="sig">AMR Dashboard Serie · #0B131E / #00E5FF / #00FF66 / #FF8A3D · Oswald + JetBrains Mono</div>
+</div></footer>
+
+<!-- @skripte -->
+</body>
+</html>

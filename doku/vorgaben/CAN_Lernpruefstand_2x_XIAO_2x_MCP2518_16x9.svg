@@ -1,0 +1,360 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title description" version="1.1" style="display:block;width:100%;height:auto;max-width:100%;background:#F4F7FA">
+  <title id="title">CAN-Lernprüfstand: zwei XIAO ESP32-S3 und zwei DEBO CAN MCP2518</title>
+  <desc id="description">Skalierbare Vektorgrafik im Seitenverhältnis 16:9. Zwei identische Knoten A und B, rechts spiegelbildlich angeordnet. Je XIAO: 5V an Modul 5V, GND an GND, D8 GPIO7 SCK an SCK, D10 GPIO9 MOSI an SDI, D9 GPIO8 MISO an SDO, D3 GPIO4 an nCS, D2 GPIO3 an INT. CANH und CANL verbinden beide Module als verdrilltes Paar. Kreuzungen sind keine elektrischen Verbindungen. GND wird separat mitgeführt; GND-Stern bezeichnet denselben GND-Anschluss am Modul, keinen zusätzlichen physischen Pin. JP1 ist auf beiden Modulen geschlossen und schaltet jeweils den vorhandenen 120-Ohm-Abschluss zwischen CANH und CANL zu. Die außerhalb der Modulrechtecke gezeichneten Abschlusswiderstände befinden sich auf den Modulen und werden nicht zusätzlich bestückt. An jedem XIAO unverändert aus der bereitgestellten LED/Taster-Grafik: 3V3 über R1 3,9 kOhm und rote LED, Anode zum Widerstand, Kathode zu D0 GPIO1. PWM aktiv LOW. Tasterzweig: 3V3 über externen Pull-up R2 10 kOhm an D1 GPIO2; Schließertaster von D1 nach GND. D1 als INPUT, interner Pull-up aus. Die Detailzeichnungen gelten jeweils zweimal. Funktionsschaltbild nach Anschlussvorgabe, keine maßstäbliche physische Pinlage und kein Nachweis der Firmware-Funktion. Anschlussvorgabe und SVG-Vorlage des Nutzers; externe Bestätigung der Pinbelegung durch Seeed Studio, der Abschlusswiderstände und JP1-Funktion durch Soldered. Stand 11.09.2026.</desc>
+  <metadata id="schematic-metadata">{
+  "title": "CAN-Lernprüfstand · zwei Knoten",
+  "date": "2026-09-11",
+  "aspect_ratio": "16:9",
+  "basis": "Anschlussvorgabe des Nutzers und XIAO_ESP32S3_LED_Taster_PWM_16x9(1).svg",
+  "sources": [
+    {
+      "name": "Seeed Studio – XIAO ESP32-S3 Pin Map",
+      "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
+    },
+    {
+      "name": "Soldered – MCP2518 Overview, 120-ohm termination",
+      "url": "https://docs.soldered.com/mcp2518/overview/"
+    },
+    {
+      "name": "Soldered – MCP2518 Hardware, JP1",
+      "url": "https://docs.soldered.com/mcp2518/hardware/"
+    }
+  ],
+  "node_count": 2,
+  "connections_per_node": [
+    {
+      "net": "5V",
+      "xiao": "5V",
+      "module": "5V"
+    },
+    {
+      "net": "GND",
+      "xiao": "GND",
+      "module": "GND"
+    },
+    {
+      "net": "SCK",
+      "xiao": "D8  GPIO7  SCK",
+      "module": "SCK"
+    },
+    {
+      "net": "MOSI",
+      "xiao": "D10 GPIO9 MOSI",
+      "module": "SDI"
+    },
+    {
+      "net": "MISO",
+      "xiao": "D9  GPIO8 MISO",
+      "module": "SDO"
+    },
+    {
+      "net": "nCS",
+      "xiao": "D3  GPIO4",
+      "module": "nCS"
+    },
+    {
+      "net": "INT",
+      "xiao": "D2  GPIO3",
+      "module": "INT"
+    }
+  ],
+  "bus": [
+    "CANH_A--CANH_B",
+    "CANL_A--CANL_B",
+    "GND_A--GND_B"
+  ],
+  "terminations": {
+    "A": "JP1 closed, existing 120 ohm",
+    "B": "JP1 closed, existing 120 ohm"
+  },
+  "local_peripherals_per_node": {
+    "LED": "3V3--3.9kohm--LED(A,K)--D0/GPIO1",
+    "button": "3V3--10kohm--D1/GPIO2--normally-open pushbutton--GND"
+  },
+  "drawing_type": "functional schematic, not physical pin placement",
+  "rendering": "native vector shapes and editable text, no embedded bitmap"
+}</metadata>
+  <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#F4F7FA" />
+  <rect x="64" y="37" width="46" height="5" rx="2.5" fill="#007D80" />
+  <text x="125" y="46" font-size="16" fill="#586E7E" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" letter-spacing="1.7">VERDRAHTUNG &amp; SIGNAL</text>
+  <text x="64" y="106" font-size="48" fill="#19334A" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">CAN-Lernprüfstand · zwei Knoten</text>
+  <text x="64" y="147" font-size="24" fill="#586E7E" font-weight="400" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">XIAO ESP32-S3 ↔ DEBO CAN MCP2518 · CAN-Bus, LED und Taster</text>
+  <rect x="1510" y="44" width="346" height="82" rx="16" fill="#FFFFFF" stroke="#D5E0E7" stroke-width="1.5" />
+  <text x="1683" y="78" font-size="25" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">2 × XIAO + 2 × CAN</text>
+  <text x="1683" y="106" font-size="16" fill="#586E7E" font-weight="400" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">16:9 · skalierbare Vektorgrafik</text>
+  <g id="node-A" aria-label="Knoten A: XIAO ESP32-S3 und DEBO CAN MCP2518">
+    <rect x="48" y="182" width="714" height="532" rx="21" fill="#FFFFFF" stroke="#D5E0E7" stroke-width="1.5" />
+    <rect x="68" y="202" width="34" height="29" rx="7" fill="#007D80" />
+    <text x="85" y="223" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">A</text>
+    <text x="117" y="224" font-size="22" fill="#19334A" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">KNOTEN A</text>
+    <text x="738" y="224" font-size="17" fill="#586E7E" font-weight="400" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif">7 Leitungen zum Modul</text>
+    <rect x="64" y="250" width="250" height="406" rx="15" fill="#EAF4F3" stroke="#A9CBC8" stroke-width="2" />
+    <rect x="514" y="250" width="230" height="406" rx="15" fill="#EDF2F8" stroke="#B9C9DA" stroke-width="2" />
+    <text x="189" y="287" font-size="29" fill="#007D80" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">XIAO</text>
+    <text x="189" y="319" font-size="25" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">ESP32-S3</text>
+    <text x="629" y="286" font-size="25" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">DEBO CAN</text>
+    <text x="629" y="318" font-size="28" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">MCP2518</text>
+    <path d="M80 335 L298 335" fill="none" stroke="#A9CBC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M530 335 L728 335" fill="none" stroke="#B9C9DA" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="414" y="289" font-size="21" fill="#586E7E" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">SPI + INT</text>
+    <text x="414" y="318" font-size="17" fill="#586E7E" font-weight="400" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">+ Versorgung</text>
+    <g id="A-5V" data-net="5V">
+      <title>A: XIAO 5V ↔ DEBO 5V</title>
+      <path d="M314 354 L514 354" fill="none" stroke="#B34E37" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="314" cy="354" r="4.5" fill="#FFFFFF" stroke="#B34E37" stroke-width="2.5" />
+      <circle cx="514" cy="354" r="4.5" fill="#FFFFFF" stroke="#B34E37" stroke-width="2.5" />
+      <text x="296" y="361" font-size="20" fill="#B34E37" font-weight="500" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">5V</text>
+      <text x="531" y="361" font-size="21" fill="#B34E37" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">5V</text>
+    </g>
+    <g id="A-GND" data-net="GND">
+      <title>A: XIAO GND ↔ DEBO GND</title>
+      <path d="M314 397 L514 397" fill="none" stroke="#667481" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="314" cy="397" r="4.5" fill="#FFFFFF" stroke="#667481" stroke-width="2.5" />
+      <circle cx="514" cy="397" r="4.5" fill="#FFFFFF" stroke="#667481" stroke-width="2.5" />
+      <text x="296" y="404" font-size="20" fill="#667481" font-weight="500" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">GND</text>
+      <text x="531" y="404" font-size="21" fill="#667481" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">GND</text>
+    </g>
+    <g id="A-SCK" data-net="SCK">
+      <title>A: XIAO D8  GPIO7  SCK ↔ DEBO SCK</title>
+      <path d="M314 440 L514 440" fill="none" stroke="#28679D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M408 435 L419 440 L408 445 Z" fill="#28679D" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="314" cy="440" r="4.5" fill="#FFFFFF" stroke="#28679D" stroke-width="2.5" />
+      <circle cx="514" cy="440" r="4.5" fill="#FFFFFF" stroke="#28679D" stroke-width="2.5" />
+      <text x="296" y="447" font-size="20" fill="#28679D" font-weight="500" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">D8  GPIO7  SCK</text>
+      <text x="531" y="447" font-size="21" fill="#28679D" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">SCK</text>
+    </g>
+    <g id="A-MOSI" data-net="MOSI">
+      <title>A: XIAO D10 GPIO9 MOSI ↔ DEBO SDI</title>
+      <path d="M314 483 L514 483" fill="none" stroke="#007C7E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M408 478 L419 483 L408 488 Z" fill="#007C7E" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="314" cy="483" r="4.5" fill="#FFFFFF" stroke="#007C7E" stroke-width="2.5" />
+      <circle cx="514" cy="483" r="4.5" fill="#FFFFFF" stroke="#007C7E" stroke-width="2.5" />
+      <text x="296" y="490" font-size="20" fill="#007C7E" font-weight="500" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">D10 GPIO9 MOSI</text>
+      <text x="531" y="490" font-size="21" fill="#007C7E" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">SDI</text>
+    </g>
+    <g id="A-MISO" data-net="MISO">
+      <title>A: XIAO D9  GPIO8 MISO ↔ DEBO SDO</title>
+      <path d="M314 526 L514 526" fill="none" stroke="#7960A4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M420 521 L409 526 L420 531 Z" fill="#7960A4" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="314" cy="526" r="4.5" fill="#FFFFFF" stroke="#7960A4" stroke-width="2.5" />
+      <circle cx="514" cy="526" r="4.5" fill="#FFFFFF" stroke="#7960A4" stroke-width="2.5" />
+      <text x="296" y="533" font-size="20" fill="#7960A4" font-weight="500" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">D9  GPIO8 MISO</text>
+      <text x="531" y="533" font-size="21" fill="#7960A4" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">SDO</text>
+    </g>
+    <g id="A-nCS" data-net="nCS">
+      <title>A: XIAO D3  GPIO4 ↔ DEBO nCS</title>
+      <path d="M314 569 L514 569" fill="none" stroke="#95601D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M408 564 L419 569 L408 574 Z" fill="#95601D" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="314" cy="569" r="4.5" fill="#FFFFFF" stroke="#95601D" stroke-width="2.5" />
+      <circle cx="514" cy="569" r="4.5" fill="#FFFFFF" stroke="#95601D" stroke-width="2.5" />
+      <text x="296" y="576" font-size="20" fill="#95601D" font-weight="500" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">D3  GPIO4</text>
+      <text x="531" y="576" font-size="21" fill="#95601D" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">nCS</text>
+    </g>
+    <g id="A-INT" data-net="INT">
+      <title>A: XIAO D2  GPIO3 ↔ DEBO INT</title>
+      <path d="M314 612 L514 612" fill="none" stroke="#AC4772" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M420 607 L409 612 L420 617 Z" fill="#AC4772" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="314" cy="612" r="4.5" fill="#FFFFFF" stroke="#AC4772" stroke-width="2.5" />
+      <circle cx="514" cy="612" r="4.5" fill="#FFFFFF" stroke="#AC4772" stroke-width="2.5" />
+      <text x="296" y="619" font-size="20" fill="#AC4772" font-weight="500" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">D2  GPIO3</text>
+      <text x="531" y="619" font-size="21" fill="#AC4772" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">INT</text>
+    </g>
+    <circle cx="744" cy="424" r="4.5" fill="#FFFFFF" stroke="#C87814" stroke-width="2.5" />
+    <text x="729" y="430" font-size="18" fill="#C87814" font-weight="700" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif">CANH</text>
+    <circle cx="744" cy="512" r="4.5" fill="#FFFFFF" stroke="#008C9B" stroke-width="2.5" />
+    <text x="729" y="518" font-size="18" fill="#008C9B" font-weight="700" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif">CANL</text>
+    <circle cx="744" cy="628" r="4.5" fill="#FFFFFF" stroke="#667481" stroke-width="2.5" />
+    <text x="729" y="634" font-size="18" fill="#667481" font-weight="700" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif">GND*</text>
+    <text x="405" y="689" font-size="21" fill="#586E7E" font-weight="500" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">D0 / GPIO1: LED     ·     D1 / GPIO2: Taster</text>
+  </g>
+  <g id="node-B" aria-label="Knoten B: XIAO ESP32-S3 und DEBO CAN MCP2518">
+    <rect x="1158" y="182" width="714" height="532" rx="21" fill="#FFFFFF" stroke="#D5E0E7" stroke-width="1.5" />
+    <rect x="1178" y="202" width="34" height="29" rx="7" fill="#007D80" />
+    <text x="1195" y="223" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">B</text>
+    <text x="1227" y="224" font-size="22" fill="#19334A" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">KNOTEN B</text>
+    <text x="1848" y="224" font-size="17" fill="#586E7E" font-weight="400" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif">7 Leitungen zum Modul</text>
+    <rect x="1606" y="250" width="250" height="406" rx="15" fill="#EAF4F3" stroke="#A9CBC8" stroke-width="2" />
+    <rect x="1176" y="250" width="230" height="406" rx="15" fill="#EDF2F8" stroke="#B9C9DA" stroke-width="2" />
+    <text x="1731" y="287" font-size="29" fill="#007D80" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">XIAO</text>
+    <text x="1731" y="319" font-size="25" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">ESP32-S3</text>
+    <text x="1291" y="286" font-size="25" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">DEBO CAN</text>
+    <text x="1291" y="318" font-size="28" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">MCP2518</text>
+    <path d="M1622 335 L1840 335" fill="none" stroke="#A9CBC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M1192 335 L1390 335" fill="none" stroke="#B9C9DA" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="1506" y="289" font-size="21" fill="#586E7E" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">SPI + INT</text>
+    <text x="1506" y="318" font-size="17" fill="#586E7E" font-weight="400" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">+ Versorgung</text>
+    <g id="B-5V" data-net="5V">
+      <title>B: XIAO 5V ↔ DEBO 5V</title>
+      <path d="M1606 354 L1406 354" fill="none" stroke="#B34E37" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="1606" cy="354" r="4.5" fill="#FFFFFF" stroke="#B34E37" stroke-width="2.5" />
+      <circle cx="1406" cy="354" r="4.5" fill="#FFFFFF" stroke="#B34E37" stroke-width="2.5" />
+      <text x="1624" y="361" font-size="20" fill="#B34E37" font-weight="500" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">5V</text>
+      <text x="1389" y="361" font-size="21" fill="#B34E37" font-weight="700" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">5V</text>
+    </g>
+    <g id="B-GND" data-net="GND">
+      <title>B: XIAO GND ↔ DEBO GND</title>
+      <path d="M1606 397 L1406 397" fill="none" stroke="#667481" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="1606" cy="397" r="4.5" fill="#FFFFFF" stroke="#667481" stroke-width="2.5" />
+      <circle cx="1406" cy="397" r="4.5" fill="#FFFFFF" stroke="#667481" stroke-width="2.5" />
+      <text x="1624" y="404" font-size="20" fill="#667481" font-weight="500" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">GND</text>
+      <text x="1389" y="404" font-size="21" fill="#667481" font-weight="700" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">GND</text>
+    </g>
+    <g id="B-SCK" data-net="SCK">
+      <title>B: XIAO D8  GPIO7  SCK ↔ DEBO SCK</title>
+      <path d="M1606 440 L1406 440" fill="none" stroke="#28679D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M1512 435 L1501 440 L1512 445 Z" fill="#28679D" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="1606" cy="440" r="4.5" fill="#FFFFFF" stroke="#28679D" stroke-width="2.5" />
+      <circle cx="1406" cy="440" r="4.5" fill="#FFFFFF" stroke="#28679D" stroke-width="2.5" />
+      <text x="1624" y="447" font-size="20" fill="#28679D" font-weight="500" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">D8  GPIO7  SCK</text>
+      <text x="1389" y="447" font-size="21" fill="#28679D" font-weight="700" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">SCK</text>
+    </g>
+    <g id="B-MOSI" data-net="MOSI">
+      <title>B: XIAO D10 GPIO9 MOSI ↔ DEBO SDI</title>
+      <path d="M1606 483 L1406 483" fill="none" stroke="#007C7E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M1512 478 L1501 483 L1512 488 Z" fill="#007C7E" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="1606" cy="483" r="4.5" fill="#FFFFFF" stroke="#007C7E" stroke-width="2.5" />
+      <circle cx="1406" cy="483" r="4.5" fill="#FFFFFF" stroke="#007C7E" stroke-width="2.5" />
+      <text x="1624" y="490" font-size="20" fill="#007C7E" font-weight="500" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">D10 GPIO9 MOSI</text>
+      <text x="1389" y="490" font-size="21" fill="#007C7E" font-weight="700" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">SDI</text>
+    </g>
+    <g id="B-MISO" data-net="MISO">
+      <title>B: XIAO D9  GPIO8 MISO ↔ DEBO SDO</title>
+      <path d="M1606 526 L1406 526" fill="none" stroke="#7960A4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M1500 521 L1511 526 L1500 531 Z" fill="#7960A4" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="1606" cy="526" r="4.5" fill="#FFFFFF" stroke="#7960A4" stroke-width="2.5" />
+      <circle cx="1406" cy="526" r="4.5" fill="#FFFFFF" stroke="#7960A4" stroke-width="2.5" />
+      <text x="1624" y="533" font-size="20" fill="#7960A4" font-weight="500" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">D9  GPIO8 MISO</text>
+      <text x="1389" y="533" font-size="21" fill="#7960A4" font-weight="700" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">SDO</text>
+    </g>
+    <g id="B-nCS" data-net="nCS">
+      <title>B: XIAO D3  GPIO4 ↔ DEBO nCS</title>
+      <path d="M1606 569 L1406 569" fill="none" stroke="#95601D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M1512 564 L1501 569 L1512 574 Z" fill="#95601D" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="1606" cy="569" r="4.5" fill="#FFFFFF" stroke="#95601D" stroke-width="2.5" />
+      <circle cx="1406" cy="569" r="4.5" fill="#FFFFFF" stroke="#95601D" stroke-width="2.5" />
+      <text x="1624" y="576" font-size="20" fill="#95601D" font-weight="500" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">D3  GPIO4</text>
+      <text x="1389" y="576" font-size="21" fill="#95601D" font-weight="700" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">nCS</text>
+    </g>
+    <g id="B-INT" data-net="INT">
+      <title>B: XIAO D2  GPIO3 ↔ DEBO INT</title>
+      <path d="M1606 612 L1406 612" fill="none" stroke="#AC4772" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M1500 607 L1511 612 L1500 617 Z" fill="#AC4772" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="1606" cy="612" r="4.5" fill="#FFFFFF" stroke="#AC4772" stroke-width="2.5" />
+      <circle cx="1406" cy="612" r="4.5" fill="#FFFFFF" stroke="#AC4772" stroke-width="2.5" />
+      <text x="1624" y="619" font-size="20" fill="#AC4772" font-weight="500" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">D2  GPIO3</text>
+      <text x="1389" y="619" font-size="21" fill="#AC4772" font-weight="700" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, monospace">INT</text>
+    </g>
+    <circle cx="1176" cy="424" r="4.5" fill="#FFFFFF" stroke="#C87814" stroke-width="2.5" />
+    <text x="1191" y="430" font-size="18" fill="#C87814" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">CANH</text>
+    <circle cx="1176" cy="512" r="4.5" fill="#FFFFFF" stroke="#008C9B" stroke-width="2.5" />
+    <text x="1191" y="518" font-size="18" fill="#008C9B" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">CANL</text>
+    <circle cx="1176" cy="628" r="4.5" fill="#FFFFFF" stroke="#667481" stroke-width="2.5" />
+    <text x="1191" y="634" font-size="18" fill="#667481" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">GND*</text>
+    <text x="1515" y="689" font-size="21" fill="#586E7E" font-weight="500" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">D0 / GPIO1: LED     ·     D1 / GPIO2: Taster</text>
+  </g>
+  <g id="can-bus" aria-label="CANH und CANL verdrillt; gemeinsamer GND; JP1 auf beiden Modulen geschlossen">
+    <text x="960" y="242" font-size="29" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">CAN-BUS</text>
+    <text x="960" y="277" font-size="22" fill="#C87814" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">CANH ↔ CANH</text>
+    <text x="960" y="309" font-size="22" fill="#008C9B" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">CANL ↔ CANL</text>
+    <rect x="811" y="334" width="298" height="42" rx="12" fill="#E7F0F3" />
+    <text x="960" y="362" font-size="21" fill="#19334A" font-weight="500" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">Adernpaar verdrillen</text>
+    <path d="M744 424 L844 424 L844.967 424.060 L845.933 424.241 L846.900 424.542 L847.867 424.962 L848.833 425.499 L849.800 426.154 L850.767 426.922 L851.733 427.804 L852.700 428.796 L853.667 429.895 L854.633 431.098 L855.600 432.403 L856.567 433.806 L857.533 435.302 L858.500 436.887 L859.467 438.558 L860.433 440.310 L861.400 442.137 L862.367 444.036 L863.333 446.000 L864.300 448.024 L865.267 450.104 L866.233 452.232 L867.200 454.403 L868.167 456.612 L869.133 458.852 L870.100 461.117 L871.067 463.401 L872.033 465.697 L873.000 468.000 L873.967 470.303 L874.933 472.599 L875.900 474.883 L876.867 477.148 L877.833 479.388 L878.800 481.597 L879.767 483.768 L880.733 485.896 L881.700 487.976 L882.667 490.000 L883.633 491.964 L884.600 493.863 L885.567 495.690 L886.533 497.442 L887.500 499.113 L888.467 500.698 L889.433 502.194 L890.400 503.597 L891.367 504.902 L892.333 506.105 L893.300 507.204 L894.267 508.196 L895.233 509.078 L896.200 509.846 L897.167 510.501 L898.133 511.038 L899.100 511.458 L900.067 511.759 L901.033 511.940 L902.000 512.000 L902.967 511.940 L903.933 511.759 L904.900 511.458 L905.867 511.038 L906.833 510.501 L907.800 509.846 L908.767 509.078 L909.733 508.196 L910.700 507.204 L911.667 506.105 L912.633 504.902 L913.600 503.597 L914.567 502.194 L915.533 500.698 L916.500 499.113 L917.467 497.442 L918.433 495.690 L919.400 493.863 L920.367 491.964 L921.333 490.000 L922.300 487.976 L923.267 485.896 L924.233 483.768 L925.200 481.597 L926.167 479.388 L927.133 477.148 L928.100 474.883 L929.067 472.599 L930.033 470.303 L931.000 468.000 L931.967 465.697 L932.933 463.401 L933.900 461.117 L934.867 458.852 L935.833 456.612 L936.800 454.403 L937.767 452.232 L938.733 450.104 L939.700 448.024 L940.667 446.000 L941.633 444.036 L942.600 442.137 L943.567 440.310 L944.533 438.558 L945.500 436.887 L946.467 435.302 L947.433 433.806 L948.400 432.403 L949.367 431.098 L950.333 429.895 L951.300 428.796 L952.267 427.804 L953.233 426.922 L954.200 426.154 L955.167 425.499 L956.133 424.962 L957.100 424.542 L958.067 424.241 L959.033 424.060 L960.000 424.000 L960.967 424.060 L961.933 424.241 L962.900 424.542 L963.867 424.962 L964.833 425.499 L965.800 426.154 L966.767 426.922 L967.733 427.804 L968.700 428.796 L969.667 429.895 L970.633 431.098 L971.600 432.403 L972.567 433.806 L973.533 435.302 L974.500 436.887 L975.467 438.558 L976.433 440.310 L977.400 442.137 L978.367 444.036 L979.333 446.000 L980.300 448.024 L981.267 450.104 L982.233 452.232 L983.200 454.403 L984.167 456.612 L985.133 458.852 L986.100 461.117 L987.067 463.401 L988.033 465.697 L989.000 468.000 L989.967 470.303 L990.933 472.599 L991.900 474.883 L992.867 477.148 L993.833 479.388 L994.800 481.597 L995.767 483.768 L996.733 485.896 L997.700 487.976 L998.667 490.000 L999.633 491.964 L1000.600 493.863 L1001.567 495.690 L1002.533 497.442 L1003.500 499.113 L1004.467 500.698 L1005.433 502.194 L1006.400 503.597 L1007.367 504.902 L1008.333 506.105 L1009.300 507.204 L1010.267 508.196 L1011.233 509.078 L1012.200 509.846 L1013.167 510.501 L1014.133 511.038 L1015.100 511.458 L1016.067 511.759 L1017.033 511.940 L1018.000 512.000 L1018.967 511.940 L1019.933 511.759 L1020.900 511.458 L1021.867 511.038 L1022.833 510.501 L1023.800 509.846 L1024.767 509.078 L1025.733 508.196 L1026.700 507.204 L1027.667 506.105 L1028.633 504.902 L1029.600 503.597 L1030.567 502.194 L1031.533 500.698 L1032.500 499.113 L1033.467 497.442 L1034.433 495.690 L1035.400 493.863 L1036.367 491.964 L1037.333 490.000 L1038.300 487.976 L1039.267 485.896 L1040.233 483.768 L1041.200 481.597 L1042.167 479.388 L1043.133 477.148 L1044.100 474.883 L1045.067 472.599 L1046.033 470.303 L1047.000 468.000 L1047.967 465.697 L1048.933 463.401 L1049.900 461.117 L1050.867 458.852 L1051.833 456.612 L1052.800 454.403 L1053.767 452.232 L1054.733 450.104 L1055.700 448.024 L1056.667 446.000 L1057.633 444.036 L1058.600 442.137 L1059.567 440.310 L1060.533 438.558 L1061.500 436.887 L1062.467 435.302 L1063.433 433.806 L1064.400 432.403 L1065.367 431.098 L1066.333 429.895 L1067.300 428.796 L1068.267 427.804 L1069.233 426.922 L1070.200 426.154 L1071.167 425.499 L1072.133 424.962 L1073.100 424.542 L1074.067 424.241 L1075.033 424.060 L1076.000 424.000 L1176 424" fill="none" stroke="#C87814" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" id="CANH_A_to_B" />
+    <path d="M744 512 L844 512 L844.967 511.940 L845.933 511.759 L846.900 511.458 L847.867 511.038 L848.833 510.501 L849.800 509.846 L850.767 509.078 L851.733 508.196 L852.700 507.204 L853.667 506.105 L854.633 504.902 L855.600 503.597 L856.567 502.194 L857.533 500.698 L858.500 499.113 L859.467 497.442 L860.433 495.690 L861.400 493.863 L862.367 491.964 L863.333 490.000 L864.300 487.976 L865.267 485.896 L866.233 483.768 L867.200 481.597 L868.167 479.388 L869.133 477.148 L870.100 474.883 L871.067 472.599 L872.033 470.303 L873.000 468.000 L873.967 465.697 L874.933 463.401 L875.900 461.117 L876.867 458.852 L877.833 456.612 L878.800 454.403 L879.767 452.232 L880.733 450.104 L881.700 448.024 L882.667 446.000 L883.633 444.036 L884.600 442.137 L885.567 440.310 L886.533 438.558 L887.500 436.887 L888.467 435.302 L889.433 433.806 L890.400 432.403 L891.367 431.098 L892.333 429.895 L893.300 428.796 L894.267 427.804 L895.233 426.922 L896.200 426.154 L897.167 425.499 L898.133 424.962 L899.100 424.542 L900.067 424.241 L901.033 424.060 L902.000 424.000 L902.967 424.060 L903.933 424.241 L904.900 424.542 L905.867 424.962 L906.833 425.499 L907.800 426.154 L908.767 426.922 L909.733 427.804 L910.700 428.796 L911.667 429.895 L912.633 431.098 L913.600 432.403 L914.567 433.806 L915.533 435.302 L916.500 436.887 L917.467 438.558 L918.433 440.310 L919.400 442.137 L920.367 444.036 L921.333 446.000 L922.300 448.024 L923.267 450.104 L924.233 452.232 L925.200 454.403 L926.167 456.612 L927.133 458.852 L928.100 461.117 L929.067 463.401 L930.033 465.697 L931.000 468.000 L931.967 470.303 L932.933 472.599 L933.900 474.883 L934.867 477.148 L935.833 479.388 L936.800 481.597 L937.767 483.768 L938.733 485.896 L939.700 487.976 L940.667 490.000 L941.633 491.964 L942.600 493.863 L943.567 495.690 L944.533 497.442 L945.500 499.113 L946.467 500.698 L947.433 502.194 L948.400 503.597 L949.367 504.902 L950.333 506.105 L951.300 507.204 L952.267 508.196 L953.233 509.078 L954.200 509.846 L955.167 510.501 L956.133 511.038 L957.100 511.458 L958.067 511.759 L959.033 511.940 L960.000 512.000 L960.967 511.940 L961.933 511.759 L962.900 511.458 L963.867 511.038 L964.833 510.501 L965.800 509.846 L966.767 509.078 L967.733 508.196 L968.700 507.204 L969.667 506.105 L970.633 504.902 L971.600 503.597 L972.567 502.194 L973.533 500.698 L974.500 499.113 L975.467 497.442 L976.433 495.690 L977.400 493.863 L978.367 491.964 L979.333 490.000 L980.300 487.976 L981.267 485.896 L982.233 483.768 L983.200 481.597 L984.167 479.388 L985.133 477.148 L986.100 474.883 L987.067 472.599 L988.033 470.303 L989.000 468.000 L989.967 465.697 L990.933 463.401 L991.900 461.117 L992.867 458.852 L993.833 456.612 L994.800 454.403 L995.767 452.232 L996.733 450.104 L997.700 448.024 L998.667 446.000 L999.633 444.036 L1000.600 442.137 L1001.567 440.310 L1002.533 438.558 L1003.500 436.887 L1004.467 435.302 L1005.433 433.806 L1006.400 432.403 L1007.367 431.098 L1008.333 429.895 L1009.300 428.796 L1010.267 427.804 L1011.233 426.922 L1012.200 426.154 L1013.167 425.499 L1014.133 424.962 L1015.100 424.542 L1016.067 424.241 L1017.033 424.060 L1018.000 424.000 L1018.967 424.060 L1019.933 424.241 L1020.900 424.542 L1021.867 424.962 L1022.833 425.499 L1023.800 426.154 L1024.767 426.922 L1025.733 427.804 L1026.700 428.796 L1027.667 429.895 L1028.633 431.098 L1029.600 432.403 L1030.567 433.806 L1031.533 435.302 L1032.500 436.887 L1033.467 438.558 L1034.433 440.310 L1035.400 442.137 L1036.367 444.036 L1037.333 446.000 L1038.300 448.024 L1039.267 450.104 L1040.233 452.232 L1041.200 454.403 L1042.167 456.612 L1043.133 458.852 L1044.100 461.117 L1045.067 463.401 L1046.033 465.697 L1047.000 468.000 L1047.967 470.303 L1048.933 472.599 L1049.900 474.883 L1050.867 477.148 L1051.833 479.388 L1052.800 481.597 L1053.767 483.768 L1054.733 485.896 L1055.700 487.976 L1056.667 490.000 L1057.633 491.964 L1058.600 493.863 L1059.567 495.690 L1060.533 497.442 L1061.500 499.113 L1062.467 500.698 L1063.433 502.194 L1064.400 503.597 L1065.367 504.902 L1066.333 506.105 L1067.300 507.204 L1068.267 508.196 L1069.233 509.078 L1070.200 509.846 L1071.167 510.501 L1072.133 511.038 L1073.100 511.458 L1074.067 511.759 L1075.033 511.940 L1076.000 512.000 L1176 512" fill="none" stroke="#F4F7FA" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M744 512 L844 512 L844.967 511.940 L845.933 511.759 L846.900 511.458 L847.867 511.038 L848.833 510.501 L849.800 509.846 L850.767 509.078 L851.733 508.196 L852.700 507.204 L853.667 506.105 L854.633 504.902 L855.600 503.597 L856.567 502.194 L857.533 500.698 L858.500 499.113 L859.467 497.442 L860.433 495.690 L861.400 493.863 L862.367 491.964 L863.333 490.000 L864.300 487.976 L865.267 485.896 L866.233 483.768 L867.200 481.597 L868.167 479.388 L869.133 477.148 L870.100 474.883 L871.067 472.599 L872.033 470.303 L873.000 468.000 L873.967 465.697 L874.933 463.401 L875.900 461.117 L876.867 458.852 L877.833 456.612 L878.800 454.403 L879.767 452.232 L880.733 450.104 L881.700 448.024 L882.667 446.000 L883.633 444.036 L884.600 442.137 L885.567 440.310 L886.533 438.558 L887.500 436.887 L888.467 435.302 L889.433 433.806 L890.400 432.403 L891.367 431.098 L892.333 429.895 L893.300 428.796 L894.267 427.804 L895.233 426.922 L896.200 426.154 L897.167 425.499 L898.133 424.962 L899.100 424.542 L900.067 424.241 L901.033 424.060 L902.000 424.000 L902.967 424.060 L903.933 424.241 L904.900 424.542 L905.867 424.962 L906.833 425.499 L907.800 426.154 L908.767 426.922 L909.733 427.804 L910.700 428.796 L911.667 429.895 L912.633 431.098 L913.600 432.403 L914.567 433.806 L915.533 435.302 L916.500 436.887 L917.467 438.558 L918.433 440.310 L919.400 442.137 L920.367 444.036 L921.333 446.000 L922.300 448.024 L923.267 450.104 L924.233 452.232 L925.200 454.403 L926.167 456.612 L927.133 458.852 L928.100 461.117 L929.067 463.401 L930.033 465.697 L931.000 468.000 L931.967 470.303 L932.933 472.599 L933.900 474.883 L934.867 477.148 L935.833 479.388 L936.800 481.597 L937.767 483.768 L938.733 485.896 L939.700 487.976 L940.667 490.000 L941.633 491.964 L942.600 493.863 L943.567 495.690 L944.533 497.442 L945.500 499.113 L946.467 500.698 L947.433 502.194 L948.400 503.597 L949.367 504.902 L950.333 506.105 L951.300 507.204 L952.267 508.196 L953.233 509.078 L954.200 509.846 L955.167 510.501 L956.133 511.038 L957.100 511.458 L958.067 511.759 L959.033 511.940 L960.000 512.000 L960.967 511.940 L961.933 511.759 L962.900 511.458 L963.867 511.038 L964.833 510.501 L965.800 509.846 L966.767 509.078 L967.733 508.196 L968.700 507.204 L969.667 506.105 L970.633 504.902 L971.600 503.597 L972.567 502.194 L973.533 500.698 L974.500 499.113 L975.467 497.442 L976.433 495.690 L977.400 493.863 L978.367 491.964 L979.333 490.000 L980.300 487.976 L981.267 485.896 L982.233 483.768 L983.200 481.597 L984.167 479.388 L985.133 477.148 L986.100 474.883 L987.067 472.599 L988.033 470.303 L989.000 468.000 L989.967 465.697 L990.933 463.401 L991.900 461.117 L992.867 458.852 L993.833 456.612 L994.800 454.403 L995.767 452.232 L996.733 450.104 L997.700 448.024 L998.667 446.000 L999.633 444.036 L1000.600 442.137 L1001.567 440.310 L1002.533 438.558 L1003.500 436.887 L1004.467 435.302 L1005.433 433.806 L1006.400 432.403 L1007.367 431.098 L1008.333 429.895 L1009.300 428.796 L1010.267 427.804 L1011.233 426.922 L1012.200 426.154 L1013.167 425.499 L1014.133 424.962 L1015.100 424.542 L1016.067 424.241 L1017.033 424.060 L1018.000 424.000 L1018.967 424.060 L1019.933 424.241 L1020.900 424.542 L1021.867 424.962 L1022.833 425.499 L1023.800 426.154 L1024.767 426.922 L1025.733 427.804 L1026.700 428.796 L1027.667 429.895 L1028.633 431.098 L1029.600 432.403 L1030.567 433.806 L1031.533 435.302 L1032.500 436.887 L1033.467 438.558 L1034.433 440.310 L1035.400 442.137 L1036.367 444.036 L1037.333 446.000 L1038.300 448.024 L1039.267 450.104 L1040.233 452.232 L1041.200 454.403 L1042.167 456.612 L1043.133 458.852 L1044.100 461.117 L1045.067 463.401 L1046.033 465.697 L1047.000 468.000 L1047.967 470.303 L1048.933 472.599 L1049.900 474.883 L1050.867 477.148 L1051.833 479.388 L1052.800 481.597 L1053.767 483.768 L1054.733 485.896 L1055.700 487.976 L1056.667 490.000 L1057.633 491.964 L1058.600 493.863 L1059.567 495.690 L1060.533 497.442 L1061.500 499.113 L1062.467 500.698 L1063.433 502.194 L1064.400 503.597 L1065.367 504.902 L1066.333 506.105 L1067.300 507.204 L1068.267 508.196 L1069.233 509.078 L1070.200 509.846 L1071.167 510.501 L1072.133 511.038 L1073.100 511.458 L1074.067 511.759 L1075.033 511.940 L1076.000 512.000 L1176 512" fill="none" stroke="#008C9B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" id="CANL_A_to_B" />
+    <g id="termination-A">
+      <title>Vorhandener Abschluss auf dem Modul: 120 Ω; JP1 geschlossen. Kein zusätzlicher Widerstand.</title>
+      <path d="M798 424 V443 M798 493 V512" fill="none" stroke="#19334A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="786" y="443" width="24" height="50" rx="0" fill="#FFFFFF" stroke="#19334A" stroke-width="2.5" />
+      <circle cx="798" cy="424" r="4" fill="#C87814" />
+      <circle cx="798" cy="512" r="4" fill="#008C9B" />
+      <text x="798" y="548" font-size="20" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">120 Ω</text>
+      <rect x="764" y="561" width="68" height="27" rx="7" fill="#DFEEE7" />
+      <text x="798" y="581" font-size="16" fill="#256E51" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">JP1 zu</text>
+      <text x="798" y="606" font-size="14" fill="#586E7E" font-weight="400" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">auf Modul</text>
+    </g>
+    <g id="termination-B">
+      <title>Vorhandener Abschluss auf dem Modul: 120 Ω; JP1 geschlossen. Kein zusätzlicher Widerstand.</title>
+      <path d="M1122 424 V443 M1122 493 V512" fill="none" stroke="#19334A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="1110" y="443" width="24" height="50" rx="0" fill="#FFFFFF" stroke="#19334A" stroke-width="2.5" />
+      <circle cx="1122" cy="424" r="4" fill="#C87814" />
+      <circle cx="1122" cy="512" r="4" fill="#008C9B" />
+      <text x="1122" y="548" font-size="20" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">120 Ω</text>
+      <rect x="1088" y="561" width="68" height="27" rx="7" fill="#DFEEE7" />
+      <text x="1122" y="581" font-size="16" fill="#256E51" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">JP1 zu</text>
+      <text x="1122" y="606" font-size="14" fill="#586E7E" font-weight="400" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">auf Modul</text>
+    </g>
+    <text x="960" y="544" font-size="16" fill="#586E7E" font-weight="400" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">Kreuzungen ohne Kontakt</text>
+    <text x="960" y="583" font-size="17" fill="#19334A" font-weight="600" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">beidseitig geschlossen</text>
+    <path d="M744 628 L1176 628" fill="none" stroke="#667481" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" id="GND_A_to_B" />
+    <text x="960" y="663" font-size="21" fill="#667481" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">GND mitführen</text>
+    <text x="960" y="689" font-size="14" fill="#586E7E" font-weight="400" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">* derselbe GND-Anschluss am Modul</text>
+  </g>
+  <g id="local-peripherals" aria-label="An jedem XIAO: rote LED an D0 und Taster mit externem Pull-up an D1">
+    <rect x="64" y="739" width="1792" height="269" rx="20" fill="#FFFFFF" stroke="#D5E0E7" stroke-width="1.5" />
+    <rect x="86" y="760" width="155" height="31" rx="7" fill="#E6F2F0" />
+    <text x="163.5" y="782" font-size="17" fill="#007D80" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" letter-spacing="1">JE XIAO</text>
+    <text x="260" y="785" font-size="27" fill="#19334A" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">LED und Taster unverändert</text>
+    <text x="1825" y="783" font-size="19" fill="#586E7E" font-weight="400" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif">Gilt für A und B · insgesamt 2 × LED + 2 × Taster</text>
+    <path d="M960 804 L960 986" fill="none" stroke="#D5E0E7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <g id="local-led">
+      <title>Je XIAO: 3V3 → R1 3,9 kΩ → rote LED, Anode links/Kathode rechts → D0 GPIO1; aktiv LOW.</title>
+      <text x="96" y="835" font-size="22" fill="#AE5238" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">3V3</text>
+      <path d="M125 872 L250 872" fill="none" stroke="#AE5238" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="125" cy="872" r="4.5" fill="#AE5238" />
+      <rect x="250" y="858" width="74" height="28" rx="0" fill="#FFFFFF" stroke="#19334A" stroke-width="2.7" />
+      <path d="M324 872 L439 872" fill="none" stroke="#19334A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="287" y="835" font-size="22" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">R1 · 3,9 kΩ</text>
+      <path d="M439 853 L439 891 L474 872 Z" fill="#FBE8E5" stroke="#CB473C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M474 850 L474 894" fill="none" stroke="#CB473C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M474 872 L590 872" fill="none" stroke="#007D80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M468 842 L492 820" fill="none" stroke="#CB473C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M484 822 L492 820 L489 828" fill="none" stroke="#CB473C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M487 857 L511 835" fill="none" stroke="#CB473C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M503 837 L511 835 L508 843" fill="none" stroke="#CB473C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="434" y="912" font-size="17" fill="#586E7E" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">A</text>
+      <text x="479" y="912" font-size="17" fill="#586E7E" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">K</text>
+      <text x="506" y="911" font-size="19" fill="#CB473C" font-weight="600" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">LED rot</text>
+      <rect x="590" y="844" width="310" height="56" rx="11" fill="#EAF4F3" stroke="#A9CBC8" stroke-width="1.5" />
+      <text x="745" y="880" font-size="23" fill="#007D80" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">D0 · GPIO1 · PWM</text>
+      <path d="M590 872 L600 872" fill="none" stroke="#007D80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="96" y="954" font-size="22" fill="#19334A" font-weight="500" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Aktiv LOW: LED während der LOW-Phase an.</text>
+      <text x="96" y="984" font-size="18" fill="#586E7E" font-weight="400" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">A = Anode · K = Kathode · Versorgung aus 3V3, nicht aus 5V.</text>
+    </g>
+    <g id="local-button">
+      <title>Je XIAO: 3V3 → R2 10 kΩ → D1 GPIO2. Taster S1 von D1 nach GND. Externer Pull-up, interner Pull-up aus.</title>
+      <text x="993" y="835" font-size="22" fill="#AE5238" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">3V3</text>
+      <circle cx="1021" cy="872" r="4.5" fill="#AE5238" />
+      <path d="M1021 872 L1138 872" fill="none" stroke="#AE5238" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="1138" y="858" width="74" height="28" rx="0" fill="#FFFFFF" stroke="#19334A" stroke-width="2.7" />
+      <text x="1175" y="835" font-size="22" fill="#19334A" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">R2 · 10 kΩ</text>
+      <path d="M1212 872 L1515 872" fill="none" stroke="#007D80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="1515" y="844" width="305" height="56" rx="11" fill="#EAF4F3" stroke="#A9CBC8" stroke-width="1.5" />
+      <text x="1667.5" y="880" font-size="22" fill="#007D80" font-weight="700" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif">D1 · GPIO2 · INPUT</text>
+      <circle cx="1325" cy="872" r="5" fill="#007D80" />
+      <path d="M1325 872 L1325 908" fill="none" stroke="#007D80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="1325" cy="913" r="5" fill="#FFFFFF" stroke="#19334A" stroke-width="2.5" />
+      <circle cx="1325" cy="953" r="5" fill="#FFFFFF" stroke="#19334A" stroke-width="2.5" />
+      <path d="M1325 948 L1348 923" fill="none" stroke="#19334A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M1325 958 V974 M1310 974 H1340 M1315 981 H1335 M1320 988 H1330" fill="none" stroke="#667481" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="1357" y="941" font-size="21" fill="#19334A" font-weight="600" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">S1 · Taster</text>
+      <text x="1357" y="981" font-size="17" fill="#667481" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">GND</text>
+      <text x="994" y="927" font-size="19" fill="#586E7E" font-weight="600" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Externer Pull-up</text>
+      <text x="994" y="957" font-size="18" fill="#586E7E" font-weight="400" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">interner Pull-up aus</text>
+      <text x="1550" y="938" font-size="20" fill="#586E7E" font-weight="400" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">offen: HIGH</text>
+      <text x="1550" y="969" font-size="20" fill="#007D80" font-weight="700" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">gedrückt: LOW</text>
+    </g>
+  </g>
+  <text x="64" y="1036" font-size="17" fill="#586E7E" font-weight="400" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Funktionsschaltbild · keine physische Pinlage · Pfeile zeigen Signalrichtungen · 5 V nur lokal zwischen XIAO und zugehörigem Modul.</text>
+  <text x="64" y="1063" font-size="14" fill="#586E7E" font-weight="400" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif">Grundlage: Anschlussvorgabe + LED/Taster-SVG</text>
+  <a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/" target="_blank">
+    <text x="446" y="1063" font-size="14" fill="#007D80" font-weight="400" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" text-decoration="underline">Pinbelegung: Seeed Studio</text>
+  </a>
+  <a href="https://docs.soldered.com/mcp2518/hardware/" target="_blank">
+    <text x="681" y="1063" font-size="14" fill="#007D80" font-weight="400" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" text-decoration="underline">JP1: Soldered</text>
+  </a>
+  <a href="https://docs.soldered.com/mcp2518/overview/" target="_blank">
+    <text x="817" y="1063" font-size="14" fill="#007D80" font-weight="400" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" text-decoration="underline">120 Ω: Soldered</text>
+  </a>
+  <text x="1856" y="1063" font-size="14" fill="#586E7E" font-weight="400" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif">11.09.2026 · 1920 × 1080 · SVG</text>
+</svg>

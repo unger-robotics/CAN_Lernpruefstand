@@ -1,0 +1,206 @@
+{
+ "breite": 43.11,
+ "hoehe": 92.55,
+ "ox": 100.0,
+ "oy": 60.0,
+ "regeln": {
+  "leiterbahn": 0.25,
+  "abstand": 0.25,
+  "versorgung": 0.5,
+  "restring": 0.25,
+  "bohrung_min": 0.3,
+  "loch_zu_loch": 0.5,
+  "loch_zu_kupfer": 0.3,
+  "kante": 0.5,
+  "silk_text": 1.0,
+  "silk_linie": 0.15,
+  "silk_pad": 0.15,
+  "dicke": 1.6
+ },
+ "platz": {
+  "J2": {
+   "x": 0.5,
+   "y": 48.05,
+   "rot": 0,
+   "grund": "CAN-Modul links, Klemmenseite Modul-K3 an der linken Kante (Modulkante 0,5 mm innen, Hof bündig), Kabel von links. Ungedreht (Footprint 1:1 nach S1), Modul-K2 mit SPI oben zum XIAO hin. Lage zu J1 wie V0.1."
+  },
+  "J1": {
+   "x": 29.11,
+   "y": 36.65,
+   "rot": 0,
+   "grund": "XIAO rechts, USB zur rechten Kante; Platinenkante 3,5 mm hinter der XIAO-Kante, USB-Buchse 1,95 mm davor (Festlegung Nutzer 14.11.2026, J1 unverändert). Ungedreht: Reihe D7–5V unten zum Modul; D8/D9/D10 liegen senkrecht über SCK/SDO/SDI von Modul-K2 (gleiches x), SPI 5,28 mm lang, ohne Kreuzung; Abstand XIAO-Umriss zu Modulumriss 2,5 mm. V0.2: um 19,1 mm nach unten für J5 und R3 bis R8."
+  },
+  "J5": {
+   "x": 30.0,
+   "y": 6.5,
+   "rot": 270,
+   "grund": "Wannenstecker 2x5 an der Oberkante zwischen H1 und H2 (F9), Längsseite parallel zur Kante, zwischen Stecker und Kante kein Bauteil: das Flachbandkabel geht nach oben frei ab. Ungerade Reihe mit Nase und Pin-1-Dreieck zur Kante, Pin 1 rechts wie beim XIAO (D0 rechts), Pinnamen über und unter dem Körper."
+  },
+  "J4": {
+   "x": 2.54,
+   "y": 30.58,
+   "rot": 0,
+   "grund": "Messleiste an der linken Kante links vom XIAO, von oben für Logikanalysator-Klemmen frei (Lage zum XIAO wie V0.1). Pin 6 (INT) unten nahe Modul/SPI-Zone, Beschriftung rechts daneben."
+  },
+  "J3": {
+   "x": 5.6,
+   "y": 73.78999999999999,
+   "rot": 270,
+   "grund": "GND-Klemme unter dem Modul an der linken Kante, direkt neben der Modulseite mit Modul-K3; Leitereinführung nach links wie bei Modul-K3 (Festlegung F2; Front = Seite 4,6 mm vor der Stiftreihe laut Nr. 28). Klemmenfront 1,0 mm innen, damit der Bestückungsdruck nicht über die Kante ragt. Wie V0.1."
+  },
+  "TP1": {
+   "x": 13.5,
+   "y": 73.05,
+   "rot": 0,
+   "grund": "GND-Messöse neben J3 und unter der Modul-Unterkante, nahe Modul-K3/Busleitung, frei für die Masseklemme. Wie V0.1."
+  },
+  "R2": {
+   "x": 17.1,
+   "y": 71.64999999999999,
+   "rot": 270,
+   "grund": "Pull-up für S1 unter dem Modul, liegend, um 90° gedreht (in V0.1 ungedreht), Pad 2 unten zu S1."
+  },
+  "R1": {
+   "x": 20.3,
+   "y": 71.64999999999999,
+   "rot": 270,
+   "grund": "LED-Vorwiderstand rechts neben R2, liegend, um 90° gedreht; rechts davon bleibt Platz für JP4 und den Druck an J6."
+  },
+  "J6": {
+   "x": 37.51,
+   "y": 78.75,
+   "rot": 90,
+   "grund": "Einspeisung 5 V an der rechten Kante unter dem Modul, Leitereinführung von rechts (Front zur Kante, 1,0 mm innen wie J3). Getrennt von J3: andere Kante (J3 links), 20 mm Abstand der Höfe. Pin 1 (+) unten, Pin 2 (GND) oben; Druck „J6 5V EXT“ über „GND“ (Pin 2) und „+“ (Pin 1) links neben dem Körper."
+  },
+  "D1": {
+   "x": 30.55,
+   "y": 83.45,
+   "rot": 0,
+   "grund": "Schottky-Diode unter J6, Anode (Pad 2) rechts nahe J6-1, Kathode (Pad 1, Ring und „K“) links zu JP4."
+  },
+  "JP4": {
+   "x": 24.5,
+   "y": 81.14999999999999,
+   "rot": 180,
+   "grund": "Steckbrücke Einspeisung neben D1 und J6, außerhalb von XIAO und Modul, von oben erreichbar; Pin 2 (5V) oben zum Modul (Modul-K1-1 = J2-7), Pin 1 (5V_D1) unten zur Kathode von D1. Rechts der Stifte nur Druck bis zum Klemmenkörper von J6, links der niedrige R1: Platz für zwei Messklemmen. Getrennt von JP2/JP3."
+  },
+  "S1": {
+   "x": 12.7,
+   "y": 86.05,
+   "rot": 0,
+   "grund": "Taster an der Unterkante (Bedienkante), weder USB- (rechts) noch Klemmenkante (links), nicht unter Kabeln."
+  },
+  "JP3": {
+   "x": 9.3,
+   "y": 86.05,
+   "rot": 0,
+   "grund": "Steckbrücke für S1 links neben S1, Pin 1 auf Höhe von S1-1 (Knoten R2/S1), Pin 2 (D1) darunter."
+  },
+  "LED1": {
+   "x": 29.0,
+   "y": 89.84,
+   "rot": 0,
+   "grund": "LED an der Unterkante (Bedienkante) rechts von S1, gut sichtbar, nicht unter Kabeln."
+  },
+  "JP2": {
+   "x": 25.1,
+   "y": 89.84,
+   "rot": 270,
+   "grund": "Steckbrücke für LED1 links neben LED1, Pin 1 an der Kathode, Pin 2 (D0) links davon."
+  },
+  "H1": {
+   "x": 4.0,
+   "y": 4.0,
+   "rot": 0,
+   "grund": "Ecke links oben."
+  },
+  "H2": {
+   "x": 39.11,
+   "y": 4.0,
+   "rot": 0,
+   "grund": "Ecke rechts oben."
+  },
+  "H3": {
+   "x": 4.0,
+   "y": 88.55,
+   "rot": 0,
+   "grund": "Ecke links unten, unter J3."
+  },
+  "H4": {
+   "x": 39.11,
+   "y": 88.55,
+   "rot": 0,
+   "grund": "Ecke rechts unten, unter D1."
+  },
+  "R3": {
+   "x": 33.5,
+   "y": 26.11,
+   "rot": 90,
+   "grund": "Schutzwiderstand D0–J5-1 (F10), liegend, um 90° gedreht, in der Reihe unter J5, in Pinreihenfolge von rechts (R3) nach links (R8) wie J5 und XIAO; Pad 1 unten zum XIAO, Pad 2 oben zu J5."
+  },
+  "R4": {
+   "x": 30.3,
+   "y": 26.11,
+   "rot": 90,
+   "grund": "Schutzwiderstand D1–J5-2 (F10), liegend, um 90° gedreht, in der Reihe unter J5, in Pinreihenfolge von rechts (R3) nach links (R8) wie J5 und XIAO; Pad 1 unten zum XIAO, Pad 2 oben zu J5."
+  },
+  "R5": {
+   "x": 27.1,
+   "y": 26.11,
+   "rot": 90,
+   "grund": "Schutzwiderstand D4–J5-3 (F10), liegend, um 90° gedreht, in der Reihe unter J5, in Pinreihenfolge von rechts (R3) nach links (R8) wie J5 und XIAO; Pad 1 unten zum XIAO, Pad 2 oben zu J5."
+  },
+  "R6": {
+   "x": 23.9,
+   "y": 26.11,
+   "rot": 90,
+   "grund": "Schutzwiderstand D5–J5-4 (F10), liegend, um 90° gedreht, in der Reihe unter J5, in Pinreihenfolge von rechts (R3) nach links (R8) wie J5 und XIAO; Pad 1 unten zum XIAO, Pad 2 oben zu J5."
+  },
+  "R7": {
+   "x": 20.7,
+   "y": 26.11,
+   "rot": 90,
+   "grund": "Schutzwiderstand D6–J5-5 (F10), liegend, um 90° gedreht, in der Reihe unter J5, in Pinreihenfolge von rechts (R3) nach links (R8) wie J5 und XIAO; Pad 1 unten zum XIAO, Pad 2 oben zu J5."
+  },
+  "R8": {
+   "x": 17.5,
+   "y": 26.11,
+   "rot": 90,
+   "grund": "Schutzwiderstand D7–J5-6 (F10), liegend, um 90° gedreht, in der Reihe unter J5, in Pinreihenfolge von rechts (R3) nach links (R8) wie J5 und XIAO; Pad 1 unten zum XIAO, Pad 2 oben zu J5."
+  }
+ },
+ "festlegungen": [
+  "Fertiger JLCPCB, nur unbestückte Leiterplatte; Regeln nach der Tabelle im Anforderungsdokument (Abschnitt „Fertigung“), Grenzwerte aus Nr. 27; unsere Werte gelten, wo sie strenger sind (Nutzer, 14.11.2026).",
+  "Unbeschichtetes Loch zu Kupfer mindestens 0,3 mm; Bestückungsdruck Linie und Strich mindestens 0,15 mm, Schrifthöhe mindestens 1,0 mm; kein Platzhalter für die JLCPCB-Auftragsnummer (Nutzer, 14.11.2026).",
+  "Footprints außer J1/J2 sind Kopien aus KiCad 10.0.8, nur die Silk-Linien auf 0,15 mm verbreitert, in drei Projektbibliotheken (Ordner CAN_Lernpruefstand.pretty, Connector_CAN_Lernpruefstand.pretty, TerminalBlock_CAN_Lernpruefstand.pretty), Nachweis in LIBPRUEFUNG.md (Nutzer, 14.11.2026).",
+  "USB: Die rechte Platinenkante liegt 3,5 mm hinter der XIAO-Kante, die USB-Buchse endet 1,95 mm vor der Platinenkante; der Footprint J1 bleibt unverändert (Nutzer, 14.11.2026).",
+  "J3 ist Phoenix Contact MKDS 1,5/ 2-5,08, 1715721; Bohrplan gegen Nr. 28 geprüft (BAUTEILPRUEFUNG.md). J6 gleiche Bauart (F12).",
+  "TP1 ist Keystone 5011, Bezug über DigiKey oder Farnell (Nutzer, 14.11.2026); Lochdurchmesser gegen Nr. 29 geprüft.",
+  "Abstand XIAO-Umriss zu Modulumriss 2,5 mm; D8/D9/D10 senkrecht über SCK/SDO/SDI (Nutzer, 14.11.2026).",
+  "Netzklasse „Versorgung“ (0,5 mm) für 5V, 3V3, GND, 5V_EXT und 5V_D1 legt gen_lib.py schon bei der Projektanlage an; die Netzliste ist damit unabhängig von der Build-Reihenfolge (NETZLISTE_REIHENFOLGE.md).",
+  "V0.2 (Anforderungen, Mechanik V0.2, Nutzer 15.11.2026): J5 an einer Kante, Flachbandkabel frei; J6 an einer Kante, Leitereinführung zur Kante, getrennt von J3; D1 neben J6; J6 und D1 nah am 5V-Pin des XIAO und an VCC des Moduls; JP4 bei D1 und J6, erreichbar mit gestecktem XIAO und Modul, getrennt von JP2 und JP3 (17.11.2026); JP2 bei LED1, JP3 bei S1; R3 bis R8 bei J5 in Pinreihenfolge; Bestückungsdruck V0.2 und festes Datum.",
+  "Pinzuordnung JP2, JP3 (Pin 2 am XIAO) und R3 bis R8 (Pin 1 am XIAO-Pin) wie in der Bauteilliste (Nutzer, 17.11.2026)."
+ ],
+ "annahmen": [
+  "Regelwerte ohne Bestätigung: Bohrung mindestens 0,3 mm, Loch zu Loch 0,5 mm. Leiterbahn und Abstand 0,25 mm, Versorgung 0,5 mm, Restring 0,25 mm und Kupfer zur Kante 0,5 mm hat der Nutzer in Stufe 4 festgelegt (14.11.2026), FR4 1,6 mm in Stufe 5.",
+  "Schraube M3 x 6 an H1–H4 ist DIN 84 mit Kopfdurchmesser 5,5 mm (Stückliste der früheren Rev. B: „SP M3X6, DIN 84“, kein Datenblatt). Maßgeblich für den Freiraum ist ohnehin die Hülsenecke 2,89 mm (Nr. 24).",
+  "USB-C-Stecker frei steckbar trotz 1,95 mm Platine vor der Buchse: Der XIAO sitzt wie das Modul etwa 11 mm über der Platine (Buchsenleiste 8,5 mm + Isolierkörper der XIAO-Stiftleiste, angenommen 2,5 mm); der Steckerkörper liegt damit deutlich über der Platinenoberfläche, vor der Buchse sitzt kein Bauteil.",
+  "Pinnamen J1 als „Dn IOm“ mit Legende „J1: IOn = GPIOn“; Schrift 1,0 mm hoch, 0,8 mm breit, damit beide Reihen zwischen die Stiftleisten passen.",
+  "Pinnamen von J1 und J2 liegen im Umriss von XIAO bzw. Modul; bei gestecktem XIAO/Modul sind sie verdeckt.",
+  "Zusätzlicher Bestückungsdruck: „GND“ an J3, Reihenkennung „K2“/„K1“ an J2, „K“/„A“ an LED1. Bezeichner von H1–H4 ausgeblendet (kein Bestückungsteil). Version „V0.2“, Datum 2026-11-17 (Datum des Schaltplans V0.2).",
+  "„TP1 in der Nähe von Modul-K3“ ist wie in V0.1 als „neben J3, unter der Modul-Unterkante“ umgesetzt.",
+  "R1 und R2 sind frei platziert (keine Vorgabe), liegend, um 90° gedreht, nebeneinander unter dem Modul.",
+  "Via-Maße der Netzklassen 0,9/0,4 mm (Restring 0,25 mm), in Stufe 4 vom Nutzer festgelegt (14.11.2026); die Netzklassen legt gen_lib.py vollständig an.",
+  "Höfe von J2 und J3 liegen auf bzw. 0,5 mm an der linken Kante: gewollt, dort werden die Leitungen eingeführt.",
+  "Das 1:1-PDF enthält zusätzlich zu Umriss, Bestückungsdruck und Höfen die Pads mit Bohrungen (F.Cu), damit XIAO, Modul und Wannenstecker zur Passprobe aufgelegt werden können.",
+  "V0.2: Pinnamen von J5 über (ungerade Reihe) und unter (gerade Reihe) dem Körper, 1,0 mm hoch, 0,7 mm breit; J5-7 und J5-8 als „NC“. Pin 1 zeigt das Dreieck des Footprints, die Nase die Aussparung in der Körperlinie (Footprint aus KiCad 10.0.8, Kodierschlitz auf der Seite der ungeraden Pins, geprüft in LIBPRUEFUNG.md).",
+  "V0.2: Bezeichner von JP2, JP3, JP4 und J6 als Text „JP2 LED“, „JP3 S1“, „JP4 5V EXT“ und „J6 5V EXT“; das Referenzfeld des Footprints ist dafür ausgeblendet. Bezeichner von R1 bis R8 und D1 im Körperumriss.",
+  "V0.2: Platz für Messklemmen an JP4 (Nutzer, 17.11.2026, Wunsch). Kriterium von Claude, kein Beleg: von jedem Stift mindestens 2,5 mm bis zum nächsten fremden Hof, mindestens 5 mm bis zu einem hohen Bauteil (J6, J3, Modul, XIAO, S1)."
+ ],
+ "offen": [
+  "Passprobe: fertige Platine 1:1 ausdrucken, Linie nachmessen, XIAO, Modul und Wannenstecker auflegen (Abnahme). Aus den Dateien nicht ersetzbar.",
+  "TP1-Bezug: DigiKey 36-5011-ND laut Abruf-Agent vom 14.11.2026 lieferbar, Angaben nicht wörtlich gegengelesen; Farnell war nicht erreichbar. Vor der Bestellung im Warenkorb prüfen.",
+  "Unterlegscheibe M3 1,0 mm (Hülse unter dem Modul) ohne belegte Bezugsquelle; Isolierkörperhöhe der Modul-Stiftleiste ungemessen.",
+  "Leiterbahnlänge J6 bis Modul-VCC und Spannungsfall (S8): in Stufe 4 mit dem gerouteten Weg nachgerechnet (reports/ROUTING.md). Die Sperrflächen-Sollwerte in scripts/soll/sperrflaechen_soll.csv sind seit Stufe 4 (20.11.2026) für V0.2 abgeschrieben."
+ ]
+}

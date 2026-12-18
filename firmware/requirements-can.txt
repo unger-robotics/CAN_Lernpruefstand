@@ -1,0 +1,17 @@
+# cantools fuer den Signalkatalog src/can/lab_can.dbc -- nur in Code/esp32s3/.venv/,
+# angelegt mit `make can-venv`. Ein eigener Python-Kontext: weder System-Python
+# noch die venvs des Repos (CLAUDE.md, Abschnitt Bauen).
+#
+# Direkt gebraucht wird nur cantools, in derselben Version wie im K2-Werkzeug des
+# amr-projekt (transfer/auswertung-k2.md, Abschnitt 1: cantools 43.0.2). Die
+# uebrigen Zeilen sind die Abhaengigkeiten, per `pip freeze` am 2026-09-12 unter
+# Python 3.14.7 gepinnt.
+argparse-addons==0.12.0
+bitstruct==8.23.0
+cantools==43.0.2
+crccheck==1.3.1
+packaging==26.3
+python-can==4.6.1
+textparser==0.26.2
+typing_extensions==4.16.0
+wrapt==1.17.3

@@ -1,0 +1,13 @@
+Groesse;Objekt;Soll;Einheit;Quelle
+Leiterbahnbreite;Default;0.25;mm;Nutzer 14.11.2026, Stufe 4 Teil B: Netzklasse Default Breite 0,25 mm
+Abstand;Default;0.25;mm;Nutzer 14.11.2026, Stufe 4 Teil B: Netzklasse Default Abstand 0,25 mm
+Leiterbahnbreite;Versorgung;0.50;mm;Nutzer 14.11.2026, Stufe 4 Teil B: Netzklasse Versorgung Breite 0,5 mm
+Abstand;Versorgung;0.25;mm;Nutzer 14.11.2026, Stufe 4 Teil B: Netzklasse Versorgung Abstand 0,25 mm
+Netze;Versorgung;3V3 5V 5V_D1 5V_EXT GND;-;Nutzer 14.11.2026, Stufe 4 Teil B: Versorgung (5V, 3V3, GND); V0.2: 5V_EXT und 5V_D1 (Anforderungen F12)
+Durchkontaktierung Durchmesser;alle Netze;0.90;mm;Nutzer 14.11.2026, Entscheidung 4: 0,9 mm
+Durchkontaktierung Bohrung;alle Netze;0.40;mm;Nutzer 14.11.2026, Entscheidung 4: Bohrung 0,4 mm
+Durchkontaktierung Restring;alle Netze;0.25;mm;Nutzer 14.11.2026, Entscheidung 4: Restring 0,25 mm
+Unbeschichtetes Loch zu Kupfer;NPTH;0.30;mm;Nutzer 14.11.2026, Stufe 4 Teil B und Anforderungen Abschnitt Fertigung
+Kupfer zur Kante;Umriss;0.50;mm;Nutzer 14.11.2026, Stufe 4 Teil B
+Platine Breite;Umriss;43.11;mm;V0.2: reports/PLATZIERUNG.md (Stufe 3 freigegeben 17.11.2026): 43,11 mm x 92,55 mm
+Platine Hoehe;Umriss;92.55;mm;V0.2: reports/PLATZIERUNG.md (Stufe 3 freigegeben 17.11.2026) und Anforderungen, Mechanik: 43,11 mm x 92,55 mm

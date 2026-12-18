@@ -1,0 +1,211 @@
+VERSION "pruefstand_4k 2026-11-21"
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: BMS SENSOR AKTOR DASHBOARD
+
+
+BO_ 64 DASH_STOPP: 8 DASHBOARD
+ SG_ stopp : 0|1@1+ (1,0) [0|1] ""  AKTOR
+ SG_ klemme_15 : 1|1@1+ (1,0) [0|1] ""  AKTOR
+ SG_ alive : 8|8@1+ (1,0) [0|255] ""  AKTOR
+
+BO_ 384 BMS_STATUS: 8 BMS
+ SG_ spannung : 0|16@1+ (0.01,0) [0|655.35] "V"  DASHBOARD
+ SG_ strom : 16|16@1- (0.1,0) [-3276.8|3276.7] "A"  DASHBOARD
+ SG_ ladezustand : 32|10@1+ (0.1,0) [0|100] "%"  DASHBOARD
+ SG_ uart_fehlt : 42|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ bms_fehler : 43|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ laden_aus : 44|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ entladen_aus : 45|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ alive : 56|8@1+ (1,0) [0|255] ""  DASHBOARD
+
+BO_ 512 DASH_SOLL: 8 DASHBOARD
+ SG_ richtung : 0|2@1+ (1,0) [0|2] ""  AKTOR
+ SG_ pwm_prozent : 8|7@1+ (1,0) [0|100] "%"  AKTOR
+ SG_ relais : 16|1@1+ (1,0) [0|1] ""  AKTOR
+ SG_ zaehler : 24|8@1+ (1,0) [0|255] ""  AKTOR
+
+BO_ 640 AKT_IST: 8 AKTOR
+ SG_ richtung : 0|2@1+ (1,0) [0|2] ""  DASHBOARD
+ SG_ pwm_prozent : 8|7@1+ (1,0) [0|100] "%"  DASHBOARD
+ SG_ relais : 16|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ rueck : 17|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ abgeschaltet : 24|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ stopp_aktiv : 25|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ stopp_fehlt : 26|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ soll_fehlt : 27|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ strommessung_fehlt : 28|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ ueberstrom : 29|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ echo_zaehler : 32|8@1+ (1,0) [0|255] ""  DASHBOARD
+ SG_ alive : 40|8@1+ (1,0) [0|255] ""  DASHBOARD
+
+BO_ 768 BMS_STROM: 8 BMS
+ SG_ strom_j22 : 0|16@1- (0.001,0) [-32.768|32.767] "A"  AKTOR,DASHBOARD
+ SG_ spannung : 16|16@1+ (0.001,0) [0|65.535] "V"  AKTOR,DASHBOARD
+ SG_ alive : 56|8@1+ (1,0) [0|255] ""  AKTOR,DASHBOARD
+
+BO_ 784 SEN_UMGEBUNG: 8 SENSOR
+ SG_ dunkel : 0|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ abstand_zaehler : 4|4@1+ (1,0) [0|15] ""  DASHBOARD
+ SG_ raumtemperatur : 8|16@1- (0.01,0) [-327.68|327.67] "degC"  DASHBOARD
+ SG_ ldr_spannung : 24|12@1+ (0.001,0) [0|4.095] "V"  DASHBOARD
+ SG_ abstand : 36|12@1+ (1,0) [0|4095] "mm"  DASHBOARD
+ SG_ drehzahl : 48|16@1+ (1,0) [0|65535] "1/min"  DASHBOARD
+
+BO_ 1793 BMS_LEBENSZEICHEN: 8 BMS
+ SG_ alive : 0|8@1+ (1,0) [0|255] ""  DASHBOARD
+ SG_ laufzeit_s : 8|24@1+ (1,0) [0|16777215] "s"  DASHBOARD
+ SG_ taster_s1 : 32|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ software_geaendert : 33|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ softwarestand : 40|24@1+ (1,0) [0|16777215] ""  DASHBOARD
+
+BO_ 1794 SEN_LEBENSZEICHEN: 8 SENSOR
+ SG_ alive : 0|8@1+ (1,0) [0|255] ""  DASHBOARD
+ SG_ laufzeit_s : 8|24@1+ (1,0) [0|16777215] "s"  DASHBOARD
+ SG_ taster_s1 : 32|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ software_geaendert : 33|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ softwarestand : 40|24@1+ (1,0) [0|16777215] ""  DASHBOARD
+
+BO_ 1795 AKT_LEBENSZEICHEN: 8 AKTOR
+ SG_ alive : 0|8@1+ (1,0) [0|255] ""  DASHBOARD
+ SG_ laufzeit_s : 8|24@1+ (1,0) [0|16777215] "s"  DASHBOARD
+ SG_ taster_s1 : 32|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ software_geaendert : 33|1@1+ (1,0) [0|1] ""  DASHBOARD
+ SG_ softwarestand : 40|24@1+ (1,0) [0|16777215] ""  DASHBOARD
+
+BO_ 1796 DASH_LEBENSZEICHEN: 8 DASHBOARD
+ SG_ alive : 0|8@1+ (1,0) [0|255] ""  BMS,SENSOR,AKTOR
+ SG_ laufzeit_s : 8|24@1+ (1,0) [0|16777215] "s"  BMS,SENSOR,AKTOR
+ SG_ taster_s1 : 32|1@1+ (1,0) [0|1] ""  BMS,SENSOR,AKTOR
+ SG_ software_geaendert : 33|1@1+ (1,0) [0|1] ""  BMS,SENSOR,AKTOR
+ SG_ softwarestand : 40|24@1+ (1,0) [0|16777215] ""  BMS,SENSOR,AKTOR
+
+
+
+CM_ "Botschaften im Vier-Knoten-Aufbau des CAN-Lernpruefstands. Kennungen, Sender, Takte und Zeitueberwachung: Festlegung A6 (Nutzer, 21.11.2026) in doku/Anforderungen.md, Begruendung in doku/can_botschaften_vier_knoten.md. Signale und ihre Lage im Rahmen sind ein Vorschlag (Claude, 21.11.2026), nicht festgelegt. Classic CAN 500 kbit/s, 11 Bit, 8 Byte, Intel. Diagnose nach UDS (Anfrage 0x7E0+n, Antwort 0x7E8+n, n = 1 BMS, 2 Sensor, 3 Aktor, 4 Dashboard) steht nicht im Katalog; die Kennungen 0x7E1 bis 0x7E4 und 0x7E9 bis 0x7EC sind reserviert. Getrennt vom Laborkatalog firmware/src/can/lab_can.dbc und vom Sende-Zug 0x7AA/0x7AB. Pruefung und Generat: make -C firmware can-4k-pruefen, make -C firmware can-4k.";
+CM_ BU_ BMS "Knoten 1, liest das JBD SP04S010A ueber UART an J5/3, J5/4 (Trennstufe auf der BMS-Platine) und misst mit dem INA226 U41 (I2C an J5/1, J5/2) den Strom zur Aktorplatine.";
+CM_ BU_ SENSOR "Knoten 2, Sensorplatine an J5: ADS1115, LM393, HC-SR04P.";
+CM_ BU_ AKTOR "Knoten 3, Aktorplatine an J5: H-Bruecke, Relais K21 fuer die H4.";
+CM_ BU_ DASHBOARD "Knoten 4, WLAN-Seite, Bedienung, Stoppanforderung und Sollwerte.";
+CM_ BO_ 64 "Stoppanforderung als Zustand, kein Ereignis: alle 100 ms und bei Aenderung sofort. Fehlt sie laenger als 300 ms, schaltet der Aktor alle Ausgaenge ab. Funktion der Steuerung, kein Not-Halt nach Sicherheitsnorm.";
+CM_ SG_ 64 stopp "1 = Stopp angefordert: der Aktor schaltet alle Ausgaenge ab.";
+CM_ SG_ 64 klemme_15 "logische Klemme 15 (Zuendung) des Pruefstands, 1 = ein.";
+CM_ SG_ 64 alive "fortlaufend je Sendung; der Aktor erkennt daran eine haengende Quelle.";
+CM_ BO_ 384 "Zustand des Akkus aus dem JBD SP04S010A. Ob der UART (9600 Bd) 100 ms schafft, ist offen (doku/can_botschaften_vier_knoten.md).";
+CM_ SG_ 384 strom "positiv = Entladen, negativ = Laden.";
+CM_ SG_ 384 uart_fehlt "1 = keine gueltige Antwort des BMS seit mehr als 300 ms.";
+CM_ SG_ 384 bms_fehler "1 = das BMS meldet einen Fehler (Einzelheiten ueber die Diagnose).";
+CM_ BO_ 512 "Sollwerte des Dashboards fuer den Aktor. Fehlt die Botschaft laenger als 300 ms, schaltet der Aktor alle Ausgaenge ab.";
+CM_ SG_ 512 richtung "0 aus, 1 RECHTS, 2 LINKS; bei aus sind beide Signale LOW, alle vier MOSFET sperren, der Motor laeuft aus.";
+CM_ SG_ 512 pwm_prozent "Tastgrad am aktiven Richtungssignal.";
+CM_ SG_ 512 relais "1 = K21 an, H4 leuchtet.";
+CM_ SG_ 512 zaehler "fortlaufend je Sendung; kommt als echo_zaehler in AKT_IST zurueck.";
+CM_ BO_ 640 "Istzustand des Aktors mit dem Grund jeder Abschaltung.";
+CM_ SG_ 640 rueck "Ruecklesung von Ausgang A (D6, aktiv).";
+CM_ SG_ 640 abgeschaltet "1 = Ausgaenge durch die Ueberwachung abgeschaltet; Grund in den folgenden Bits.";
+CM_ SG_ 640 stopp_fehlt "DASH_STOPP laenger als 300 ms ausgeblieben.";
+CM_ SG_ 640 soll_fehlt "DASH_SOLL laenger als 300 ms ausgeblieben.";
+CM_ SG_ 640 strommessung_fehlt "BMS_STROM laenger als 300 ms ausgeblieben (Moeglichkeit A, Nutzer, 21.11.2026).";
+CM_ SG_ 640 ueberstrom "Strom an J22 ueber 8 A laut BMS_STROM.";
+CM_ BO_ 768 "Strommessung am BMS-Knoten im Pluszweig zur Aktorplatine (INA226 U41, R43 parallel zum Shunt des Moduls). Bis 21.11.2026 Sender Sensor (Aenderung Nutzer). Der Aktor liest sie und schaltet ueber 8 A ab.";
+CM_ SG_ 768 strom_j22 "Strom zur Aktorplatine (J22); Messbereich endet bei etwa 9 A.";
+CM_ SG_ 768 spannung "Busspannung am INA226 hinter dem Shunt.";
+CM_ BO_ 784 "Umgebung: LDR-Bruecke, Ultraschall, Drehzahl, Raumtemperatur (bis 21.11.2026 in 0x300).";
+CM_ SG_ 784 raumtemperatur "NTC RT41 am ADS1115 A0.";
+CM_ SG_ 784 dunkel "1 = LM393 meldet dunkel (D6 LOW).";
+CM_ SG_ 784 ldr_spannung "Helligkeit als Spannung am LDR-Teiler (ADS1115, PGA +-4,096 V).";
+CM_ SG_ 784 abstand "HC-SR04P bis etwa 4 m; 4095 = kein Echo in der Zeitgrenze.";
+CM_ SG_ 784 abstand_zaehler "steigt bei jeder neuen Abstandsmessung, umlaufend 0 bis 15; gleicher Wert = alte Messung.";
+CM_ SG_ 784 drehzahl "Drehzahlgeber an D7, spaeter; bis dahin 0.";
+CM_ BO_ 1793 "Lebenszeichen des BMS-Knotens. Das Dashboard meldet einen Knoten nach drei fehlenden Lebenszeichen (3 s) als abwesend.";
+CM_ SG_ 1793 taster_s1 "S1 an D1 (JP3 gesteckt); bei Aenderung sofort gesendet.";
+CM_ SG_ 1793 software_geaendert "1 = nicht committete Aenderungen beim Bau (Bau-Kennung mit +).";
+CM_ SG_ 1793 softwarestand "die ersten 6 Hex-Ziffern des Commits.";
+CM_ BO_ 1794 "wie BMS_LEBENSZEICHEN, Sender Sensor.";
+CM_ BO_ 1795 "wie BMS_LEBENSZEICHEN, Sender Aktor.";
+CM_ BO_ 1796 "wie BMS_LEBENSZEICHEN, Sender Dashboard.";
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgStartDelayTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgDelayTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "cyclic","event","cyclicAndEvent";
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_DEF_  "BusType" "CAN";
+BA_DEF_DEF_  "Baudrate" 500000;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "GenMsgStartDelayTime" 0;
+BA_DEF_DEF_  "GenMsgDelayTime" 0;
+BA_DEF_DEF_  "GenMsgSendType" "cyclic";
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN";
+BA_ "BusType" "CAN";
+BA_ "Baudrate" 500000;
+BA_ "GenMsgCycleTime" BO_ 64 100;
+BA_ "GenMsgSendType" BO_ 64 2;
+BA_ "GenMsgStartDelayTime" BO_ 64 0;
+BA_ "GenMsgDelayTime" BO_ 64 10;
+BA_ "GenMsgCycleTime" BO_ 384 100;
+BA_ "GenMsgSendType" BO_ 384 0;
+BA_ "GenMsgStartDelayTime" BO_ 384 10;
+BA_ "GenMsgCycleTime" BO_ 512 100;
+BA_ "GenMsgSendType" BO_ 512 0;
+BA_ "GenMsgStartDelayTime" BO_ 512 20;
+BA_ "GenMsgCycleTime" BO_ 640 100;
+BA_ "GenMsgSendType" BO_ 640 0;
+BA_ "GenMsgStartDelayTime" BO_ 640 30;
+BA_ "GenMsgCycleTime" BO_ 768 100;
+BA_ "GenMsgSendType" BO_ 768 0;
+BA_ "GenMsgStartDelayTime" BO_ 768 40;
+BA_ "GenMsgCycleTime" BO_ 784 100;
+BA_ "GenMsgSendType" BO_ 784 0;
+BA_ "GenMsgStartDelayTime" BO_ 784 50;
+BA_ "GenMsgCycleTime" BO_ 1793 1000;
+BA_ "GenMsgSendType" BO_ 1793 2;
+BA_ "GenMsgStartDelayTime" BO_ 1793 60;
+BA_ "GenMsgDelayTime" BO_ 1793 10;
+BA_ "GenMsgCycleTime" BO_ 1794 1000;
+BA_ "GenMsgSendType" BO_ 1794 2;
+BA_ "GenMsgStartDelayTime" BO_ 1794 70;
+BA_ "GenMsgDelayTime" BO_ 1794 10;
+BA_ "GenMsgCycleTime" BO_ 1795 1000;
+BA_ "GenMsgSendType" BO_ 1795 2;
+BA_ "GenMsgStartDelayTime" BO_ 1795 80;
+BA_ "GenMsgDelayTime" BO_ 1795 10;
+BA_ "GenMsgCycleTime" BO_ 1796 1000;
+BA_ "GenMsgSendType" BO_ 1796 2;
+BA_ "GenMsgStartDelayTime" BO_ 1796 90;
+BA_ "GenMsgDelayTime" BO_ 1796 10;
+VAL_ 512 richtung 2 "links" 1 "rechts" 0 "aus" ;
+VAL_ 640 richtung 2 "links" 1 "rechts" 0 "aus" ;

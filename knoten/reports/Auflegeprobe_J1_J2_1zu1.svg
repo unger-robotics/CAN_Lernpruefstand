@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<rect x="0" y="0" width="210" height="297" fill="#fff"/>
+<text x="15.000" y="15.000" font-family="Helvetica, Arial, sans-serif" font-size="4.000" text-anchor="start" font-weight="bold" fill="#000">Auflegeprobe J1 / J2 – CAN-Lernprüfstand, Bibliothek CAN_Lernpruefstand</text>
+<text x="15.000" y="21.000" font-family="Helvetica, Arial, sans-serif" font-size="2.600" text-anchor="start" font-weight="normal" fill="#000">Maßstab 1:1. Drucken mit „Tatsächliche Größe“ / 100 %, nicht „An Seite anpassen“. Vor der Probe beide 50-mm-Linien nachmessen.</text>
+<text x="15.000" y="25.500" font-family="Helvetica, Arial, sans-serif" font-size="2.600" text-anchor="start" font-weight="normal" fill="#000">Draufsicht auf die Bestückungsseite der Trägerplatine, nicht gespiegelt. XIAO und CAN-Modul mit den Stiften nach unten auflegen.</text>
+<text x="15.000" y="30.000" font-family="Helvetica, Arial, sans-serif" font-size="2.600" text-anchor="start" font-weight="normal" fill="#000">Rot: Pad 1,7 mm mit Bohrung 1,0 mm (Pad 1 eckig). Schwarz: Bestückungsdruck. Grau gestrichelt: Fertigungslage. Kreuz: Loch 3,2 mm.</text>
+<text x="15.000" y="42.000" font-family="Helvetica, Arial, sans-serif" font-size="3.000" text-anchor="start" font-weight="bold" fill="#000">J1 – XIAO_ESP32S3_Sockel_2x07_P2.54mm_Reihe15.24mm</text>
+<text x="15.000" y="46.500" font-family="Helvetica, Arial, sans-serif" font-size="2.400" text-anchor="start" font-weight="normal" fill="#000">Aufnahme XIAO ESP32-S3 / Plus, 2 × 7, Raster 2,54 mm, Reihenabstand 15,24 mm. Pad 1 = D0 am USB-Ende (rechts).</text>
+<line x1="94.5000" y1="66.1000" x2="115.5000" y2="66.1000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<line x1="115.5000" y1="66.1000" x2="115.5000" y2="83.9000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<line x1="115.5000" y1="83.9000" x2="94.5000" y2="83.9000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<line x1="94.5000" y1="83.9000" x2="94.5000" y2="66.1000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<line x1="115.5000" y1="70.5000" x2="117.0500" y2="70.5000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<line x1="117.0500" y1="70.5000" x2="117.0500" y2="79.5000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<line x1="117.0500" y1="79.5000" x2="115.5000" y2="79.5000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<line x1="115.5000" y1="79.5000" x2="115.5000" y2="70.5000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<line x1="94.5000" y1="66.1000" x2="115.5000" y2="66.1000" stroke="#000" stroke-width="0.150"/>
+<line x1="115.5000" y1="66.1000" x2="115.5000" y2="83.9000" stroke="#000" stroke-width="0.150"/>
+<line x1="115.5000" y1="83.9000" x2="94.5000" y2="83.9000" stroke="#000" stroke-width="0.150"/>
+<line x1="94.5000" y1="83.9000" x2="94.5000" y2="66.1000" stroke="#000" stroke-width="0.150"/>
+<line x1="115.5000" y1="70.5000" x2="117.0500" y2="70.5000" stroke="#000" stroke-width="0.150"/>
+<line x1="117.0500" y1="70.5000" x2="117.0500" y2="79.5000" stroke="#000" stroke-width="0.150"/>
+<line x1="117.0500" y1="79.5000" x2="115.5000" y2="79.5000" stroke="#000" stroke-width="0.150"/>
+<line x1="115.5000" y1="79.5000" x2="115.5000" y2="70.5000" stroke="#000" stroke-width="0.150"/>
+<text x="118.100" y="75.350" font-family="Helvetica, Arial, sans-serif" font-size="1.000" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90.000 118.100 75.350)">USB</text>
+<polygon points="112.6200,65.7500 112.1200,65.0500 113.1200,65.0500" fill="#000" stroke="#000" stroke-width="0.150"/>
+<rect x="111.7700" y="66.5300" width="1.7000" height="1.7000" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="112.6200" cy="67.3800" r="0.5000" fill="#c00"/>
+<line x1="112.3700" y1="67.3800" x2="112.8700" y2="67.3800" stroke="#fff" stroke-width="0.060"/>
+<line x1="112.6200" y1="67.1300" x2="112.6200" y2="67.6300" stroke="#fff" stroke-width="0.060"/>
+<text x="113.170" y="64.180" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 113.170 64.180)">1 D0 · GPIO1</text>
+<circle cx="110.0800" cy="67.3800" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="110.0800" cy="67.3800" r="0.5000" fill="#c00"/>
+<line x1="109.8300" y1="67.3800" x2="110.3300" y2="67.3800" stroke="#fff" stroke-width="0.060"/>
+<line x1="110.0800" y1="67.1300" x2="110.0800" y2="67.6300" stroke="#fff" stroke-width="0.060"/>
+<text x="110.630" y="64.180" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 110.630 64.180)">2 D1 · GPIO2</text>
+<circle cx="107.5400" cy="67.3800" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="107.5400" cy="67.3800" r="0.5000" fill="#c00"/>
+<line x1="107.2900" y1="67.3800" x2="107.7900" y2="67.3800" stroke="#fff" stroke-width="0.060"/>
+<line x1="107.5400" y1="67.1300" x2="107.5400" y2="67.6300" stroke="#fff" stroke-width="0.060"/>
+<text x="108.090" y="64.180" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 108.090 64.180)">3 D2 · GPIO3</text>
+<circle cx="105.0000" cy="67.3800" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="105.0000" cy="67.3800" r="0.5000" fill="#c00"/>
+<line x1="104.7500" y1="67.3800" x2="105.2500" y2="67.3800" stroke="#fff" stroke-width="0.060"/>
+<line x1="105.0000" y1="67.1300" x2="105.0000" y2="67.6300" stroke="#fff" stroke-width="0.060"/>
+<text x="105.550" y="64.180" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 105.550 64.180)">4 D3 · GPIO4</text>
+<circle cx="102.4600" cy="67.3800" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="102.4600" cy="67.3800" r="0.5000" fill="#c00"/>
+<line x1="102.2100" y1="67.3800" x2="102.7100" y2="67.3800" stroke="#fff" stroke-width="0.060"/>
+<line x1="102.4600" y1="67.1300" x2="102.4600" y2="67.6300" stroke="#fff" stroke-width="0.060"/>
+<text x="103.010" y="64.180" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 103.010 64.180)">5 D4 · GPIO5</text>
+<circle cx="99.9200" cy="67.3800" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="99.9200" cy="67.3800" r="0.5000" fill="#c00"/>
+<line x1="99.6700" y1="67.3800" x2="100.1700" y2="67.3800" stroke="#fff" stroke-width="0.060"/>
+<line x1="99.9200" y1="67.1300" x2="99.9200" y2="67.6300" stroke="#fff" stroke-width="0.060"/>
+<text x="100.470" y="64.180" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 100.470 64.180)">6 D5 · GPIO6</text>
+<circle cx="97.3800" cy="67.3800" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="97.3800" cy="67.3800" r="0.5000" fill="#c00"/>
+<line x1="97.1300" y1="67.3800" x2="97.6300" y2="67.3800" stroke="#fff" stroke-width="0.060"/>
+<line x1="97.3800" y1="67.1300" x2="97.3800" y2="67.6300" stroke="#fff" stroke-width="0.060"/>
+<text x="97.930" y="64.180" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 97.930 64.180)">7 D6 · GPIO43</text>
+<circle cx="97.3800" cy="82.6200" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="97.3800" cy="82.6200" r="0.5000" fill="#c00"/>
+<line x1="97.1300" y1="82.6200" x2="97.6300" y2="82.6200" stroke="#fff" stroke-width="0.060"/>
+<line x1="97.3800" y1="82.3700" x2="97.3800" y2="82.8700" stroke="#fff" stroke-width="0.060"/>
+<text x="97.930" y="85.820" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 97.930 85.820)">8 D7 · GPIO44</text>
+<circle cx="99.9200" cy="82.6200" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="99.9200" cy="82.6200" r="0.5000" fill="#c00"/>
+<line x1="99.6700" y1="82.6200" x2="100.1700" y2="82.6200" stroke="#fff" stroke-width="0.060"/>
+<line x1="99.9200" y1="82.3700" x2="99.9200" y2="82.8700" stroke="#fff" stroke-width="0.060"/>
+<text x="100.470" y="85.820" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 100.470 85.820)">9 D8 · GPIO7</text>
+<circle cx="102.4600" cy="82.6200" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="102.4600" cy="82.6200" r="0.5000" fill="#c00"/>
+<line x1="102.2100" y1="82.6200" x2="102.7100" y2="82.6200" stroke="#fff" stroke-width="0.060"/>
+<line x1="102.4600" y1="82.3700" x2="102.4600" y2="82.8700" stroke="#fff" stroke-width="0.060"/>
+<text x="103.010" y="85.820" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 103.010 85.820)">10 D9 · GPIO8</text>
+<circle cx="105.0000" cy="82.6200" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="105.0000" cy="82.6200" r="0.5000" fill="#c00"/>
+<line x1="104.7500" y1="82.6200" x2="105.2500" y2="82.6200" stroke="#fff" stroke-width="0.060"/>
+<line x1="105.0000" y1="82.3700" x2="105.0000" y2="82.8700" stroke="#fff" stroke-width="0.060"/>
+<text x="105.550" y="85.820" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 105.550 85.820)">11 D10 · GPIO9</text>
+<circle cx="107.5400" cy="82.6200" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="107.5400" cy="82.6200" r="0.5000" fill="#c00"/>
+<line x1="107.2900" y1="82.6200" x2="107.7900" y2="82.6200" stroke="#fff" stroke-width="0.060"/>
+<line x1="107.5400" y1="82.3700" x2="107.5400" y2="82.8700" stroke="#fff" stroke-width="0.060"/>
+<text x="108.090" y="85.820" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 108.090 85.820)">12 3V3</text>
+<circle cx="110.0800" cy="82.6200" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="110.0800" cy="82.6200" r="0.5000" fill="#c00"/>
+<line x1="109.8300" y1="82.6200" x2="110.3300" y2="82.6200" stroke="#fff" stroke-width="0.060"/>
+<line x1="110.0800" y1="82.3700" x2="110.0800" y2="82.8700" stroke="#fff" stroke-width="0.060"/>
+<text x="110.630" y="85.820" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 110.630 85.820)">13 GND</text>
+<circle cx="112.6200" cy="82.6200" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="112.6200" cy="82.6200" r="0.5000" fill="#c00"/>
+<line x1="112.3700" y1="82.6200" x2="112.8700" y2="82.6200" stroke="#fff" stroke-width="0.060"/>
+<line x1="112.6200" y1="82.3700" x2="112.6200" y2="82.8700" stroke="#fff" stroke-width="0.060"/>
+<text x="113.170" y="85.820" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 113.170 85.820)">14 5V</text>
+<text x="15.000" y="122.000" font-family="Helvetica, Arial, sans-serif" font-size="3.000" text-anchor="start" font-weight="bold" fill="#000">J2 – Soldered_333020_Sockel_2x06_P2.54mm_Reihe19.00mm</text>
+<text x="15.000" y="126.500" font-family="Helvetica, Arial, sans-serif" font-size="2.400" text-anchor="start" font-weight="normal" fill="#000">Aufnahme CAN-Modul Soldered 333020, 2 × 6, Raster 2,54 mm, Reihenabstand 19,00 mm. Klemme Modul-K3 links. Löcher 3,2 mm an Modul-H2 (links) und Modul-H1 (rechts).</text>
+<text x="15.000" y="130.500" font-family="Helvetica, Arial, sans-serif" font-size="2.400" text-anchor="start" font-weight="normal" fill="#000">Beschriftung „K2-1 VCC“ = Modul-K2-1. Hülse nur an Modul-H2.</text>
+<line x1="87.0000" y1="160.0000" x2="123.0000" y2="160.0000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<line x1="124.0000" y1="161.0000" x2="124.0000" y2="181.0000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<line x1="123.0000" y1="182.0000" x2="87.0000" y2="182.0000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<line x1="86.0000" y1="181.0000" x2="86.0000" y2="161.0000" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<path d="M 123.0000 160.0000 A 1.0000 1.0000 0 0 1 124.0000 161.0000" fill="none" stroke="#888" stroke-width="0.100"/>
+<path d="M 124.0000 181.0000 A 1.0000 1.0000 0 0 1 123.0000 182.0000" fill="none" stroke="#888" stroke-width="0.100"/>
+<path d="M 87.0000 182.0000 A 1.0000 1.0000 0 0 1 86.0000 181.0000" fill="none" stroke="#888" stroke-width="0.100"/>
+<path d="M 86.0000 161.0000 A 1.0000 1.0000 0 0 1 87.0000 160.0000" fill="none" stroke="#888" stroke-width="0.100"/>
+<circle cx="89.0000" cy="163.0000" r="3.5000" fill="none" stroke="#888" stroke-width="0.100" stroke-dasharray="0.6 0.4"/>
+<text x="89.000" y="167.480" font-family="Helvetica, Arial, sans-serif" font-size="0.800" text-anchor="middle" font-weight="normal" fill="#888">Huelse</text>
+<text x="121.000" y="166.280" font-family="Helvetica, Arial, sans-serif" font-size="0.800" text-anchor="middle" font-weight="normal" fill="#888">ohne Huelse</text>
+<line x1="87.0000" y1="160.0000" x2="123.0000" y2="160.0000" stroke="#000" stroke-width="0.150"/>
+<line x1="124.0000" y1="161.0000" x2="124.0000" y2="181.0000" stroke="#000" stroke-width="0.150"/>
+<line x1="123.0000" y1="182.0000" x2="87.0000" y2="182.0000" stroke="#000" stroke-width="0.150"/>
+<line x1="86.0000" y1="181.0000" x2="86.0000" y2="161.0000" stroke="#000" stroke-width="0.150"/>
+<path d="M 123.0000 160.0000 A 1.0000 1.0000 0 0 1 124.0000 161.0000" fill="none" stroke="#000" stroke-width="0.150"/>
+<path d="M 124.0000 181.0000 A 1.0000 1.0000 0 0 1 123.0000 182.0000" fill="none" stroke="#000" stroke-width="0.150"/>
+<path d="M 87.0000 182.0000 A 1.0000 1.0000 0 0 1 86.0000 181.0000" fill="none" stroke="#000" stroke-width="0.150"/>
+<path d="M 86.0000 161.0000 A 1.0000 1.0000 0 0 1 87.0000 160.0000" fill="none" stroke="#000" stroke-width="0.150"/>
+<line x1="86.0000" y1="165.8400" x2="98.5800" y2="165.8400" stroke="#000" stroke-width="0.150"/>
+<line x1="98.5800" y1="165.8400" x2="98.5800" y2="176.1600" stroke="#000" stroke-width="0.150"/>
+<line x1="98.5800" y1="176.1600" x2="86.0000" y2="176.1600" stroke="#000" stroke-width="0.150"/>
+<line x1="86.0000" y1="176.1600" x2="86.0000" y2="165.8400" stroke="#000" stroke-width="0.150"/>
+<text x="92.300" y="168.850" font-family="Helvetica, Arial, sans-serif" font-size="1.000" text-anchor="middle" font-weight="normal" fill="#000">CANH</text>
+<text x="92.300" y="173.850" font-family="Helvetica, Arial, sans-serif" font-size="1.000" text-anchor="middle" font-weight="normal" fill="#000">CANL</text>
+<text x="92.300" y="171.350" font-family="Helvetica, Arial, sans-serif" font-size="1.000" text-anchor="middle" font-weight="normal" fill="#000">Klemme</text>
+<polygon points="102.3000,161.5000 101.6000,161.0000 101.6000,162.0000" fill="#000" stroke="#000" stroke-width="0.150"/>
+<rect x="103.6000" y="160.6500" width="1.7000" height="1.7000" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="104.4500" cy="161.5000" r="0.5000" fill="#c00"/>
+<line x1="104.2000" y1="161.5000" x2="104.7000" y2="161.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="104.4500" y1="161.2500" x2="104.4500" y2="161.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="105.000" y="158.900" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 105.000 158.900)">1 K2-1 VCC</text>
+<circle cx="106.9900" cy="161.5000" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="106.9900" cy="161.5000" r="0.5000" fill="#c00"/>
+<line x1="106.7400" y1="161.5000" x2="107.2400" y2="161.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="106.9900" y1="161.2500" x2="106.9900" y2="161.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="107.540" y="158.900" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 107.540 158.900)">2 K2-2 GND</text>
+<circle cx="109.5300" cy="161.5000" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="109.5300" cy="161.5000" r="0.5000" fill="#c00"/>
+<line x1="109.2800" y1="161.5000" x2="109.7800" y2="161.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="109.5300" y1="161.2500" x2="109.5300" y2="161.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="110.080" y="158.900" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 110.080 158.900)">3 K2-3 SCK</text>
+<circle cx="112.0700" cy="161.5000" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="112.0700" cy="161.5000" r="0.5000" fill="#c00"/>
+<line x1="111.8200" y1="161.5000" x2="112.3200" y2="161.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="112.0700" y1="161.2500" x2="112.0700" y2="161.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="112.620" y="158.900" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 112.620 158.900)">4 K2-4 SDO</text>
+<circle cx="114.6100" cy="161.5000" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="114.6100" cy="161.5000" r="0.5000" fill="#c00"/>
+<line x1="114.3600" y1="161.5000" x2="114.8600" y2="161.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="114.6100" y1="161.2500" x2="114.6100" y2="161.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="115.160" y="158.900" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 115.160 158.900)">5 K2-5 SDI</text>
+<circle cx="117.1500" cy="161.5000" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="117.1500" cy="161.5000" r="0.5000" fill="#c00"/>
+<line x1="116.9000" y1="161.5000" x2="117.4000" y2="161.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="117.1500" y1="161.2500" x2="117.1500" y2="161.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="117.700" y="158.900" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90.000 117.700 158.900)">6 K2-6 NCS</text>
+<circle cx="104.4500" cy="180.5000" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="104.4500" cy="180.5000" r="0.5000" fill="#c00"/>
+<line x1="104.2000" y1="180.5000" x2="104.7000" y2="180.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="104.4500" y1="180.2500" x2="104.4500" y2="180.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="105.000" y="183.100" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 105.000 183.100)">7 K1-1 VCC</text>
+<circle cx="106.9900" cy="180.5000" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="106.9900" cy="180.5000" r="0.5000" fill="#c00"/>
+<line x1="106.7400" y1="180.5000" x2="107.2400" y2="180.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="106.9900" y1="180.2500" x2="106.9900" y2="180.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="107.540" y="183.100" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 107.540 183.100)">8 K1-2 GND</text>
+<circle cx="109.5300" cy="180.5000" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="109.5300" cy="180.5000" r="0.5000" fill="#c00"/>
+<line x1="109.2800" y1="180.5000" x2="109.7800" y2="180.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="109.5300" y1="180.2500" x2="109.5300" y2="180.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="110.080" y="183.100" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 110.080 183.100)">9 K1-3 INT1</text>
+<circle cx="112.0700" cy="180.5000" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="112.0700" cy="180.5000" r="0.5000" fill="#c00"/>
+<line x1="111.8200" y1="180.5000" x2="112.3200" y2="180.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="112.0700" y1="180.2500" x2="112.0700" y2="180.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="112.620" y="183.100" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 112.620 183.100)">10 K1-4 INT0</text>
+<circle cx="114.6100" cy="180.5000" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="114.6100" cy="180.5000" r="0.5000" fill="#c00"/>
+<line x1="114.3600" y1="180.5000" x2="114.8600" y2="180.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="114.6100" y1="180.2500" x2="114.6100" y2="180.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="115.160" y="183.100" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 115.160 183.100)">11 K1-5 INT</text>
+<circle cx="117.1500" cy="180.5000" r="0.8500" fill="none" stroke="#c00" stroke-width="0.12"/>
+<circle cx="117.1500" cy="180.5000" r="0.5000" fill="#c00"/>
+<line x1="116.9000" y1="180.5000" x2="117.4000" y2="180.5000" stroke="#fff" stroke-width="0.060"/>
+<line x1="117.1500" y1="180.2500" x2="117.1500" y2="180.7500" stroke="#fff" stroke-width="0.060"/>
+<text x="117.700" y="183.100" font-family="Helvetica, Arial, sans-serif" font-size="1.500" text-anchor="end" font-weight="normal" fill="#000" transform="rotate(-90.000 117.700 183.100)">12 K1-6 CLKO</text>
+<circle cx="89.0000" cy="163.0000" r="1.6000" fill="none" stroke="#000" stroke-width="0.15"/>
+<line x1="86.6000" y1="163.0000" x2="91.4000" y2="163.0000" stroke="#000" stroke-width="0.080"/>
+<line x1="89.0000" y1="160.6000" x2="89.0000" y2="165.4000" stroke="#000" stroke-width="0.080"/>
+<circle cx="121.0000" cy="163.0000" r="1.6000" fill="none" stroke="#000" stroke-width="0.15"/>
+<line x1="118.6000" y1="163.0000" x2="123.4000" y2="163.0000" stroke="#000" stroke-width="0.080"/>
+<line x1="121.0000" y1="160.6000" x2="121.0000" y2="165.4000" stroke="#000" stroke-width="0.080"/>
+<line x1="30.0000" y1="250.0000" x2="80.0000" y2="250.0000" stroke="#000" stroke-width="0.300"/>
+<line x1="30.0000" y1="248.0000" x2="30.0000" y2="252.0000" stroke="#000" stroke-width="0.200"/>
+<line x1="40.0000" y1="248.8000" x2="40.0000" y2="251.2000" stroke="#000" stroke-width="0.200"/>
+<line x1="50.0000" y1="248.8000" x2="50.0000" y2="251.2000" stroke="#000" stroke-width="0.200"/>
+<line x1="60.0000" y1="248.8000" x2="60.0000" y2="251.2000" stroke="#000" stroke-width="0.200"/>
+<line x1="70.0000" y1="248.8000" x2="70.0000" y2="251.2000" stroke="#000" stroke-width="0.200"/>
+<line x1="80.0000" y1="248.0000" x2="80.0000" y2="252.0000" stroke="#000" stroke-width="0.200"/>
+<text x="55.000" y="256.000" font-family="Helvetica, Arial, sans-serif" font-size="2.600" text-anchor="middle" font-weight="normal" fill="#000">Referenz waagrecht: 50,0 mm</text>
+<line x1="150.0000" y1="220.0000" x2="150.0000" y2="270.0000" stroke="#000" stroke-width="0.300"/>
+<line x1="148.0000" y1="220.0000" x2="152.0000" y2="220.0000" stroke="#000" stroke-width="0.200"/>
+<line x1="148.8000" y1="230.0000" x2="151.2000" y2="230.0000" stroke="#000" stroke-width="0.200"/>
+<line x1="148.8000" y1="240.0000" x2="151.2000" y2="240.0000" stroke="#000" stroke-width="0.200"/>
+<line x1="148.8000" y1="250.0000" x2="151.2000" y2="250.0000" stroke="#000" stroke-width="0.200"/>
+<line x1="148.8000" y1="260.0000" x2="151.2000" y2="260.0000" stroke="#000" stroke-width="0.200"/>
+<line x1="148.0000" y1="270.0000" x2="152.0000" y2="270.0000" stroke="#000" stroke-width="0.200"/>
+<text x="154.000" y="246.000" font-family="Helvetica, Arial, sans-serif" font-size="2.600" text-anchor="start" font-weight="normal" fill="#000">Referenz senkrecht: 50,0 mm</text>
+<text x="15.000" y="285.000" font-family="Helvetica, Arial, sans-serif" font-size="2.200" text-anchor="start" font-weight="normal" fill="#000">Erzeugt mit kicad/scripts/gen_auflegeprobe.py aus den .kicad_mod-Dateien (Stand 14.11.2026). Prüfgrundlage: CAN-Lernpruefstand-Anforderungen.md, S1 und S5.</text>
+</svg>

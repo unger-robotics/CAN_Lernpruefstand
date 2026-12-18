@@ -1,0 +1,24 @@
+# Reihenfolge der Quellen fuer src/dashboard.html -- gelesen allein von
+# tools/dashboard_bauen.py. Pfade relativ zu web/src. Die .css kommen in dieser
+# Reihenfolge in das <style> an der Marke @stile, die .js ebenso in das <script>
+# an der Marke @skripte (web/src/index.html). Jede .css und .js unter web/src
+# muss hier stehen, sonst bricht der Bau ab.
+
+# Stile: Tokens zuerst, danach Geruest, zuletzt die Karten
+css/tokens.css
+css/layout.css
+css/karten.css
+
+# Skripte: ohne DOM (UMD, auch unter node --test), dann DOM und Transport,
+# dann die Karten, zuletzt der Start, der alles verdrahtet
+js/format.js
+js/modell.js
+js/dom.js
+js/transport.js
+js/karten/led.js
+js/karten/pwm.js
+js/karten/taster.js
+js/karten/board.js
+js/karten/can.js
+js/karten/partner.js
+js/start.js

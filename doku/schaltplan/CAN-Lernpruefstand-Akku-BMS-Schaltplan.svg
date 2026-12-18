@@ -1,0 +1,723 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 4503" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titel beschreibung" version="1.1" style="display:block;width:100%;height:auto;max-width:100%" data-schaltbild-hoehe="1800">
+<title id="titel">CAN-Lernprüfstand: Schaltplan Akku und BMS außerhalb der Platinen</title>
+<desc id="beschreibung">Funktionsschaltbild, Entwurf vom 21.11.2026. Drei Zellen Samsung INR18650-35E in Reihe (3S1P), JBD SP04S010A (3S Li-ion, 20 A, UART) mit gemeinsamem Lade- und Entladeanschluss C−. Das BMS trennt im Minuszweig zwischen B− und C−; C− heißt im Projekt P− (0V_P). Plus geht vom Akku über F21 mit 10 A (fliegender Halter im Kabel, dicht am Akku) an J41 der BMS-Platine (P+, P_FUSED). P+ führt auf der BMS-Platine über den Shunt R43 und J42 zur Aktorplatine, P− ist die Masse aller Platinen. Der INA226 (U41) misst Strom und Spannung des Aktorzweigs an J22. Er sitzt mit S11, U14, R43, J41, J42, J11 bis J13, der UART-Trennstufe U12, U13 und dem UART-Stecker X12 auf der BMS-Platine an Knoten 1, einer Europlatine mit gelöteten und geschraubten Modulen. Diese hängt über X11 (2×5, Flachband 1:1) an J5 des BMS-Knotens: I²C an Pin 1 (D0, SDA) und 2 (D1, SCL), UART an Pin 3 (D4, TX) und 4 (D5, RX); JP2 und JP3 am BMS-Knoten gezogen. Das Ladegerät ENERpower FY1261000 (12,6 V, 1 A) steckt über einen Adapter DC5521 auf XT60 an der Ladebuchse X13; Plus über J12 hinter F21 (CHG+), Minus an P−. Hinter F21 und dem Schalter S11 erzeugt der einstellbare Wandler U14 (Pololu D30V30MAS) auf der BMS-Platine die 5,2 V für die vier Knoten; ein Kabelbaum führt sie von J13 über je eine Steckverbindung DEUTSCH DTM (X15) an J6 jedes Knotens, dort speisen die Schottky-Diode D1 (1N5817) und die Steckbrücke JP4 das 5V-Netz (5V-Pin des XIAO, VCC des CAN-Moduls). Die Masse der BMS-Platine (U14 GND, Rückleiter des Kabelbaums an J13) geht über J11 an P−. USB bleibt zum Flashen; vorher wird am Knoten JP4 gezogen. Die Zellen sind für 8 A dauernd angegeben; in 3S1P gilt das für den ganzen Pack, also für J22 und den Eingangsstrom von U14 zusammen. UART des JBD an J4 (HY2.0-4P): 1 GND, 2 RXD, 3 TxD, 4 VDD; GND ist B−, daher nur über die Trennstufe an den XIAO. Funktionsweg: TxD an J5/4 (D5/RX), J5/3 (D4/TX) an RXD. Pegel, VDD und Beschaltung der Trennstufe sind offen. VDD bleibt unbeschaltet. Die Tabelle nennt den UART J4, der Hinweis darunter „J5-UART“. Für J1 ist die Brücke J1/3 und J1/4 an B2 eine Deutung aus Abschnitt 7.2. Erstaktivierung nach revisionsbezogener Lieferantenanleitung. Das Bluetooth-Modul steckt nur zum Einstellen an J4, statt der UART-Leitung. Das Leitungsverzeichnis folgt unter dem Schaltbild.</desc>
+<metadata id="schaltplan-metadaten">{
+ "titel": "CAN-Lernprüfstand · Akku und BMS · Schaltplan",
+ "datum": "2026-11-21",
+ "status": "entwurf",
+ "zeichnung": "Funktionsschaltbild, natives SVG mit editierbarem Text, erzeugt von gen_akku_bms_schaltplan.py",
+ "quellen": {
+  "Bauteile": "bms/CAN_Akku_BMS_Bauteile_und_Links.md (Stand 21.11.2026)",
+  "U11": "JBD SP04S010A, Product specification Li-ion, Version A01 (2021-11-05), Abschnitte 3.1, 3.2, 7.1, 7.2",
+  "U14": "Pololu, Produktseite 4875 (D30V30MAS)",
+  "Zellen": "Samsung INR18650-35E, Abschnitt 3.8: 8 A Dauerentladestrom"
+ },
+ "netze": {
+  "B−": "Minuspol BT1, Hauptleitung B− an das Pad B− des JBD, J1/1 (B0) und J4/1 (GND des UART); sonst nichts",
+  "B1, B2": "Zellverbinder, J1/2 (B1) und J1/3 (B2); J1/4 laut Abschnitt 7.2 für 3S an J1/3 gebrückt (Deutung von „Short BC2-BC3“, mit der gelieferten Revision prüfen)",
+  "B+ vor F21": "Pluspol BT3, J1/5 (B3), über F21 (10 A, fliegender Halter im Kabel dicht am Akku) an J41 der BMS-Platine",
+  "P+ gesichert": "von F21 im Kabel an J41; auf der BMS-Platine: S11 und U14 IN, R43 (IN+ von U41), über R43 und J42 an Aktorplatine J22 +; über J12 an X13 + (Ladebuchse, CHG+)",
+  "P_LOAD": "hinter R43: J42 an Aktorplatine J22 +; R43 Shunt 10 mΩ parallel zu RS 0,1 Ω auf U41 (zusammen etwa 9,1 mΩ, in der Firmware kalibrieren); IN+ vor, IN− und VBUS hinter dem Shunt",
+  "P−": "JBD C− (im Projekt P−, 0V_P), X13 − (Ladebuchse), über J11 die Masse der BMS-Platine (U14 GND, Minus des 5-V-Kabelbaums an J13, über X15, Kammer 2, an J6 Pin 2 der vier Knoten), Aktorplatine J22 −",
+  "SDA, SCL": "X11/1 SDA und X11/2 SCL der BMS-Platine (1:1 J5/1 D0, GPIO1 und J5/2 D1, GPIO2 des BMS-Knotens) an U41; JP2 und JP3 am BMS-Knoten gezogen; U41 VS an 3V3 (X11/10), GND an X11/9",
+  "5 V Kabelbaum": "U14 OUT (Sollwert 5,2 V) auf der BMS-Platine an J13 (je Knoten ein Paar, ungerade 5V_EXT, gerade 0V_P), über X15 (DEUTSCH DTM, Kammer 1) an J6 Pin 1 der vier Knoten; hinter D1 (1N5817, Anode an J6) und der Steckbrücke JP4 das 5V-Netz des Knotens: 5V-Pin des XIAO und VCC des CAN-Moduls",
+  "UART": "JBD J4 (HY2.0-4P: 1 GND = B−, 2 RXD, 3 TxD, 4 VDD) über die UART-Leitung an X12 und die Trennstufe U12, U13 an X11: TxD → X11/4 (J5/4 D5/RX); X11/3 (J5/3 D4/TX) → RXD; 9600 Bd, 8N1. Pegel, VDD und Beschaltung der Trennstufe offen."
+ },
+ "strom": {
+  "Pack": "Zellen 8 A dauernd (Samsung 3.8), in 3S1P für den ganzen Pack: J22 und Eingang U14 zusammen",
+  "U14 Eingang": "5,2 V × 2,0 A = 10,4 W; bei angenommenen 90 % und 9,0 V am Eingang 1,28 A (bei 12,6 V 0,92 A)",
+  "J22": "die 8 A aus der Festlegung J22 gelten nur für den Aktorzweig; mit U14 voll belastet bleiben für J22 höchstens etwa 6,7 A dauernd, weitere Verbraucher verringern das",
+  "Schutz": "JBD 20 A (Überstrom 30 ± 5 A) und F21 10 A schützen Leitungen und BMS, nicht die Zellen vor Überlast im Bereich 8 bis 10 A",
+  "U41": "misst nur den Aktorzweig an J22, nicht U14 und nicht den Ladestrom"
+ },
+ "bms_platine": "An Knoten 1 (BMS-Knoten). Europlatine, Lochraster, Module gelötet und geschraubt (Nutzer, 21.11.2026). Leistung: J41 P_FUSED ein (F21 im Kabel am Akku), S11 Kippschalter Mini On-Off 12 V/8 A, U14 D30V30MAS, J11 0V_P an JBD C−, J12 CHG+ zu X13, J13 5 V aus (Anschlüsse: Nutzer, 21.11.2026). Messung und UART: X11 Wannenstecker 2x5, Belegung 1:1 wie J5 V0.2, Flachband zum BMS-Knoten; X12 UART-Stecker 4-polig zum JBD J4; U12, U13 Trennstufe (Option); U41 INA226 mit R43, gespeist über J41 (P_FUSED); J42 P_LOAD aus. Wie X41 am Sensor und X21 am Aktor.",
+ "offen": [
+  "3S-Belegung von J1 (HY2.0-5P) mit der gelieferten Revision und einem passenden Kabelsatz klären; das Datenblatt A01 nennt in 7.2 nur „Short BC2-BC3“",
+  "UART-Buchse an der gelieferten Platine bestimmen: die Anschlusstabelle nennt J4 (HY2.0-4P), der Hinweis darunter „J5-UART“",
+  "GND von J4 ist laut Datenblatt B−: ohne Akku den Widerstand J4/1 gegen B− und gegen C− messen, nie mit P− verbinden",
+  "TX-Ausgangspegel und VDD-Spannung bezogen auf UART-GND sowie RX-Eingangsgrenzen, VDD-Funktion und Belastbarkeit revisionsbezogen klären. VDD vorerst unbeschaltet lassen",
+  "Beschaltung der Optokoppler: Vorwiderstände, Pull-ups, Versorgung beider Seiten und Eignung für 9600 Bd fehlen noch",
+  "Lieferumfang der JBD-Variante bestätigen: Li-ion-Profil, Zellmesskabel 3S, Temperaturfühler an RT2, Bluetooth-Modul, UART-Leitung mit offenen Enden und Belegungszeichnung",
+  "Aktivierung des BMS nach dem Anschließen mit dem Lieferanten klären; das Datenblatt A01 nennt sie nicht",
+  "Unterspannung 3,0 V je Zelle ist eine Projekteinstellung über die App; Werkseinstellung laut Datenblatt 2,8 V, Rückkehr 3,0 V",
+  "Polung des Ladeadapters DC5521 auf XT60 vor dem ersten Anstecken mit dem Fluke prüfen",
+  "U14 vor dem Anschließen der Knoten auf 5,2 V stellen, an J6 sind 5,05 bis 5,25 V zulässig; Dauerstrom von U14 bei 9 bis 12,6 V Eingang und 5,2 V Ausgang an der Pololu-Kennlinie prüfen (Pololu: typisch 1 bis 4 A je nach Spannungen)",
+  "USB-Kabel nur bei gezogener JP4 am Knoten",
+  "S11 schaltet nur U14, die Aktorplatine bleibt am Akku: Abschaltung der Lastseite offen",
+  "F21 im fliegenden Halter so dicht wie möglich an BT3 +: vor F21 schaltet der JBD nur einen Schluss gegen P− ab, gegen B− schützt nichts; fliegenden Halter für 10 A und die Bauform der Sicherung prüfen",
+  "S11 Kippschalter Mini On-Off 12 V/8 A: Gleichstrombemessung und Eignung für 12,6 V (voll geladen) im Datenblatt prüfen; Befestigung an der Europlatine oder im Gehäuse mit Leitung",
+  "U14 auf der Europlatine: Befestigung des Pololu-Moduls (Stiftleisten im Raster 2,54 mm), Strombelastbarkeit der Anschlüsse (1,3 A Eingang, 2 A Ausgang), Zugang zum Trimmer und Abstand zu R43 prüfen",
+  "Strombelastbarkeit auf der Europlatine: P_FUSED von J41 über R43 an J42 bis 10 A nicht über Lochrasterpunkte, sondern mit Draht oder Schiene mind. 1,5 mm² führen; Klemmen J41, J42 mind. 10 A",
+  "doku/liste.md (S11, U14 und Ladegerät vor J41) und bms/CAN_Akku_BMS_Bauteile_und_Links.md (S11, J11 bis J13, Europlatine) nach den Festlegungen vom 21.11.2026 nachziehen",
+  "Packgrenze 8 A: J22 höchstens etwa 6,7 A, solange U14 voll belastet sein kann; eine Abschaltschwelle in der Firmware müsste den Eingangsstrom von U14 einrechnen",
+  "am aufgebauten Knoten VCC des CAN-Moduls messen: mindestens 4,5 V hinter D1 und JP4",
+  "an jedem X15 messen, bevor der Knoten zum ersten Mal angesteckt wird: Spannung an der Hälfte am Kabelbaum mit Plus in Kammer 1, Durchgang am Anschlussstück von Kammer 1 nach J6-1 und von Kammer 2 nach J6-2",
+  "X15 ist ein DEUTSCH DTM 2-polig und nur für 5 V da; XT60 nur an der Ladebuchse X13, nie an 5 V; beide Hälften jedes X15 mit 5 V beschriften",
+  "doku/Anforderungen.md (Versorgung, X15) nennt noch AMP Superseal 1.5; die Bauteilliste wählt DEUTSCH DTM: Festlegung mit dem Nutzer nachziehen"
+ ],
+ "adressen": {
+  "U41 INA226": "0x40, A0 und A1 an GND"
+ },
+ "bauteile": [
+  {
+   "id": "BT1",
+   "typ": "Li-Ionen-Zelle",
+   "wert": "Samsung INR18650-35E"
+  },
+  {
+   "id": "BT2",
+   "typ": "Li-Ionen-Zelle",
+   "wert": "Samsung INR18650-35E"
+  },
+  {
+   "id": "BT3",
+   "typ": "Li-Ionen-Zelle",
+   "wert": "Samsung INR18650-35E"
+  },
+  {
+   "id": "U11",
+   "typ": "Batterieschutz 3S",
+   "wert": "JBD SP04S010A, 3S Li-ion (4,20 V je Zelle), 20 A, UART; gemeinsamer Lade- und Entladeanschluss C− (im Projekt P−); Datenblatt Li-ion A01"
+  },
+  {
+   "id": "RT11",
+   "typ": "NTC",
+   "wert": "JBD-Fühler"
+  },
+  {
+   "id": "F21",
+   "typ": "Sicherung",
+   "wert": "Kfz-Flachsicherung 10 A (ATO/FKS) im fliegenden Halter (vorhanden), im Kabel BT3 + → J41 dicht am Akku; Leitungsschutz"
+  },
+  {
+   "id": "J41",
+   "typ": "Leiterplattenklemme, mind. 10 A",
+   "wert": "auf der BMS-Platine: P_FUSED ein, von F21 im Kabel am Akku"
+  },
+  {
+   "id": "J12",
+   "typ": "Leiterplattenklemme",
+   "wert": "auf der BMS-Platine: CHG+ hinter F21 an die Ladebuchse X13 +"
+  },
+  {
+   "id": "S11",
+   "typ": "Kippschalter",
+   "wert": "Mini On-Off, 1-polig, 12 V/8 A (Nutzer, 21.11.2026); auf der BMS-Platine, schaltet nur die Zuleitung zu U14; Gleichstrombemessung und 12,6 V im Datenblatt prüfen"
+  },
+  {
+   "id": "U14",
+   "typ": "DC/DC-Wandler",
+   "wert": "Pololu D30V30MAS, Art. 4875, einstellbar 4,2 bis 15 V (Eingang bis 45 V laut Pololu); auf der BMS-Platine; auf 5,2 V stellen, gefordert 2,0 A Last (10,4 W); vor dem Anschließen der Knoten einstellen und den Trimmer sichern; EN und PG frei; ein fester Wandler mit 5,0 V reicht in der WLAN-Spitze nicht sicher"
+  },
+  {
+   "id": "J11",
+   "typ": "Leiterplattenklemme",
+   "wert": "auf der BMS-Platine: Masse der Platine (0V_P) an JBD C− (P−); führt U14 GND und die Rückleiter des Kabelbaums; "
+  },
+  {
+   "id": "J13",
+   "typ": "Leiterplattenklemme 8-polig",
+   "wert": "auf der BMS-Platine: 5-V-Abgang, je Knoten ein Paar (1/2 BMS, 3/4 Sensor, 5/6 Aktor, 7/8 Dashboard; ungerade 5V_EXT, gerade 0V_P)"
+  },
+  {
+   "id": "X15",
+   "typ": "Steckverbindung DEUTSCH DTM, 2-polig (Kalitec KALI-1402)",
+   "wert": "in der Zuleitung zu J6, vier Sets für 0,75 mm²: Buchsenkontakte am speisenden Kabelbaum, Stiftkontakte am Anschlussstück des Knotens; Kammer 1 +5,2 V an J6/1, Kammer 2 Rückleiter an J6/2; nur für 5 V, beide Hälften mit 5 V beschriften"
+  },
+  {
+   "id": "J6",
+   "typ": "Klemme auf der Knotenplatine V0.2",
+   "wert": "2-polig: 1 5V_EXT, 2 GND; viermal"
+  },
+  {
+   "id": "D1",
+   "typ": "Diode",
+   "wert": "1N5817"
+  },
+  {
+   "id": "JP4",
+   "typ": "Steckbrücke auf der Knotenplatine V0.2",
+   "wert": "2-polige Stiftleiste mit Jumper zwischen D1 und dem 5V-Netz; gezogen, solange USB steckt; viermal"
+  },
+  {
+   "id": "X13",
+   "typ": "Ladebuchse XT60-Female (vorhanden)",
+   "wert": "geschützter Ladeanschluss: + über J12 hinter F21 (CHG+), − an P− (JBD C−); nur zum Laden, nie für 5 V"
+  },
+  {
+   "id": "LG",
+   "typ": "Ladegerät mit Adapter",
+   "wert": "ENERpower FY1261000 Wall, 3S Li-ion, 12,6 V / 1 A, fest eingestellt, DC 5,5 × 2,1 mm; Adapter DC5521-Buchse auf XT60-Male, Polung vor dem Anstecken messen"
+  },
+  {
+   "id": "BT-Modul",
+   "typ": "JBD-Bluetooth-Modul",
+   "wert": "Xiaoxiang-App, nur zum Einstellen; steckt statt der UART-Leitung an J4; Lieferumfang der Variante prüfen"
+  },
+  {
+   "id": "X12",
+   "typ": "Steckverbinder UART, 4-polig",
+   "wert": "auf der BMS-Platine, Gegenstück zur JBD-UART-Leitung von J4 (HY2.0-4P): 1 GND (= B−), 2 RXD, 3 TxD, 4 VDD laut Datenblatt A01 Abschnitt 7.1; Steckertyp nach der gelieferten Leitung"
+  },
+  {
+   "id": "U12-U13",
+   "typ": "Optokoppler",
+   "wert": "Trennstufe zwischen B−-Seite (JBD J4) und P−-Seite (XIAO), PC817 als Entwurfsoption; Vorwiderstände, Pull-ups, Versorgung beider Seiten und Eignung für 9600 Bd offen"
+  },
+  {
+   "id": "X11",
+   "typ": "Wannenstecker 2×5",
+   "wert": "Belegung 1:1 wie J5 V0.2: 1 D0 SDA, 2 D1 SCL, 3 D4 TX, 4 D5 RX, 5 bis 8 frei, 9 GND, 10 3V3; Flachband zum BMS-Knoten, dort JP2 und JP3 gezogen"
+  },
+  {
+   "id": "R43",
+   "typ": "Widerstand",
+   "wert": "10 mΩ · mind. 1 W"
+  },
+  {
+   "id": "RS41",
+   "typ": "Shunt auf U41",
+   "wert": "0,1 Ω, auf dem Modul"
+  },
+  {
+   "id": "U41",
+   "typ": "Strom- und Spannungsmesser",
+   "wert": "INA226-Modul, Adresse 0x40"
+  }
+ ]
+}</metadata>
+<style>
+  .bg{fill:#F2F6FA} .karte{fill:#FFFFFF;stroke:#C9D5E2;stroke-width:1.5} .block{fill:none;stroke:#5C6E82;stroke-width:1.5;stroke-dasharray:6 5}
+  .stk{fill:#F2F6FA;stroke:#C9D5E2;stroke-width:1.5} .relais{fill:none;stroke:#5C6E82;stroke-width:1.5;stroke-dasharray:10 4 2 4}
+  .d{fill:none;stroke:#1A2430;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .d.plus{stroke:#C21E3C} .d.gnd{stroke:#5C6E82} .d.a{stroke:#C25E0F} .d.b{stroke:#0B8A3E} .d.sig{stroke:#007A99}
+  .d.ext{stroke:#5C6E82;stroke-dasharray:7 6} .d.pl{stroke-width:3.2} .d.dd{stroke:#5C6E82;stroke-width:1.6} .d.fein{stroke-width:1.2}
+  .d.mech{stroke:#5C6E82;stroke-width:1.6;stroke-dasharray:4 4}
+  .k{fill:#FFFFFF;stroke:#1A2430;stroke-width:2.6;stroke-linejoin:round} .k.a{stroke:#C25E0F} .k.b{stroke:#0B8A3E} .k.plus{stroke:#C21E3C} .k.gnd{stroke:#5C6E82}
+  .k.ext{stroke:#5C6E82;stroke-dasharray:7 6}
+  .kd{fill:#FFFFFF;stroke:#5C6E82;stroke-width:1.6;stroke-linejoin:round} .ic{fill:#F2F6FA;stroke:#1A2430;stroke-width:2.6}
+  .p{fill:#1A2430} .p.plus{fill:#C21E3C} .p.gnd{fill:#5C6E82} .p.a{fill:#C25E0F} .p.b{fill:#0B8A3E} .p.sig{fill:#007A99} .pf{fill:#1A2430}
+  .f{stroke:none} .f.sig{fill:#007A99} .f.plus{fill:#C21E3C} .marke{fill:#007A99}
+  text{font-family:'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace;fill:#1A2430}
+  .kl{font-size:12px} .bz{font-size:14px;font-weight:700} .wt{font-size:14px;fill:#5C6E82} .pn{font-size:13px} .nr{font-size:11px;fill:#5C6E82}
+  .fl{font-size:14px;font-weight:700;fill:#FFFFFF} .tm{font-size:20px;font-weight:700} .tm.a{fill:#C25E0F} .tm.b{fill:#0B8A3E} .tm.plus{fill:#C21E3C} .tm.gnd{fill:#5C6E82}
+  .kick{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:15px;font-weight:700;letter-spacing:1.6px;fill:#5C6E82}
+  .h1{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:46px;font-weight:700;fill:#0B131E} .h2{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:21px;font-weight:700;fill:#007A99;letter-spacing:1px}
+  .sub{font-family:'DejaVu Sans', Arial, sans-serif;font-size:21px;fill:#5C6E82} .tx{font-family:'DejaVu Sans', Arial, sans-serif;font-size:15px} .txm{font-family:'DejaVu Sans', Arial, sans-serif;font-size:14px;fill:#5C6E82}
+  .icn{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:24px;font-weight:700;fill:#0B131E} .icn.klein{font-size:18px} .th{font-size:14px;font-weight:700;fill:#5C6E82} .td{font-size:15px}
+  .rail{font-size:17px;font-weight:700} .rail.plus{fill:#C21E3C} .rail.gnd{fill:#5C6E82}
+</style>
+<style>
+  .d.v3{stroke:#6B4FA0} .p.v3{fill:#6B4FA0} .f.v3{fill:#6B4FA0} .d.fein{stroke-width:1.6}
+  .stk{fill:#F2F6FA;stroke:#C9D5E2;stroke-width:1.5}
+</style>
+<style> .d.haupt{stroke-width:4.4} .d.v5{stroke:#C25E0F} .p.v5{fill:#C25E0F} .f.v5{fill:#C25E0F} .k.v5{stroke:#C25E0F} .tm.v5{fill:#C25E0F} </style>
+<rect class="bg" x="0" y="0" width="1920" height="1800" />
+<g id="kopf">
+<rect class="marke" x="64" y="38" width="46" height="5" rx="2.5" />
+<text class="kick" x="124" y="47">SCHALTPLAN · ENTWURF</text>
+<text class="h1" x="64" y="106">CAN-Lernprüfstand · Akku und BMS</text>
+<text class="sub" x="64" y="142">Außerhalb der Platinen · 3S INR18650-35E · JBD SP04S010A 3S 20 A · Absicherung, Laden, 5 V, BMS-Platine</text>
+<rect class="karte" x="1548" y="46" width="324" height="78" rx="14" />
+<text class="kick" x="1710" y="79" text-anchor="middle">ENTWURF · NICHT FREIGEGEBEN</text>
+<text class="txm" x="1710" y="105" text-anchor="middle">J1 (3S) und Trennstufe offen</text>
+</g>
+<rect class="karte" x="48" y="168" width="1824" height="1148" rx="18" />
+<g id="schaltung">
+<g id="akku">
+<text class="h2" x="76" y="214">AKKU 3S · BMS</text>
+<text class="wt" x="410" y="252" text-anchor="middle">3 × INR18650-35E · mind. 3,35 Ah · 7,95 bis 12,6 V</text>
+<g id="BT1" class="bt" data-typ="Li-Ionen-Zelle" data-wert="Samsung INR18650-35E">
+<path class="d " d="M200 300 L264 300" />
+<path class="d " d="M276 300 L340 300" />
+<path class="d" style="stroke-width:6" d="M264 291 L264 309" />
+<path class="d " d="M276 282 L276 318" />
+<text class="wt" x="288" y="278" text-anchor="middle">+</text>
+<text class="bz" x="270" y="342" text-anchor="middle">BT1</text>
+</g>
+<g id="BT2" class="bt" data-typ="Li-Ionen-Zelle" data-wert="Samsung INR18650-35E">
+<path class="d " d="M340 300 L404 300" />
+<path class="d " d="M416 300 L480 300" />
+<path class="d" style="stroke-width:6" d="M404 291 L404 309" />
+<path class="d " d="M416 282 L416 318" />
+<text class="wt" x="428" y="278" text-anchor="middle">+</text>
+<text class="bz" x="410" y="342" text-anchor="middle">BT2</text>
+</g>
+<g id="BT3" class="bt" data-typ="Li-Ionen-Zelle" data-wert="Samsung INR18650-35E">
+<path class="d " d="M480 300 L544 300" />
+<path class="d " d="M556 300 L620 300" />
+<path class="d" style="stroke-width:6" d="M544 291 L544 309" />
+<path class="d " d="M556 282 L556 318" />
+<text class="wt" x="568" y="278" text-anchor="middle">+</text>
+<text class="bz" x="550" y="342" text-anchor="middle">BT3</text>
+</g>
+<circle class="p " cx="200" cy="300" r="4.6" />
+<circle class="p " cx="340" cy="300" r="4.6" />
+<circle class="p " cx="480" cy="300" r="4.6" />
+<circle class="p " cx="620" cy="300" r="4.6" />
+</g>
+<g id="U11" class="bt" data-typ="Batterieschutz 3S" data-wert="JBD SP04S010A, 3S Li-ion (4,20 V je Zelle), 20 A, UART; gemeinsamer Lade- und Entladeanschluss C− (im Projekt P−); Datenblatt Li-ion A01">
+<rect class="ic" x="120" y="430" width="620" height="170" rx="8" />
+<text class="pn" x="150" y="452" text-anchor="middle">B−</text>
+<text class="pn" x="200" y="452" text-anchor="middle">1</text>
+<text class="pn" x="340" y="452" text-anchor="middle">2</text>
+<text class="pn" x="480" y="452" text-anchor="middle">3+4</text>
+<text class="pn" x="620" y="452" text-anchor="middle">5</text>
+<text class="nr" x="410" y="474" text-anchor="middle">J1 · 3S: Brücke 3/4 an B2? Revision prüfen</text>
+<text class="icn" x="430" y="522" text-anchor="middle">JBD SP04S010A · 3S 20 A</text>
+<text class="bz" x="430" y="546" text-anchor="middle">U11 · Li-ion · Common Port C−</text>
+<text class="nr" x="430" y="568" text-anchor="middle">trennt im Minuszweig zwischen B− und C− (P−)</text>
+<text class="pn" x="220" y="590" text-anchor="middle">RT2</text>
+<text class="pn" x="560" y="590" text-anchor="middle">J4</text>
+<text class="pn" x="680" y="590" text-anchor="middle">C−</text>
+</g>
+<path id="n-B-minus" class="d haupt" d="M200 300 L150 300 L150 430" />
+<path class="d fein" d="M200 300 L200 430" />
+<path class="d fein" d="M340 300 L340 430" />
+<path class="d fein" d="M480 300 L480 430" />
+<path class="d fein" d="M620 300 L620 430" />
+<text class="nr" x="206" y="400">B0</text>
+<text class="nr" x="346" y="400">B1</text>
+<text class="nr" x="486" y="400">B2</text>
+<text class="nr" x="626" y="400">B3</text>
+<text class="bz" x="146" y="360" text-anchor="end">B−</text>
+<text class="wt" x="146" y="377" text-anchor="end">1,5 mm²</text>
+<g id="RT11" class="bt" data-typ="NTC" data-wert="JBD-Fühler">
+<path class="d " d="M220 600 L220 625" />
+<path class="d " d="M220 675 L220 720" />
+<rect class="k" x="209" y="625" width="22" height="50" />
+<path class="d fein" d="M200 672 L208 672 L236 628" />
+<text class="wt" x="196" y="688" text-anchor="middle">−ϑ</text>
+<text class="bz" x="202" y="648" text-anchor="end">RT11</text>
+<text class="wt" x="202" y="665" text-anchor="end">JBD-Fühler</text>
+</g>
+<path class="d " d="M220 720 L280 720 L280 600" />
+<text class="txm" x="300" y="666">am Zellpaket anlegen,</text>
+<text class="txm" x="300" y="684">RT2 · HY2.0-2P</text>
+<g id="bms-platine-leistung">
+<rect class="block" x="800" y="236" width="350" height="414" rx="8" />
+<text class="h2" x="814" y="260">BMS-PLATINE · LEISTUNG</text>
+<text class="nr" x="812" y="585">Europlatine, Lochraster</text>
+<text class="nr" x="812" y="600">unten: Messung, UART</text>
+</g>
+<path id="n-B-plus" class="d plus haupt" d="M620 300 L668 300" />
+<g id="F21" class="bt" data-typ="Sicherung" data-wert="Kfz-Flachsicherung 10 A (ATO/FKS) im fliegenden Halter (vorhanden), im Kabel BT3 + → J41 dicht am Akku; Leitungsschutz">
+<rect class="k plus" x="668" y="290" width="64" height="20" />
+<path class="d plus dd" d="M668 300 L732 300" />
+<text class="bz" x="700" y="282" text-anchor="middle">F21 · 10 A</text>
+<text class="nr" x="700" y="328" text-anchor="middle">im Kabel, fliegend</text>
+</g>
+<path id="n-P-plus-Kabel" class="d plus haupt" d="M732 300 L792.5 300" />
+<g id="J41" class="bt" data-typ="Leiterplattenklemme, mind. 10 A" data-wert="auf der BMS-Platine: P_FUSED ein, von F21 im Kabel am Akku">
+<circle class="k plus" cx="800" cy="300" r="7.5" />
+<text class="bz" x="812" y="328">J41</text>
+</g>
+<path id="n-P-plus" class="d plus haupt" d="M807.5 300 L1142.5 300" />
+<text class="pn" x="900" y="286" text-anchor="middle">P_FUSED</text>
+<circle class="p plus" cx="1130" cy="300" r="4.6" />
+<path class="d plus" d="M1130 300 L1130 330" />
+<path class="f plus" d="M1019.8 317 L1098 317 L1110 330 L1098 343 L1019.8 343 Z" />
+<text class="fl" x="1060.9" y="335" text-anchor="middle">P_FUSED</text>
+<path class="d plus" d="M1110 330 L1130 330" />
+<text class="nr" x="1059" y="362" text-anchor="middle">→ R43 · U41 IN+</text>
+<g id="J12" class="bt" data-typ="Leiterplattenklemme" data-wert="auf der BMS-Platine: CHG+ hinter F21 an die Ladebuchse X13 +">
+<circle class="k plus" cx="1150" cy="300" r="7.5" />
+<text class="bz" x="1150" y="282" text-anchor="middle">J12</text>
+</g>
+<text class="rail plus" x="1380" y="286" text-anchor="middle">CHG+ · P_FUSED · 1,5 mm²</text>
+<path id="n-P-minus" class="d gnd haupt" d="M680 600 L680 700 L1800.5 700" />
+<text class="rail gnd" x="835" y="686" text-anchor="middle">0V_P · P− (JBD C−) · 1,5 mm²</text>
+<circle class="k gnd" cx="1808" cy="700" r="7.5" />
+<text class="tm gnd" x="1808" y="682" text-anchor="middle">P−</text>
+<text class="txm" x="1808" y="726" text-anchor="end">zur Aktorplatine J22 −</text>
+<g id="versorgung-5V">
+<text class="h2" x="1180" y="396">VERSORGUNG DER KNOTEN · 5 V</text>
+<circle class="p plus" cx="990" cy="300" r="4.6" />
+<g id="S11" class="bt" data-typ="Kippschalter" data-wert="Mini On-Off, 1-polig, 12 V/8 A (Nutzer, 21.11.2026); auf der BMS-Platine, schaltet nur die Zuleitung zu U14; Gleichstrombemessung und 12,6 V im Datenblatt prüfen">
+<path class="d plus" d="M990 300 L990 350" />
+<circle class="k plus" cx="990" cy="354" r="4" /><circle class="k plus" cx="990" cy="398" r="4" />
+<path class="d plus" d="M990 394 L972 358" />
+<path class="d plus" d="M990 402 L990 440" />
+<text class="bz" x="962" y="372" text-anchor="end">S11</text>
+<text class="wt" x="962" y="389" text-anchor="end">P_SW an U14</text>
+<text class="nr" x="962" y="405" text-anchor="end">Kipp On-Off 12 V/8 A</text>
+</g>
+<g id="U14" class="bt" data-typ="DC/DC-Wandler" data-wert="Pololu D30V30MAS, Art. 4875, einstellbar 4,2 bis 15 V (Eingang bis 45 V laut Pololu); auf der BMS-Platine; auf 5,2 V stellen, gefordert 2,0 A Last (10,4 W); vor dem Anschließen der Knoten einstellen und den Trimmer sichern; EN und PG frei; ein fester Wandler mit 5,0 V reicht in der WLAN-Spitze nicht sicher">
+<rect class="ic" x="880" y="440" width="220" height="120" rx="8" />
+<text class="pn" x="990" y="456" text-anchor="middle">IN</text>
+<text class="pn" x="990" y="554" text-anchor="middle">GND</text>
+<text class="pn" x="1090" y="505" text-anchor="end">OUT</text>
+<text class="icn klein" x="975" y="486" text-anchor="middle">U14 · D30V30MAS</text>
+<text class="bz" x="975" y="508" text-anchor="middle">U_Akku → 5,2 V</text>
+<text class="nr" x="975" y="526" text-anchor="middle">Pololu 4875 · 2 A Last</text>
+</g>
+<path id="n-0V-BMS-Platine" class="d gnd" d="M990 560 L990 642.5" />
+<path class="d gnd" d="M1142.5 580 L1120 580 L1120 615 L990 615" />
+<circle class="p gnd" cx="990" cy="615" r="4.6" />
+<g id="J11" class="bt" data-typ="Leiterplattenklemme" data-wert="auf der BMS-Platine: Masse der Platine (0V_P) an JBD C− (P−); führt U14 GND und die Rückleiter des Kabelbaums; ">
+<circle class="k gnd" cx="990" cy="650" r="7.5" />
+<text class="bz" x="1002" y="640">J11</text>
+</g>
+<path class="d gnd" d="M990 657.5 L990 700" />
+<circle class="p gnd" cx="990" cy="700" r="4.6" />
+<path id="n-5V-U14" class="d v5" d="M1100 500 L1142.5 500" />
+<g id="J13" class="bt" data-typ="Leiterplattenklemme 8-polig" data-wert="auf der BMS-Platine: 5-V-Abgang, je Knoten ein Paar (1/2 BMS, 3/4 Sensor, 5/6 Aktor, 7/8 Dashboard; ungerade 5V_EXT, gerade 0V_P)">
+<circle class="k v5" cx="1150" cy="500" r="7.5" /><circle class="k gnd" cx="1150" cy="580" r="7.5" />
+<text class="bz" x="1150" y="482" text-anchor="middle">J13</text>
+<text class="bz" x="1150" y="604" text-anchor="middle">J13</text>
+</g>
+<path id="n-5V-Kabelbaum" class="d v5" d="M1157.5 500 L1205 500" />
+<path class="d v5" d="M1224 500 L1250.5 500" />
+<text class="pn" x="1196" y="484" text-anchor="middle">5V_EXT</text>
+<g id="X15" class="bt" data-typ="Steckverbindung DEUTSCH DTM, 2-polig (Kalitec KALI-1402)" data-wert="in der Zuleitung zu J6, vier Sets für 0,75 mm²: Buchsenkontakte am speisenden Kabelbaum, Stiftkontakte am Anschlussstück des Knotens; Kammer 1 +5,2 V an J6/1, Kammer 2 Rückleiter an J6/2; nur für 5 V, beide Hälften mit 5 V beschriften">
+<path class="d v5" d="M1213 492 A8 8 0 0 0 1213 508" />
+<rect class="p v5" x="1209" y="496.5" width="15" height="7" rx="1.5" />
+<path class="d gnd" d="M1213 572 A8 8 0 0 0 1213 588" />
+<rect class="p gnd" x="1209" y="576.5" width="15" height="7" rx="1.5" />
+<text class="bz" x="1214" y="537" text-anchor="middle">X15</text>
+<text class="wt" x="1214" y="554" text-anchor="middle">DTM</text>
+</g>
+<rect class="block" x="1300" y="410" width="280" height="210" rx="8" />
+<text class="kick" x="1314" y="434">JE KNOTEN · 4 ×</text>
+<text class="nr" x="1314" y="452">BMS · Sensor · Aktor · Dashboard</text>
+<g id="J6" class="bt" data-typ="Klemme auf der Knotenplatine V0.2" data-wert="2-polig: 1 5V_EXT, 2 GND; viermal">
+<circle class="k v5" cx="1258" cy="500" r="7.5" />
+<text class="tm v5" x="1258" y="482" text-anchor="middle">J6</text>
+<text class="nr" x="1258" y="524" text-anchor="middle">1</text>
+<circle class="k gnd" cx="1258" cy="580" r="7.5" />
+<text class="nr" x="1258" y="604" text-anchor="middle">2</text>
+</g>
+<path class="d v5" d="M1265.5 500 L1314 500" />
+<g id="D1" class="bt" data-typ="Diode" data-wert="1N5817">
+<path class="d v5" d="M1314 500 L1346 500" />
+<path class="d v5" d="M1368 500 L1400 500" />
+<path class="k" d="M1346 489 L1346 511 L1368 500 Z" />
+<path class="d pl" d="M1368 489 L1368 511" />
+<text class="bz" x="1357" y="481" text-anchor="middle">D1 · 1N5817</text>
+</g>
+<g id="JP4" class="bt" data-typ="Steckbrücke auf der Knotenplatine V0.2" data-wert="2-polige Stiftleiste mit Jumper zwischen D1 und dem 5V-Netz; gezogen, solange USB steckt; viermal">
+<path class="d v5" d="M1400 500 L1425 500" />
+<path class="d v5" d="M1455 500 L1480 500" />
+<circle class="k" cx="1430" cy="500" r="4.5" /><circle class="k" cx="1450" cy="500" r="4.5" />
+<rect x="1422" y="484" width="36" height="9" rx="3" fill="#C25E0F" />
+<text class="bz" x="1440" y="526" text-anchor="middle">JP4</text>
+</g>
+<path class="d v5" d="M1480 500 L1488 500" />
+<path class="f v5" d="M1488 487 L1523.2 487 L1535.2 500 L1523.2 513 L1488 513 Z" />
+<text class="fl" x="1507.6" y="505" text-anchor="middle">5V</text>
+<text class="pn" x="1470" y="544">XIAO 5V-Pin</text>
+<text class="pn" x="1470" y="562">CAN-Modul VCC</text>
+<text class="nr" x="1470" y="586">USB nur bei</text>
+<text class="nr" x="1470" y="600">gezogener JP4</text>
+<path class="d gnd" d="M1265.5 580 L1330 580 L1330 586" />
+<path class="d gnd" d="M1318 586 L1342 586 M1322 592 L1338 592 M1326 598 L1334 598" />
+<text class="pn" x="1352" y="591">Knoten-GND</text>
+<path class="d gnd" d="M1250.5 580 L1224 580" />
+<path id="n-Kabelbaum-minus" class="d gnd" d="M1205 580 L1157.5 580" />
+</g>
+<g id="laden">
+<path id="n-CHG-plus" class="d plus" d="M1157.5 300 L1610 300 L1610 450 L1618 450" />
+<path id="n-CHG-minus" class="d gnd" d="M1618 520 L1610 520 L1610 700" />
+<circle class="p gnd" cx="1610" cy="700" r="4.6" />
+<text class="nr" x="1618" y="372">CHG+</text>
+<g id="X13" class="bt" data-typ="Ladebuchse XT60-Female (vorhanden)" data-wert="geschützter Ladeanschluss: + über J12 hinter F21 (CHG+), − an P− (JBD C−); nur zum Laden, nie für 5 V">
+<path class="d plus" d="M1626 442 A8 8 0 0 0 1626 458" />
+<rect class="p plus" x="1622" y="446.5" width="15" height="7" rx="1.5" />
+<path class="d gnd" d="M1626 512 A8 8 0 0 0 1626 528" />
+<rect class="p gnd" x="1622" y="516.5" width="15" height="7" rx="1.5" />
+<text class="bz" x="1633" y="430" text-anchor="middle">X13</text>
+<text class="wt" x="1633" y="548" text-anchor="middle">XT60</text>
+</g>
+<path class="d plus" d="M1637 450 L1665 450" />
+<path class="d gnd" d="M1637 520 L1665 520" />
+<g id="LG" class="bt" data-typ="Ladegerät mit Adapter" data-wert="ENERpower FY1261000 Wall, 3S Li-ion, 12,6 V / 1 A, fest eingestellt, DC 5,5 × 2,1 mm; Adapter DC5521-Buchse auf XT60-Male, Polung vor dem Anstecken messen">
+<rect class="ic" x="1665" y="420" width="172" height="130" rx="8" />
+<text class="icn klein" x="1751" y="448" text-anchor="middle">Ladegerät</text>
+<text class="bz" x="1751" y="472" text-anchor="middle">FY1261000</text>
+<text class="nr" x="1751" y="494" text-anchor="middle">3S · 12,6 V · 1 A</text>
+<text class="nr" x="1751" y="512" text-anchor="middle">Adapter DC5521</text>
+<text class="nr" x="1751" y="530" text-anchor="middle">→ XT60-Stecker</text>
+</g>
+<text class="bz" x="1677" y="455">+</text>
+<text class="bz" x="1677" y="525">−</text>
+</g>
+<g id="bms-platine">
+<rect class="block" x="630" y="742" width="1205" height="523" rx="8" />
+<text class="h2" x="650" y="762">BMS-PLATINE · MESSUNG, UART · AN J5 VON KNOTEN 1</text>
+<path id="n-UART" class="d sig" d="M560 600 L560 842 L650 842" />
+<path class="d sig fein" d="M592 850 L604 834" />
+<text class="nr" x="598" y="830" text-anchor="middle">4</text>
+<text class="nr" x="548" y="632" text-anchor="end">J4 laut Tabelle · Buchse prüfen</text>
+<text class="nr" x="548" y="647" text-anchor="end">HY2.0-4P, 4-adrig</text>
+<text class="nr" x="548" y="662" text-anchor="end">GND = B−</text>
+<g id="BT-Modul" class="bt" data-typ="JBD-Bluetooth-Modul" data-wert="Xiaoxiang-App, nur zum Einstellen; steckt statt der UART-Leitung an J4; Lieferumfang der Variante prüfen">
+<rect class="block" x="370" y="742" width="150" height="56" rx="8" />
+<text class="bz" x="445" y="765" text-anchor="middle">Bluetooth-Modul</text>
+<text class="nr" x="445" y="786" text-anchor="middle">statt X12 an J4</text>
+</g>
+<path class="d ext" d="M520 770 L560 770" />
+<circle class="p sig" cx="560" cy="770" r="4.6" />
+<g id="X12" class="bt" data-typ="Steckverbinder UART, 4-polig" data-wert="auf der BMS-Platine, Gegenstück zur JBD-UART-Leitung von J4 (HY2.0-4P): 1 GND (= B−), 2 RXD, 3 TxD, 4 VDD laut Datenblatt A01 Abschnitt 7.1; Steckertyp nach der gelieferten Leitung">
+<rect class="stk" x="650" y="788" width="92" height="104" rx="8" />
+<text class="bz" x="658" y="811">1</text>
+<text class="pn" x="678" y="811">GND</text>
+<circle class="k" cx="750" cy="806" r="6.5" />
+<text class="bz" x="658" y="835">2</text>
+<text class="pn" x="678" y="835">RXD</text>
+<circle class="k" cx="750" cy="830" r="6.5" />
+<text class="bz" x="658" y="859">3</text>
+<text class="pn" x="678" y="859">TxD</text>
+<circle class="k" cx="750" cy="854" r="6.5" />
+<text class="bz" x="658" y="883">4</text>
+<text class="pn" x="678" y="883">VDD</text>
+<circle class="k" cx="750" cy="878" r="6.5" />
+<text class="bz" x="696" y="910" text-anchor="middle">X12 · J4 1:1</text>
+</g>
+<path class="d gnd fein" d="M756.5 806 L790 806" />
+<path class="d sig" d="M756.5 830 L790 830" />
+<path class="d sig" d="M756.5 854 L790 854" />
+<path class="d fein" d="M756.5 878 L766 878" />
+<text class="nr" x="770" y="882">NC</text>
+<g id="U12-U13" class="bt" data-typ="Optokoppler" data-wert="Trennstufe zwischen B−-Seite (JBD J4) und P−-Seite (XIAO), PC817 als Entwurfsoption; Vorwiderstände, Pull-ups, Versorgung beider Seiten und Eignung für 9600 Bd offen">
+<rect class="block" x="790" y="780" width="195" height="150" rx="8" />
+<text class="bz" x="887" y="803" text-anchor="middle">U12, U13 · Trennstufe</text>
+<text class="txm" x="887" y="824" text-anchor="middle">PC817 als Option</text>
+<text class="nr" x="887" y="844" text-anchor="middle">Beschaltung offen</text>
+<path class="d mech" d="M887 856 L887 924" />
+<text class="nr" x="838" y="895" text-anchor="middle">B−-Seite</text>
+<text class="nr" x="936" y="895" text-anchor="middle">P−-Seite</text>
+</g>
+<path id="n-RX" class="d sig" d="M985 815 L1060.5 815" />
+<text class="nr" x="1023" y="805" text-anchor="middle">TxD → D5</text>
+<path id="n-TX" class="d sig" d="M985 855 L1060.5 855" />
+<text class="nr" x="1023" y="845" text-anchor="middle">D4 → RXD</text>
+<text class="kick" x="1075" y="785">X11 · 2×5, 1:1 ZU J5</text>
+<g id="X11" class="bt" data-typ="Wannenstecker 2×5" data-wert="Belegung 1:1 wie J5 V0.2: 1 D0 SDA, 2 D1 SCL, 3 D4 TX, 4 D5 RX, 5 bis 8 frei, 9 GND, 10 3V3; Flachband zum BMS-Knoten, dort JP2 und JP3 gezogen">
+<rect class="stk" x="1075" y="793" width="110" height="244" rx="8" />
+<text class="bz" x="1087" y="820">4</text>
+<text class="pn" x="1115" y="820">D5 RX</text>
+<circle class="k" cx="1067" cy="815" r="6.5" />
+<text class="bz" x="1087" y="860">3</text>
+<text class="pn" x="1115" y="860">D4 TX</text>
+<circle class="k" cx="1067" cy="855" r="6.5" />
+<text class="bz" x="1087" y="900">1</text>
+<text class="pn" x="1115" y="900">D0 SDA</text>
+<circle class="k" cx="1193" cy="895" r="6.5" />
+<text class="bz" x="1087" y="940">2</text>
+<text class="pn" x="1115" y="940">D1 SCL</text>
+<circle class="k" cx="1193" cy="935" r="6.5" />
+<text class="bz" x="1087" y="980">10</text>
+<text class="pn" x="1115" y="980">3V3</text>
+<circle class="k" cx="1193" cy="975" r="6.5" />
+<text class="bz" x="1087" y="1020">9</text>
+<text class="pn" x="1115" y="1020">GND</text>
+<circle class="k" cx="1193" cy="1015" r="6.5" />
+</g>
+<path class="d sig" d="M1199.5 895 L1215 895" />
+<path class="f sig" d="M1215 882 L1258.8 882 L1270.8 895 L1258.8 908 L1215 908 Z" />
+<text class="fl" x="1238.9" y="900" text-anchor="middle">SDA</text>
+<path class="d sig" d="M1199.5 935 L1215 935" />
+<path class="f sig" d="M1215 922 L1258.8 922 L1270.8 935 L1258.8 948 L1215 948 Z" />
+<text class="fl" x="1238.9" y="940" text-anchor="middle">SCL</text>
+<path class="d v3" d="M1199.5 975 L1215 975" />
+<path class="f v3" d="M1215 962 L1258.8 962 L1270.8 975 L1258.8 988 L1215 988 Z" />
+<text class="fl" x="1238.9" y="980" text-anchor="middle">3V3</text>
+<path class="d gnd" d="M1199.5 1015 L1215 1015 L1215 1021" />
+<path class="d gnd" d="M1203 1021 L1227 1021 M1207 1027 L1223 1027 M1211 1033 L1219 1033" />
+<text class="txm" x="1075" y="1073">Pin 5 bis 8 frei</text>
+<text class="txm" x="1075" y="1091">Flachband zum BMS-Knoten,</text>
+<text class="txm" x="1075" y="1109">dort JP2, JP3 gezogen</text>
+</g>
+<g id="strommessung">
+<text class="h2" x="1320" y="962">STROM UND SPANNUNG · INA226</text>
+<path class="f plus" d="M1730 1010 L1742 997 L1820.2 997 L1820.2 1023 L1742 1023 Z" />
+<text class="fl" x="1779.1" y="1015" text-anchor="middle">P_FUSED</text>
+<text class="txm" x="1781" y="1042" text-anchor="middle">von J41</text>
+<path class="d plus" d="M1730 1010 L1670 1010" />
+<g id="R43" class="bt" data-typ="Widerstand" data-wert="10 mΩ · mind. 1 W">
+<rect class="k" x="1610" y="999" width="60" height="22" />
+<text class="bz" x="1640" y="991" text-anchor="middle">R43 · 10 mΩ · mind. 1 W</text>
+</g>
+<path id="n-zur-Aktorplatine" class="d plus" d="M1610 1010 L1387.5 1010" />
+<circle class="k plus" cx="1380" cy="1010" r="7.5" />
+<text class="tm plus" x="1380" y="994" text-anchor="middle">J42</text>
+<text class="txm" x="1380" y="1040" text-anchor="middle">P_LOAD</text>
+<text class="txm" x="1380" y="1058" text-anchor="middle">zur Aktorplatine J22 +</text>
+<g id="RS41" class="bt" data-typ="Shunt auf U41" data-wert="0,1 Ω, auf dem Modul">
+<path class="d ext" d="M1720 1048 L1670 1048" />
+<path class="d ext" d="M1610 1048 L1560 1048" />
+<rect class="k ext" x="1610" y="1039" width="60" height="18" />
+<text class="wt" x="1640" y="1074" text-anchor="middle">RS 0,1 Ω (U41)</text>
+</g>
+<circle class="p plus" cx="1720" cy="1048" r="4.6" />
+<circle class="p plus" cx="1560" cy="1048" r="4.6" />
+<text class="txm" x="1380" y="1086" text-anchor="middle">R43 parallel zu RS:</text>
+<text class="txm" x="1380" y="1104" text-anchor="middle">zusammen ≈ 9,1 mΩ</text>
+<g id="U41" class="bt" data-typ="Strom- und Spannungsmesser" data-wert="INA226-Modul, Adresse 0x40">
+<rect class="ic" x="1470" y="1096" width="300" height="150" rx="8" />
+<text class="icn" x="1620" y="1175" text-anchor="middle">INA226</text>
+<text class="bz" x="1620" y="1199" text-anchor="middle">U41 · 0x40</text>
+</g>
+<path class="d plus" d="M1720 1010 L1720 1096" />
+<circle class="p plus" cx="1720" cy="1010" r="4.6" />
+<text class="pn" x="1720" y="1116" text-anchor="middle">IN+</text>
+<path class="d plus" d="M1560 1010 L1560 1096" />
+<circle class="p plus" cx="1560" cy="1010" r="4.6" />
+<text class="pn" x="1560" y="1116" text-anchor="middle">IN−</text>
+<path class="d plus" d="M1510 1010 L1510 1096" />
+<circle class="p plus" cx="1510" cy="1010" r="4.6" />
+<text class="pn" x="1510" y="1116" text-anchor="middle">VBUS</text>
+<text class="pn" x="1482" y="1146">VS</text>
+<text class="pn" x="1482" y="1176">GND</text>
+<text class="pn" x="1482" y="1206">SCL</text>
+<text class="pn" x="1482" y="1236">SDA</text>
+<path class="f v3" d="M1394.2 1128 L1438 1128 L1450 1141 L1438 1154 L1394.2 1154 Z" />
+<text class="fl" x="1418.1" y="1146" text-anchor="middle">3V3</text>
+<path class="d v3" d="M1450 1141 L1470 1141" />
+<path class="d gnd" d="M1470 1171 L1434 1171 L1434 1177" />
+<path class="d gnd" d="M1422 1177 L1446 1177 M1426 1183 L1442 1183 M1430 1189 L1438 1189" />
+<path class="f sig" d="M1394.2 1188 L1438 1188 L1450 1201 L1438 1214 L1394.2 1214 Z" />
+<text class="fl" x="1418.1" y="1206" text-anchor="middle">SCL</text>
+<path class="d sig" d="M1450 1201 L1470 1201" />
+<path class="f sig" d="M1394.2 1218 L1438 1218 L1450 1231 L1438 1244 L1394.2 1244 Z" />
+<text class="fl" x="1418.1" y="1236" text-anchor="middle">SDA</text>
+<path class="d sig" d="M1450 1231 L1470 1231" />
+<text class="pn" x="1758" y="1171" text-anchor="end">A0</text>
+<path class="d gnd" d="M1770 1166 L1800 1166" />
+<text class="pn" x="1758" y="1201" text-anchor="end">A1</text>
+<path class="d gnd" d="M1770 1196 L1800 1196" />
+<path class="d gnd" d="M1800 1166 L1800 1202" />
+<path class="d gnd" d="M1788 1202 L1812 1202 M1792 1208 L1808 1208 M1796 1214 L1804 1214" />
+<circle class="p gnd" cx="1800" cy="1196" r="4.6" />
+<text class="nr" x="1758" y="1236" text-anchor="end">ALERT frei</text>
+</g>
+<g id="hinweis-strommessung">
+<text class="kick" x="76" y="1000">STROMMESSUNG · NUR AKTORZWEIG J22</text>
+<text class="tx" x="76" y="1026">U41 misst Strom und Spannung der Aktorplatine.</text>
+<text class="tx" x="76" y="1048">S11, U14, Ladegerät hängen vor R43, zählen nicht.</text>
+<text class="tx" x="76" y="1070">Packstrom = J22 + Eingang U14, U41 sieht nur J22.</text>
+<text class="tx" x="76" y="1092">R43 ∥ RS ≈ 9,1 mΩ: 6,7 A geben 61 mV, kalibrieren.</text>
+<text class="tx" x="76" y="1114">Messbereich bis etwa 9 A (81,92 mV am INA226).</text>
+<text class="tx" x="76" y="1136">R43 fest anschließen, sonst fließt alles über RS.</text>
+<text class="tx" x="76" y="1158">Pull-ups auf U41 prüfen, sonst 4,7 kΩ an 3V3.</text>
+<text class="tx" x="76" y="1180">GND der BMS-Platine über J11 an P−, X11/9 zum Knoten.</text>
+</g>
+<g id="masse-hinweis">
+<text class="kick" x="76" y="836">MASSE</text>
+<text class="tx" x="76" y="862">Das BMS trennt zwischen B− und C− (P−).</text>
+<text class="tx" x="76" y="884">Abgeschaltet hängt P− frei gegen B−.</text>
+<text class="tx" x="76" y="906">Deshalb liegen alle Platinen auf P−.</text>
+<text class="tx" x="76" y="928">An B− hängen nur BMS und J4/1 (GND).</text>
+<text class="tx" x="76" y="950">J4/1 nie mit P− verbinden: überbrückt U11.</text>
+</g>
+<g id="legende">
+<path class="d plus haupt" d="M76 1290 L112 1290" />
+<text class="txm" x="122" y="1295">B+ vor F21</text>
+<path class="d haupt" d="M236 1290 L272 1290" />
+<text class="txm" x="282" y="1295">B− · nur BMS</text>
+<path class="d gnd haupt" d="M426 1290 L462 1290" />
+<text class="txm" x="472" y="1295">P− · Masse</text>
+<path class="d v5" d="M606 1290 L642 1290" />
+<text class="txm" x="652" y="1295">5 V · Knoten</text>
+<path class="d fein" d="M786 1290 L822 1290" />
+<text class="txm" x="832" y="1295">Abgriffe</text>
+<path class="d sig" d="M936 1290 L972 1290" />
+<text class="txm" x="982" y="1295">UART, I²C</text>
+<path class="d v3" d="M1096 1290 L1132 1290" />
+<text class="txm" x="1142" y="1295">3V3</text>
+<path class="d ext" d="M1206 1290 L1242 1290" />
+<text class="txm" x="1252" y="1295">nur bei Bedarf</text>
+</g>
+</g>
+<rect class="karte" x="48" y="1332" width="600" height="420" rx="18" />
+<g id="bms-daten">
+<text class="h2" x="76" y="1368">JBD SP04S010A · 20-A-AUSFÜHRUNG</text>
+<text class="th" x="76" y="1396">Größe</text>
+<text class="th" x="290" y="1396">Wert (typisch)</text>
+<path class="d gnd fein" d="M76 1405 L620 1405" />
+<text class="td" x="76" y="1426">Dauerstrom</text>
+<text class="td" x="290" y="1426">20 A Laden und Entladen</text>
+<text class="td" x="76" y="1448">Überstrom Entladen</text>
+<text class="td" x="290" y="1448">30 ± 5 A/10 s · 87 ± 17 A/0,64 s</text>
+<text class="td" x="76" y="1470">Kurzschluss</text>
+<text class="td" x="290" y="1470">325 ± 65 A, 400 µs</text>
+<text class="td" x="76" y="1492">Überladung je Zelle</text>
+<text class="td" x="290" y="1492">4,25 V, zurück 4,15 V</text>
+<text class="td" x="76" y="1514">Unterspannung je Zelle</text>
+<text class="td" x="290" y="1514">2,8 V, zurück 3,0 V</text>
+<text class="td" x="76" y="1536">Balancing</text>
+<text class="td" x="290" y="1536">ab 4,0 V · 15 mV · 60 mA</text>
+<text class="td" x="76" y="1558">UART J4</text>
+<text class="td" x="290" y="1558">9600 8N1 · GND = B−</text>
+<text class="txm" x="76" y="1584">Datenblatt Li-ion A01, Abschnitte 3 und 7. Li-ion-Profil bestätigen.</text>
+<text class="h2" x="76" y="1624">PACK · 8 A DAUER</text>
+<text class="txm" x="76" y="1648">3S1P: 8 A je Zelle (Samsung 3.8) gelten für den ganzen Pack.</text>
+<text class="txm" x="76" y="1668">U14 bei 10,4 W, 90 %, 9,0 V am Eingang: 1,28 A.</text>
+<text class="txm" x="76" y="1688">Für J22 (Brücke und H4) bleiben höchstens 6,7 A dauernd.</text>
+<text class="txm" x="76" y="1708">Die 8 A an J22 betreffen nur den Aktorzweig.</text>
+<text class="txm" x="76" y="1728">BMS (20 A) und F21 (10 A) schützen die Zellen nicht.</text>
+</g>
+<rect class="karte" x="664" y="1332" width="620" height="420" rx="18" />
+<g id="inbetriebnahme">
+<text class="h2" x="692" y="1368">INBETRIEBNAHME · REIHENFOLGE</text>
+<text class="bz" x="692" y="1400">1</text>
+<text class="tx" x="716" y="1400">Zellen einzeln messen, Spannungen etwa gleich.</text>
+<text class="bz" x="692" y="1426">2</text>
+<text class="tx" x="716" y="1426">JBD-UART J4 für die Inbetriebnahme vom XIAO getrennt lassen.</text>
+<text class="bz" x="692" y="1452">3</text>
+<text class="tx" x="716" y="1452">Erst B− am BMS, dann J1 (3S-Belegung der Revision geklärt).</text>
+<text class="bz" x="692" y="1478">4</text>
+<text class="tx" x="716" y="1478">Erstaktivierung nur nach Anleitung der gelieferten Revision.</text>
+<text class="bz" x="692" y="1504">5</text>
+<text class="tx" x="716" y="1504">Prüfen: P+ gegen P− gleich B+ gegen B−.</text>
+<text class="bz" x="692" y="1530">6</text>
+<text class="tx" x="716" y="1530">App: Li-ion-Profil, Unterspannung 3,0 V je Zelle.</text>
+<text class="bz" x="692" y="1556">7</text>
+<text class="tx" x="716" y="1556">Adapter am Fluke: +12,6 V an XT60-Plus, erst dann laden.</text>
+<text class="bz" x="692" y="1582">8</text>
+<text class="tx" x="716" y="1582">F21 stecken. U14 ohne Knoten auf 5,2 V einstellen.</text>
+<text class="bz" x="692" y="1608">9</text>
+<text class="tx" x="716" y="1608">Jeden X15 messen: Plus in Kammer 1, Durchgang bis J6-1 und J6-2.</text>
+<text class="bz" x="692" y="1634">10</text>
+<text class="tx" x="716" y="1634">Knoten anstecken: an J6 5,05 bis 5,25 V, am CAN-Modul mind. 4,5 V.</text>
+<text class="bz" x="692" y="1660">11</text>
+<text class="tx" x="716" y="1660">Zuletzt U41 prüfen, dann Aktorplatine an J42 und P−.</text>
+</g>
+<rect class="karte" x="1300" y="1332" width="572" height="420" rx="18" />
+<g id="akkuzustaende">
+<text class="h2" x="1328" y="1368">AKKUZUSTÄNDE</text>
+<text class="th" x="1328" y="1396">Zustand</text>
+<text class="th" x="1580" y="1396">Akku</text>
+<text class="th" x="1720" y="1396">je Zelle</text>
+<path class="d gnd fein" d="M1328 1405 L1844 1405" />
+<text class="td" x="1328" y="1426">voll</text>
+<text class="td" x="1580" y="1426">12,6 V</text>
+<text class="td" x="1720" y="1426">4,2 V</text>
+<text class="td" x="1328" y="1448">Nenn</text>
+<text class="td" x="1580" y="1448">10,8 V</text>
+<text class="td" x="1720" y="1448">3,6 V</text>
+<text class="td" x="1328" y="1470">BMS aus, eingestellt</text>
+<text class="td" x="1580" y="1470">9,0 V</text>
+<text class="td" x="1720" y="1470">3,0 V</text>
+<text class="td" x="1328" y="1492">BMS aus, Werk (JBD)</text>
+<text class="td" x="1580" y="1492">8,4 V</text>
+<text class="td" x="1720" y="1492">2,8 V</text>
+<text class="td" x="1328" y="1514">Datenblatt-Ende</text>
+<text class="td" x="1580" y="1514">7,95 V</text>
+<text class="td" x="1720" y="1514">2,65 V</text>
+<text class="txm" x="1328" y="1542">Mit 3,0 V schaltet das BMS vor dem Datenblatt-Ende ab.</text>
+</g>
+<g id="daten-5V">
+<text class="h2" x="1328" y="1582">5 V FÜR DIE KNOTEN</text>
+<text class="txm" x="1328" y="1606">U14 D30V30MAS auf der BMS-Platine: 5,2 V, 2 A, hinter S11.</text>
+<text class="txm" x="1328" y="1625">Ohne Knoten einstellen (11-Gang-Trimmer), dann sichern.</text>
+<text class="txm" x="1328" y="1644">Je Knoten etwa 0,13 A, in der WLAN-Spitze 0,45 A.</text>
+<text class="txm" x="1328" y="1663">Eingang U14 bei 2 A Last: 1,28 A bei 9,0 V, 0,92 A bei 12,6 V.</text>
+<text class="txm" x="1328" y="1682">D1 ist ein 1N5817: am CAN-Modul auch in der Spitze über 4,5 V.</text>
+<text class="txm" x="1328" y="1701">USB nur bei gezogener JP4. X15: DTM, nur 5 V. XT60 nur an X13.</text>
+</g>
+<g id="fuss">
+<text class="txm" x="64" y="1782">Funktionsschaltbild · Bezeichner ab 11, F21 wie im Aktorplan · BMS-Platine (Europlatine) an Knoten 1: S11, U14, X11, X12, U12, U13, U41, R43, J11–J13, J41, J42 · J6, D1, JP4 auf der Knotenplatine · JBD-Datenblatt A01</text>
+<text class="txm" x="1856" y="1782" text-anchor="end">21.11.2026 · 1920 × 1800 · SVG</text>
+</g>
+<g id="leitungsverzeichnis" transform="translate(0 1800)"><rect width="1920" height="2703" fill="white" /><text x="78" y="50" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#087379">AKKU UND BMS   /   KABELBAUM</text><text x="78" y="104" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:42px;font-weight:700;fill:#19334A">Leitungsverzeichnis</text><text x="78" y="145" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:21px;font-weight:400;fill:#19334A">Farbwahl für den Eigenbau · Linienfarben im Schaltbild zeigen die Netze · beide Aderenden gleich beschriften</text><text x="78" y="185" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">B_MINUS liegt auf der Zellseite. Der gemeinsame Rückleiter der Verbraucher ist 0V_P an P−. S11 schaltet nur den Wandler U14.</text><text x="78" y="213" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15 ist ein 2-poliger DEUTSCH DTM (KALI-1402). Beide Hälften tragen dieselbe Knotenkennung. Kammer 1 führt 5V_EXT, Kammer 2 den Rückleiter. XT60 nur an der Ladebuchse X13.</text><text x="78" y="241" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U14 Sollwert 5,2 V. U11 JBD SP04S010A: J1 3S-Belegung (7.2) mit der gelieferten Revision prüfen. J4/1 GND ist B−, nur über die Trennstufe. J5/4 = D5/RX, J5/3 = D4/TX.</text><text x="78" y="269" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">F21 hat 10 A. Der Pack trägt 8 A dauernd: J22 und Eingang U14 zusammen. Mit U14 voll belastet (1,28 A) bleiben für J22 höchstens 6,7 A.</text><text x="78" y="297" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine an Knoten 1: X11 ↔ J5 ist ein 10-poliges Flachbandkabel, Pin 1 am Dreieck, JP2 und JP3 gezogen.</text><text x="78" y="325" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine (Europlatine): S11, U14, R43, U41, U12, U13, X11, X12, J11 bis J13, J41, J42. F21 sitzt im fliegenden Halter dicht am Akku.</text><rect x="64" y="367" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="397" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">Akku, Ladung und Lastverteilung</text><text x="78" y="442" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="442" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="442" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="442" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="442" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="442" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="454" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="479" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · ungesichert, kurz</text><text x="380" y="479" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot</text><text x="585" y="479" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="479" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BT3 Plus (B+)</text><text x="1090" y="479" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">F21 Eingang (fliegender Halter)</text><text x="1480" y="479" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">B_RAW</text><text x="78" y="516" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Lastversorgung · gesichert</text><text x="380" y="516" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot</text><text x="585" y="516" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="516" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">F21 Ausgang</text><text x="1090" y="516" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J41</text><text x="1480" y="516" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">P_FUSED</text><rect x="64" y="528" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="553" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Lastversorgung · gemessen</text><text x="380" y="553" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot</text><text x="585" y="553" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="553" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J42 (hinter R43)</text><text x="1090" y="553" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J22 +</text><text x="1480" y="553" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">P_LOAD</text><text x="78" y="590" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Lastrückleiter</text><text x="380" y="590" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz¹</text><text x="585" y="590" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="590" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J22 −</text><text x="1090" y="590" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Verteilung P− am U11 C−</text><text x="1480" y="590" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">0V_P</text><rect x="64" y="602" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="627" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Akkurückleiter</text><text x="380" y="627" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz¹</text><text x="585" y="627" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="627" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BT1 Minus</text><text x="1090" y="627" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U11 B− (Zellseite)</text><text x="1480" y="627" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">B_MINUS</text><text x="78" y="664" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Masse BMS-Platine</text><text x="380" y="664" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="664" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="664" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J11 (0V_P)</text><text x="1090" y="664" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Verteilung P− am U11 C−</text><text x="1480" y="664" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">0V_P</text><rect x="64" y="676" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="701" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Ladezweig Plus</text><text x="380" y="701" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot</text><text x="585" y="701" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="701" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X13 + (XT60-Ladebuchse)</text><text x="1090" y="701" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J12 (hinter F21)</text><text x="1480" y="701" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">CHG+</text><text x="78" y="738" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Laderückleiter</text><text x="380" y="738" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="738" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">1,5 mm²</text><text x="730" y="738" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X13 − (XT60-Ladebuchse)</text><text x="1090" y="738" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Verteilung P− am U11 C−</text><text x="1480" y="738" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">0V_P</text><rect x="64" y="773" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="803" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">Zellmessung und Temperatur</text><text x="78" y="848" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="848" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="848" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="848" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="848" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="848" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="860" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="885" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal · Zellabgriff</text><text x="380" y="885" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">JBD-Kabelsatz¹</text><text x="585" y="885" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Hersteller</text><text x="730" y="885" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BT1 −</text><text x="1090" y="885" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U11 J1/1</text><text x="1480" y="885" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">B0</text><text x="78" y="922" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal · Zellabgriff</text><text x="380" y="922" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">JBD-Kabelsatz¹</text><text x="585" y="922" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Hersteller</text><text x="730" y="922" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BT1 + / BT2 −</text><text x="1090" y="922" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U11 J1/2</text><text x="1480" y="922" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">B1</text><rect x="64" y="934" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="959" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal · Zellabgriff</text><text x="380" y="959" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">JBD-Kabelsatz¹</text><text x="585" y="959" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Hersteller</text><text x="730" y="959" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BT2 + / BT3 −</text><text x="1090" y="959" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U11 J1/3 + J1/4? · ungeprüft</text><text x="1480" y="959" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">B2</text><text x="78" y="996" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal · Zellabgriff</text><text x="380" y="996" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">JBD-Kabelsatz¹</text><text x="585" y="996" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Hersteller</text><text x="730" y="996" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BT3 +</text><text x="1090" y="996" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U11 J1/5</text><text x="1480" y="996" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">B3</text><rect x="64" y="1008" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1033" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Temperaturfühler</text><text x="380" y="1033" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">JBD-Fühlerleitung¹</text><text x="585" y="1033" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Hersteller</text><text x="730" y="1033" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">RT11 · Ader A</text><text x="1090" y="1033" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U11 RT2/1</text><text x="1480" y="1033" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">NTC_A</text><text x="78" y="1070" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Temperaturfühler</text><text x="380" y="1070" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">JBD-Fühlerleitung¹</text><text x="585" y="1070" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Hersteller</text><text x="730" y="1070" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">RT11 · Ader B</text><text x="1090" y="1070" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U11 RT2/2</text><text x="1480" y="1070" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">NTC_B</text><rect x="64" y="1105" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="1135" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">Knotenversorgung über X15</text><text x="78" y="1180" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="1180" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="1180" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="1180" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="1180" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="1180" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="1192" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1217" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="1217" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="1217" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1217" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/1 (U14 OUT)</text><text x="1090" y="1217" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-BMS/1 · Kabelbaum</text><text x="1480" y="1217" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 5V_EXT</text><text x="78" y="1254" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="1254" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="1254" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1254" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-BMS/1 · Knotenseite</text><text x="1090" y="1254" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J6/1</text><text x="1480" y="1254" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 5V_EXT</text><rect x="64" y="1266" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1291" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="1291" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1291" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1291" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/2 (0V_P)</text><text x="1090" y="1291" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-BMS/2 · Kabelbaum</text><text x="1480" y="1291" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 0V_P</text><text x="78" y="1328" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="1328" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1328" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1328" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-BMS/2 · Knotenseite</text><text x="1090" y="1328" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J6/2</text><text x="1480" y="1328" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 0V_P</text><rect x="64" y="1340" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1365" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="1365" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="1365" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1365" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/3 (U14 OUT)</text><text x="1090" y="1365" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-SEN/1 · Kabelbaum</text><text x="1480" y="1365" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 5V_EXT</text><text x="78" y="1402" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="1402" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="1402" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1402" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-SEN/1 · Knotenseite</text><text x="1090" y="1402" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J6/1</text><text x="1480" y="1402" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 5V_EXT</text><rect x="64" y="1414" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1439" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="1439" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1439" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1439" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/4 (0V_P)</text><text x="1090" y="1439" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-SEN/2 · Kabelbaum</text><text x="1480" y="1439" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 0V_P</text><text x="78" y="1476" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="1476" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1476" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1476" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-SEN/2 · Knotenseite</text><text x="1090" y="1476" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J6/2</text><text x="1480" y="1476" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 0V_P</text><rect x="64" y="1488" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1513" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="1513" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="1513" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1513" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/5 (U14 OUT)</text><text x="1090" y="1513" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-AKT/1 · Kabelbaum</text><text x="1480" y="1513" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 5V_EXT</text><text x="78" y="1550" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="1550" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="1550" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1550" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-AKT/1 · Knotenseite</text><text x="1090" y="1550" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J6/1</text><text x="1480" y="1550" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 5V_EXT</text><rect x="64" y="1562" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1587" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="1587" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1587" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1587" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/6 (0V_P)</text><text x="1090" y="1587" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-AKT/2 · Kabelbaum</text><text x="1480" y="1587" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 0V_P</text><text x="78" y="1624" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="1624" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1624" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1624" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-AKT/2 · Knotenseite</text><text x="1090" y="1624" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J6/2</text><text x="1480" y="1624" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 0V_P</text><rect x="64" y="1636" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1661" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="1661" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="1661" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1661" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/7 (U14 OUT)</text><text x="1090" y="1661" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-DASH/1 · Kabelbaum</text><text x="1480" y="1661" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">DASH · 5V_EXT</text><text x="78" y="1698" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="1698" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="1698" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1698" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-DASH/1 · Knotenseite</text><text x="1090" y="1698" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">DASH J6/1</text><text x="1480" y="1698" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">DASH · 5V_EXT</text><rect x="64" y="1710" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1735" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="1735" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1735" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1735" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/8 (0V_P)</text><text x="1090" y="1735" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-DASH/2 · Kabelbaum</text><text x="1480" y="1735" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">DASH · 0V_P</text><text x="78" y="1772" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="1772" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1772" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="1772" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-DASH/2 · Knotenseite</text><text x="1090" y="1772" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">DASH J6/2</text><text x="1480" y="1772" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">DASH · 0V_P</text><rect x="64" y="1807" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="1837" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">UART · JBD J4 ↔ X12 · Trennstufe offen</text><text x="78" y="1882" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="1882" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="1882" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="1882" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="1882" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="1882" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="1894" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1919" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Serielle Daten</text><text x="380" y="1919" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">JBD-UART-Leitung¹</text><text x="585" y="1919" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Hersteller</text><text x="730" y="1919" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U11 J4/3 TxD</text><text x="1090" y="1919" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X12/3 · Trennstufe → X11/4</text><text x="1480" y="1919" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS_TX</text><text x="78" y="1956" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Serielle Daten</text><text x="380" y="1956" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">JBD-UART-Leitung¹</text><text x="585" y="1956" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Hersteller</text><text x="730" y="1956" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X12/2 · Trennstufe ← X11/3</text><text x="1090" y="1956" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U11 J4/2 RXD</text><text x="1480" y="1956" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS_RX</text><rect x="64" y="1968" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1993" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Bezugsleiter B−</text><text x="380" y="1993" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">JBD-UART-Leitung¹</text><text x="585" y="1993" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Hersteller</text><text x="730" y="1993" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U11 J4/1 GND (= B−)</text><text x="1090" y="1993" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X12/1 · nur B−-Seite, nie an P−</text><text x="1480" y="1993" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">UART_GND</text><text x="78" y="2030" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">VDD · Funktion offen</text><text x="380" y="2030" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">JBD-UART-Leitung¹</text><text x="585" y="2030" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Hersteller</text><text x="730" y="2030" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">U11 J4/4 VDD</text><text x="1090" y="2030" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X12/4 · offen (NC)</text><text x="1480" y="2030" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">UART_VDD</text><rect x="64" y="2065" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="2095" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">BMS · Flachband J5 ↔ X11</text><text x="78" y="2140" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="2140" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="2140" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="2140" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="2140" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="2140" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="2152" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2177" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · I²C</text><text x="380" y="2177" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau, Rand rot</text><text x="585" y="2177" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2177" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/1</text><text x="1090" y="2177" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/1</text><text x="1480" y="2177" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · SDA</text><text x="78" y="2214" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · I²C-Takt</text><text x="380" y="2214" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2214" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2214" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/2</text><text x="1090" y="2214" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/2</text><text x="1480" y="2214" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · SCL</text><rect x="64" y="2226" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2251" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Serielle Daten</text><text x="380" y="2251" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2251" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2251" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/3</text><text x="1090" y="2251" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/3</text><text x="1480" y="2251" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · TX</text><text x="78" y="2288" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Serielle Daten</text><text x="380" y="2288" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2288" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2288" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/4</text><text x="1090" y="2288" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/4</text><text x="1480" y="2288" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · RX</text><rect x="64" y="2300" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2325" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Bezug</text><text x="380" y="2325" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2325" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2325" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/9</text><text x="1090" y="2325" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/9</text><text x="1480" y="2325" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 0V_P</text><text x="78" y="2362" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung</text><text x="380" y="2362" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2362" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2362" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/10</text><text x="1090" y="2362" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/10</text><text x="1480" y="2362" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 3V3</text><rect x="64" y="2374" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2399" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="2399" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2399" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2399" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/5</text><text x="1090" y="2399" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/5</text><text x="1480" y="2399" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · NC5</text><text x="78" y="2436" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="2436" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2436" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2436" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/6</text><text x="1090" y="2436" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/6</text><text x="1480" y="2436" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · NC6</text><rect x="64" y="2448" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2473" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="2473" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2473" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2473" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/7</text><text x="1090" y="2473" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/7</text><text x="1480" y="2473" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · NC7</text><text x="78" y="2510" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="2510" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2510" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2510" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/8</text><text x="1090" y="2510" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/8</text><text x="1480" y="2510" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · NC8</text><text x="78" y="2559" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Farben sind Projektfestlegungen. CAN Weiß/Blau folgt dem Kabelbeispiel Beckhoff ZB5200. Grün-Gelb bleibt dem Schutzleiter vorbehalten.</text><text x="78" y="2585" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">¹ Bei Herstelleradern gilt die tatsächliche Belegung.</text><text x="78" y="2611" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Flachband: graue Adern, roter Rand an Pin 1 als Projektwahl. NC = unbeschaltet. Quellen und Geltungsbereich stehen in links.md.</text><text x="78" y="2637" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Querschnitt: Lastpfad 1,5 mm² (mindestens 1,0 für 10 A), Kabelbaum 5 V 0,75 mm² (Kontakte X15), CAN 0,5 mm² (Aderendhülsen Modul-K3).</text><text x="78" y="2663" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Flachband 0,08 mm² am vorhandenen Kabel prüfen. 0,25 mm² für Signale ist ein Vorschlag. Hersteller = Originalader, Querschnitt laut Lieferung.</text></g></svg>

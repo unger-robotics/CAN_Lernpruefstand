@@ -1,0 +1,666 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 4486" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titel beschreibung" version="1.1" style="display:block;width:100%;height:auto;max-width:100%" data-schaltbild-hoehe="1460">
+<title id="titel">CAN-Lernprüfstand: Knotenplatine V0.2</title>
+<desc id="beschreibung">Funktionsschaltbild der Knotenplatine V0.2 (Stufen 1 bis 5 freigegeben bis 21.11.2026, Fertigungsfreigabe 21.11.2026) mit den Änderungen gegenüber V0.1 vom 14.11.2026: J5 als Wannenstecker 2x5 mit D0, D1, D4, D5, D6, D7 über je 330 Ohm, Pin 7 und 8 frei, Pin 9 GND, Pin 10 3V3; Steckbrücke JP2 zwischen der Kathode von LED1 und D0, JP3 zwischen dem Knoten R2/S1 und D1 (gezogen hängt auch R2 nicht mehr an D1); Klemme J6 mit Schottky-Diode D1 (1N5817) und Steckbrücke JP4 für 5,2 V von außen an das 5V-Netz (5V-Pin des XIAO, VCC des CAN-Moduls); JP4 liegt zwischen der Kathode von D1 und dem 5V-Netz und wird gezogen, bevor ein USB-Kabel gesteckt wird, weil der 5V-Pin des XIAO ohne Diode an der USB-Buchse hängt. XIAO, CAN-Modul, J3, J4, TP1 unverändert. Befestigung: Die Abstandshülse an Modul-H2 ist optional und sitzt mit einer Unterlegscheibe Ø 7 mm in der Sperrfläche von 3,50 mm; Modul-H1 bleibt frei. Das Leitungsverzeichnis folgt unter dem Schaltbild.</desc>
+<metadata id="schaltplan-metadaten">{
+ "titel": "CAN-Lernprüfstand · Knotenplatine V0.2",
+ "datum": "2026-11-21",
+ "status": "Stufen 1 bis 5 freigegeben (17. bis 21.11.2026), Fertigungsfreigabe vom Nutzer am 21.11.2026 für ZIP-SHA-256 4109d840…a910 (A4, A5, A6, V1, Z6 bestanden)",
+ "J5": {
+  "1": "D0 über R3",
+  "2": "D1 über R4",
+  "3": "D4 über R5",
+  "4": "D5 über R6",
+  "5": "D6 über R7",
+  "6": "D7 über R8",
+  "7": "frei",
+  "8": "frei",
+  "9": "GND",
+  "10": "3V3"
+ },
+ "J6": {
+  "1": "5V_EXT vom Wandler U14 (5,05 bis 5,25 V, Sollwert am Wandler 5,2 V), über D1 1N5817 (Anode an J6) und JP4 an das 5V-Netz",
+  "2": "GND"
+ },
+ "JP4": "Steckbrücke zwischen der Kathode von D1 (5V_D1) und dem 5V-Netz; gezogen ist der Knoten von J6 getrennt, USB steckt nur bei gezogener JP4",
+ "seit_V02": [
+  "J5 Wannenstecker 2x5",
+  "R3 bis R8 330 Ohm",
+  "JP2 LED1 zu D0",
+  "JP3 S1/R2 zu D1",
+  "J6 Klemme für 5,2 V von außen",
+  "D1 1N5817 von J6 über JP4 an das 5V-Netz",
+  "JP4 zwischen D1 und dem 5V-Netz"
+ ],
+ "befestigung": {
+  "H1 bis H4": "Füße M3; Freiraum 2,89 mm auf beiden Lagen (Hülsenecke DI 10MM), unten beginnt dort die GND-Fläche",
+  "Modul-H1": "bleibt frei, keine Hülse (Anforderungen F5); Kupfer ab 1,90 mm (GND-Fläche unten), 2,40 mm (3V3 unten), 2,46 mm (LED oben)",
+  "Modul-H2": "Abstandshülse optional (F5): Hülse DI 10MM, Unterlegscheibe M3 1,0 mm dick, Ø 7 mm, zwischen Hülse und Trägerplatine, 2 Schrauben M3 x 6 mm; Sperrfläche 3,50 mm Radius auf beiden Lagen",
+  "Abstände an Modul-H2 von der Lochmitte": "unten GND-Fläche ab 3,50 mm, nächste Bahn (INT) 5,6 mm; oben nächstes Kupfer 7,0 mm (Pad J4/6); gemessen an knoten/CAN_Lernpruefstand.kicad_pcb am 21.11.2026. Die Werte der Chat-Prüfung (1,90/2,40/2,46/3,28 mm) gehören zu Modul-H1",
+  "offen": "Unterlegscheibe M3 mit belegter Dicke 1,0 mm (Bezug offen, Anforderungen); Höhe der Modul-Stiftleiste (D6)"
+ },
+ "bauteile": [
+  {
+   "id": "R1",
+   "typ": "Widerstand",
+   "wert": "3,9 kΩ"
+  },
+  {
+   "id": "LED1",
+   "typ": "LED",
+   "wert": "rot, aktiv LOW"
+  },
+  {
+   "id": "JP2",
+   "typ": "Steckbrücke",
+   "wert": "2-polige Stiftleiste mit Jumper"
+  },
+  {
+   "id": "R2",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "S1",
+   "typ": "Taster",
+   "wert": "B3F-1002"
+  },
+  {
+   "id": "JP3",
+   "typ": "Steckbrücke",
+   "wert": "2-polige Stiftleiste mit Jumper"
+  },
+  {
+   "id": "J1",
+   "typ": "Buchsenleiste",
+   "wert": "2× MPE 094-1-007, Aufnahme XIAO"
+  },
+  {
+   "id": "J2",
+   "typ": "Buchsenleiste",
+   "wert": "2× MPE 094-1-006, Aufnahme DEBO CAN MCP2518"
+  },
+  {
+   "id": "J5",
+   "typ": "Wannenstecker",
+   "wert": "2×5, Raster 2,54 mm, für Flachbandkabel"
+  },
+  {
+   "id": "R3",
+   "typ": "Widerstand",
+   "wert": "330 Ω"
+  },
+  {
+   "id": "R4",
+   "typ": "Widerstand",
+   "wert": "330 Ω"
+  },
+  {
+   "id": "R5",
+   "typ": "Widerstand",
+   "wert": "330 Ω"
+  },
+  {
+   "id": "R6",
+   "typ": "Widerstand",
+   "wert": "330 Ω"
+  },
+  {
+   "id": "R7",
+   "typ": "Widerstand",
+   "wert": "330 Ω"
+  },
+  {
+   "id": "R8",
+   "typ": "Widerstand",
+   "wert": "330 Ω"
+  },
+  {
+   "id": "J6",
+   "typ": "Klemme",
+   "wert": "2-polig: 1 5V_EXT vom Wandler U14, 2 GND"
+  },
+  {
+   "id": "D1",
+   "typ": "Diode",
+   "wert": "1N5817"
+  },
+  {
+   "id": "JP4",
+   "typ": "Steckbrücke",
+   "wert": "2-polige Stiftleiste mit Jumper"
+  }
+ ]
+}</metadata>
+<style>
+  .bg{fill:#F2F6FA} .karte{fill:#FFFFFF;stroke:#C9D5E2;stroke-width:1.5} .block{fill:none;stroke:#5C6E82;stroke-width:1.5;stroke-dasharray:6 5}
+  .stk{fill:#F2F6FA;stroke:#C9D5E2;stroke-width:1.5} .relais{fill:none;stroke:#5C6E82;stroke-width:1.5;stroke-dasharray:10 4 2 4}
+  .d{fill:none;stroke:#1A2430;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .d.plus{stroke:#C21E3C} .d.gnd{stroke:#5C6E82} .d.a{stroke:#C25E0F} .d.b{stroke:#0B8A3E} .d.sig{stroke:#007A99}
+  .d.ext{stroke:#5C6E82;stroke-dasharray:7 6} .d.pl{stroke-width:3.2} .d.dd{stroke:#5C6E82;stroke-width:1.6} .d.fein{stroke-width:1.2}
+  .d.mech{stroke:#5C6E82;stroke-width:1.6;stroke-dasharray:4 4}
+  .k{fill:#FFFFFF;stroke:#1A2430;stroke-width:2.6;stroke-linejoin:round} .k.a{stroke:#C25E0F} .k.b{stroke:#0B8A3E} .k.plus{stroke:#C21E3C} .k.gnd{stroke:#5C6E82}
+  .k.ext{stroke:#5C6E82;stroke-dasharray:7 6}
+  .kd{fill:#FFFFFF;stroke:#5C6E82;stroke-width:1.6;stroke-linejoin:round} .ic{fill:#F2F6FA;stroke:#1A2430;stroke-width:2.6}
+  .p{fill:#1A2430} .p.plus{fill:#C21E3C} .p.gnd{fill:#5C6E82} .p.a{fill:#C25E0F} .p.b{fill:#0B8A3E} .p.sig{fill:#007A99} .pf{fill:#1A2430}
+  .f{stroke:none} .f.sig{fill:#007A99} .f.plus{fill:#C21E3C} .marke{fill:#007A99}
+  text{font-family:'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace;fill:#1A2430}
+  .kl{font-size:12px} .bz{font-size:14px;font-weight:700} .wt{font-size:14px;fill:#5C6E82} .pn{font-size:13px} .nr{font-size:11px;fill:#5C6E82}
+  .fl{font-size:14px;font-weight:700;fill:#FFFFFF} .tm{font-size:20px;font-weight:700} .tm.a{fill:#C25E0F} .tm.b{fill:#0B8A3E} .tm.plus{fill:#C21E3C} .tm.gnd{fill:#5C6E82}
+  .kick{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:15px;font-weight:700;letter-spacing:1.6px;fill:#5C6E82}
+  .h1{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:46px;font-weight:700;fill:#0B131E} .h2{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:21px;font-weight:700;fill:#007A99;letter-spacing:1px}
+  .sub{font-family:'DejaVu Sans', Arial, sans-serif;font-size:21px;fill:#5C6E82} .tx{font-family:'DejaVu Sans', Arial, sans-serif;font-size:15px} .txm{font-family:'DejaVu Sans', Arial, sans-serif;font-size:14px;fill:#5C6E82}
+  .icn{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:24px;font-weight:700;fill:#0B131E} .icn.klein{font-size:18px} .th{font-size:14px;font-weight:700;fill:#5C6E82} .td{font-size:15px}
+  .rail{font-size:17px;font-weight:700} .rail.plus{fill:#C21E3C} .rail.gnd{fill:#5C6E82}
+</style>
+<style>
+  .d.v3{stroke:#6B4FA0} .p.v3{fill:#6B4FA0} .f.v3{fill:#6B4FA0} .d.fein{stroke-width:1.6} .f.v5{fill:#C21E3C} .d.v5{stroke:#C21E3C}
+  .stk{fill:#F2F6FA;stroke:#C9D5E2;stroke-width:1.5}
+</style>
+<rect class="bg" x="0" y="0" width="1920" height="1460" />
+<g id="kopf">
+<rect class="marke" x="64" y="38" width="46" height="5" rx="2.5" />
+<text class="kick" x="124" y="47">FUNKTIONSSCHALTBILD · KNOTENPLATINE V0.2</text>
+<text class="h1" x="64" y="106">CAN-Lernprüfstand · Knotenplatine V0.2</text>
+<text class="sub" x="64" y="142">J5 als Wannenstecker 2×5 · Steckbrücken für LED und Taster · 330 Ω je Signalleitung · J6 mit D1 und JP4 für 5,2 V von außen</text>
+<rect class="karte" x="1548" y="46" width="324" height="78" rx="14" />
+<text class="kick" x="1710" y="79" text-anchor="middle">FERTIGUNG FREIGEGEBEN</text>
+<text class="txm" x="1710" y="105" text-anchor="middle">21.11.2026 · ZIP 4109d840…a910</text>
+</g>
+<rect class="karte" x="48" y="168" width="1824" height="772" rx="18" />
+<g id="schaltung">
+<g id="led-taster">
+<text class="h2" x="72" y="208">LED UND TASTER</text>
+<path class="f v3" d="M98.2 237 L142 237 L154 250 L142 263 L98.2 263 Z" />
+<text class="fl" x="122.1" y="255" text-anchor="middle">3V3</text>
+<path class="d v3" d="M154 250 L170 250" />
+<circle class="p v3" cx="170" cy="250" r="4.6" />
+<g id="R1" class="bt" data-typ="Widerstand" data-wert="3,9 kΩ">
+<path class="d " d="M170 250 L170 275" />
+<path class="d " d="M170 325 L170 350" />
+<rect class="k" x="159" y="275" width="22" height="50" />
+<text class="bz" x="188" y="298">R1</text>
+<text class="wt" x="188" y="315">3,9 kΩ</text>
+</g>
+<g id="LED1" class="bt" data-typ="LED" data-wert="rot, aktiv LOW">
+<path class="d " d="M170 350 L170 379" />
+<path class="d " d="M170 401 L170 430" />
+<path class="k" style="fill:#C21E3C" d="M159 379.0 L181 379.0 L170 401.0 Z" />
+<path class="d pl" d="M159 401.0 L181 401.0" />
+<text class="bz" x="194" y="388">LED1</text>
+<text class="wt" x="194" y="405">rot, aktiv LOW</text>
+</g>
+<path class="d " d="M170 430 L170 470 L200 470" />
+<g id="JP2" class="bt" data-typ="Steckbrücke" data-wert="2-polige Stiftleiste mit Jumper">
+<path class="d sig" d="M200 470 L235 470" />
+<path class="d sig" d="M265 470 L300 470" />
+<circle class="k" cx="240.0" cy="470" r="4.5" /><circle class="k" cx="260.0" cy="470" r="4.5" />
+<rect x="232.0" y="454" width="36" height="9" rx="3" fill="#C25E0F" />
+<text class="bz" x="250" y="496" text-anchor="middle">JP2</text>
+</g>
+<path class="d sig" d="M300 470 L316 470" />
+<path class="f sig" d="M316 470 L328 457 L363.2 457 L363.2 483 L328 483 Z" />
+<text class="fl" x="343.6" y="475" text-anchor="middle">D0</text>
+<path class="f v3" d="M98.2 547 L142 547 L154 560 L142 573 L98.2 573 Z" />
+<text class="fl" x="122.1" y="565" text-anchor="middle">3V3</text>
+<path class="d v3" d="M154 560 L170 560" />
+<circle class="p v3" cx="170" cy="560" r="4.6" />
+<g id="R2" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d " d="M170 560 L170 585" />
+<path class="d " d="M170 635 L170 660" />
+<rect class="k" x="159" y="585" width="22" height="50" />
+<text class="bz" x="188" y="608">R2</text>
+<text class="wt" x="188" y="625">10 kΩ</text>
+</g>
+<circle class="p " cx="170" cy="690" r="4.6" />
+<path class="d " d="M170 660 L170 690" />
+<g id="S1" class="bt" data-typ="Taster" data-wert="B3F-1002">
+<path class="d " d="M170 690 L170 726" />
+<path class="d " d="M170 754 L170 790" />
+<circle class="k" cx="170" cy="726.0" r="4" /><circle class="k" cx="170" cy="754.0" r="4" />
+<path class="d " d="M170 750.0 L154 730.0" />
+<path class="d fein" d="M162 735.0 L150 735.0" />
+<text class="bz" x="188" y="738">S1</text>
+<text class="wt" x="188" y="755">B3F-1002</text>
+</g>
+<path class="d gnd" d="M170 790 L170 800" />
+<path class="d gnd" d="M158 800 L182 800 M162 806 L178 806 M166 812 L174 812" />
+<path class="d " d="M170 690 L200 690" />
+<g id="JP3" class="bt" data-typ="Steckbrücke" data-wert="2-polige Stiftleiste mit Jumper">
+<path class="d sig" d="M200 690 L235 690" />
+<path class="d sig" d="M265 690 L300 690" />
+<circle class="k" cx="240.0" cy="690" r="4.5" /><circle class="k" cx="260.0" cy="690" r="4.5" />
+<rect x="232.0" y="674" width="36" height="9" rx="3" fill="#C25E0F" />
+<text class="bz" x="250" y="716" text-anchor="middle">JP3</text>
+</g>
+<path class="d sig" d="M300 690 L316 690" />
+<path class="f sig" d="M316 690 L328 677 L363.2 677 L363.2 703 L328 703 Z" />
+<text class="fl" x="343.6" y="695" text-anchor="middle">D1</text>
+<text class="txm" x="72" y="862">Jumper gesteckt: wie V0.1.</text>
+<text class="txm" x="72" y="882">Jumper gezogen: D0 und D1 frei an J5.</text>
+<text class="txm" x="72" y="902">Ersatz: Nutzer-LED (GPIO21), BOOT-Taster (GPIO0).</text>
+</g>
+<g id="J1-xiao">
+<text class="h2" x="560" y="208">J1 · XIAO ESP32-S3</text>
+<g id="J1" class="bt" data-typ="Buchsenleiste" data-wert="2× MPE 094-1-007, Aufnahme XIAO">
+<rect class="ic" x="560" y="240" width="220" height="370" rx="10" />
+<text class="icn" x="670" y="420" text-anchor="middle">XIAO</text>
+<text class="bz" x="670" y="446" text-anchor="middle">ESP32-S3</text>
+</g>
+<text class="pn" x="574" y="275">D0</text>
+<text class="nr" x="552" y="262" text-anchor="end">1</text>
+<path class="f sig" d="M496.8 257 L532 257 L544 270 L532 283 L496.8 283 Z" />
+<text class="fl" x="516.4" y="275" text-anchor="middle">D0</text>
+<path class="d sig" d="M544 270 L560 270" />
+<text class="pn" x="574" y="325">D1</text>
+<text class="nr" x="552" y="312" text-anchor="end">2</text>
+<path class="f sig" d="M496.8 307 L532 307 L544 320 L532 333 L496.8 333 Z" />
+<text class="fl" x="516.4" y="325" text-anchor="middle">D1</text>
+<path class="d sig" d="M544 320 L560 320" />
+<text class="pn" x="574" y="375">D2</text>
+<text class="nr" x="552" y="362" text-anchor="end">3</text>
+<path class="f sig" d="M488.2 357 L532 357 L544 370 L532 383 L488.2 383 Z" />
+<text class="fl" x="512.1" y="375" text-anchor="middle">INT</text>
+<path class="d sig" d="M544 370 L560 370" />
+<text class="pn" x="574" y="425">D3</text>
+<text class="nr" x="552" y="412" text-anchor="end">4</text>
+<path class="f sig" d="M488.2 407 L532 407 L544 420 L532 433 L488.2 433 Z" />
+<text class="fl" x="512.1" y="425" text-anchor="middle">nCS</text>
+<path class="d sig" d="M544 420 L560 420" />
+<text class="pn" x="574" y="475">D4</text>
+<text class="nr" x="552" y="462" text-anchor="end">5</text>
+<path class="f sig" d="M496.8 457 L532 457 L544 470 L532 483 L496.8 483 Z" />
+<text class="fl" x="516.4" y="475" text-anchor="middle">D4</text>
+<path class="d sig" d="M544 470 L560 470" />
+<text class="pn" x="574" y="525">D5</text>
+<text class="nr" x="552" y="512" text-anchor="end">6</text>
+<path class="f sig" d="M496.8 507 L532 507 L544 520 L532 533 L496.8 533 Z" />
+<text class="fl" x="516.4" y="525" text-anchor="middle">D5</text>
+<path class="d sig" d="M544 520 L560 520" />
+<text class="pn" x="574" y="575">D6</text>
+<text class="nr" x="552" y="562" text-anchor="end">7</text>
+<path class="f sig" d="M496.8 557 L532 557 L544 570 L532 583 L496.8 583 Z" />
+<text class="fl" x="516.4" y="575" text-anchor="middle">D6</text>
+<path class="d sig" d="M544 570 L560 570" />
+<text class="pn" x="766" y="275" text-anchor="end">5V</text>
+<text class="nr" x="788" y="262">14</text>
+<path class="d v5" d="M780 270 L796 270" />
+<path class="f v5" d="M796 270 L808 257 L843.2 257 L843.2 283 L808 283 Z" />
+<text class="fl" x="823.6" y="275" text-anchor="middle">5V</text>
+<text class="pn" x="766" y="325" text-anchor="end">GND</text>
+<text class="nr" x="788" y="312">13</text>
+<path class="d gnd" d="M780 320 L812 320 L812 326" />
+<path class="d gnd" d="M800 326 L824 326 M804 332 L820 332 M808 338 L816 338" />
+<text class="pn" x="766" y="375" text-anchor="end">3V3</text>
+<text class="nr" x="788" y="362">12</text>
+<path class="d v3" d="M780 370 L796 370" />
+<path class="f v3" d="M796 370 L808 357 L851.8 357 L851.8 383 L808 383 Z" />
+<text class="fl" x="827.9" y="375" text-anchor="middle">3V3</text>
+<text class="pn" x="766" y="425" text-anchor="end">D10</text>
+<text class="nr" x="788" y="412">11</text>
+<path class="d sig" d="M780 420 L796 420" />
+<path class="f sig" d="M796 420 L808 407 L860.4 407 L860.4 433 L808 433 Z" />
+<text class="fl" x="832.2" y="425" text-anchor="middle">MOSI</text>
+<text class="pn" x="766" y="475" text-anchor="end">D9</text>
+<text class="nr" x="788" y="462">10</text>
+<path class="d sig" d="M780 470 L796 470" />
+<path class="f sig" d="M796 470 L808 457 L860.4 457 L860.4 483 L808 483 Z" />
+<text class="fl" x="832.2" y="475" text-anchor="middle">MISO</text>
+<text class="pn" x="766" y="525" text-anchor="end">D8</text>
+<text class="nr" x="788" y="512">9</text>
+<path class="d sig" d="M780 520 L796 520" />
+<path class="f sig" d="M796 520 L808 507 L851.8 507 L851.8 533 L808 533 Z" />
+<text class="fl" x="827.9" y="525" text-anchor="middle">SCK</text>
+<text class="pn" x="766" y="575" text-anchor="end">D7</text>
+<text class="nr" x="788" y="562">8</text>
+<path class="d sig" d="M780 570 L796 570" />
+<path class="f sig" d="M796 570 L808 557 L843.2 557 L843.2 583 L808 583 Z" />
+<text class="fl" x="823.6" y="575" text-anchor="middle">D7</text>
+</g>
+</g>
+<g id="schaltung-teil2">
+<g id="J2-can-modul">
+<text class="h2" x="560" y="668">J2 · CAN-MODUL · UNVERÄNDERT</text>
+<g id="J2" class="bt" data-typ="Buchsenleiste" data-wert="2× MPE 094-1-006, Aufnahme DEBO CAN MCP2518">
+<rect class="ic" x="560" y="696" width="220" height="200" rx="10" />
+<text class="icn" x="670" y="830" text-anchor="middle">MCP2518</text>
+</g>
+<text class="pn" x="574" y="731">SCK</text>
+<path class="f sig" d="M488.2 713 L532 713 L544 726 L532 739 L488.2 739 Z" />
+<text class="fl" x="512.1" y="731" text-anchor="middle">SCK</text>
+<path class="d sig" d="M544 726 L560 726" />
+<text class="pn" x="574" y="775">SDO</text>
+<path class="f sig" d="M479.6 757 L532 757 L544 770 L532 783 L479.6 783 Z" />
+<text class="fl" x="507.8" y="775" text-anchor="middle">MISO</text>
+<path class="d sig" d="M544 770 L560 770" />
+<text class="pn" x="574" y="819">SDI</text>
+<path class="f sig" d="M479.6 801 L532 801 L544 814 L532 827 L479.6 827 Z" />
+<text class="fl" x="507.8" y="819" text-anchor="middle">MOSI</text>
+<path class="d sig" d="M544 814 L560 814" />
+<text class="pn" x="574" y="863">NCS</text>
+<path class="f sig" d="M488.2 845 L532 845 L544 858 L532 871 L488.2 871 Z" />
+<text class="fl" x="512.1" y="863" text-anchor="middle">nCS</text>
+<path class="d sig" d="M544 858 L560 858" />
+<text class="pn" x="766" y="731" text-anchor="end">VCC</text>
+<path class="d v5" d="M780 726 L796 726" />
+<path class="f v5" d="M796 726 L808 713 L843.2 713 L843.2 739 L808 739 Z" />
+<text class="fl" x="823.6" y="731" text-anchor="middle">5V</text>
+<text class="pn" x="766" y="775" text-anchor="end">GND</text>
+<path class="d gnd" d="M780 770 L812 770 L812 776" />
+<path class="d gnd" d="M800 776 L824 776 M804 782 L820 782 M808 788 L816 788" />
+<text class="pn" x="766" y="819" text-anchor="end">INT</text>
+<path class="d sig" d="M780 814 L796 814" />
+<path class="f sig" d="M796 814 L808 801 L851.8 801 L851.8 827 L808 827 Z" />
+<text class="fl" x="827.9" y="819" text-anchor="middle">INT</text>
+<text class="nr" x="670" y="922" text-anchor="middle">CANH, CANL an Modul-K3 · JP1 nur am Busende</text>
+</g>
+<g id="J5-block">
+<text class="h2" x="1000" y="208">J5 · ERWEITERUNG · WANNENSTECKER 2×5</text>
+<g id="J5" class="bt" data-typ="Wannenstecker" data-wert="2×5, Raster 2,54 mm, für Flachbandkabel">
+<rect class="stk" x="1448" y="246" width="110" height="468" rx="8" />
+</g>
+<circle class="k" cx="1440" cy="270" r="6.5" />
+<path class="d gnd fein" d="M1446.5 270 L1454 270" />
+<text class="bz" x="1462" y="275">1</text>
+<text class="pn" x="1496" y="275">D0</text>
+<path class="f sig" d="M1056.8 257 L1092 257 L1104 270 L1092 283 L1056.8 283 Z" />
+<text class="fl" x="1076.4" y="275" text-anchor="middle">D0</text>
+<path class="d sig" d="M1104 270 L1120 270" />
+<g id="R3" class="bt" data-typ="Widerstand" data-wert="330 Ω">
+<path class="d sig" d="M1120 270 L1220 270" />
+<path class="d sig" d="M1280 270 L1433.5 270" />
+<rect class="k" x="1220" y="259" width="60" height="22" />
+<text class="bz" x="1250" y="251" text-anchor="middle">R3 · 330 Ω</text>
+</g>
+<circle class="k" cx="1440" cy="316" r="6.5" />
+<path class="d gnd fein" d="M1446.5 316 L1454 316" />
+<text class="bz" x="1462" y="321">2</text>
+<text class="pn" x="1496" y="321">D1</text>
+<path class="f sig" d="M1056.8 303 L1092 303 L1104 316 L1092 329 L1056.8 329 Z" />
+<text class="fl" x="1076.4" y="321" text-anchor="middle">D1</text>
+<path class="d sig" d="M1104 316 L1120 316" />
+<g id="R4" class="bt" data-typ="Widerstand" data-wert="330 Ω">
+<path class="d sig" d="M1120 316 L1220 316" />
+<path class="d sig" d="M1280 316 L1433.5 316" />
+<rect class="k" x="1220" y="305" width="60" height="22" />
+<text class="bz" x="1250" y="297" text-anchor="middle">R4 · 330 Ω</text>
+</g>
+<circle class="k" cx="1440" cy="362" r="6.5" />
+<path class="d gnd fein" d="M1446.5 362 L1454 362" />
+<text class="bz" x="1462" y="367">3</text>
+<text class="pn" x="1496" y="367">D4</text>
+<path class="f sig" d="M1056.8 349 L1092 349 L1104 362 L1092 375 L1056.8 375 Z" />
+<text class="fl" x="1076.4" y="367" text-anchor="middle">D4</text>
+<path class="d sig" d="M1104 362 L1120 362" />
+<g id="R5" class="bt" data-typ="Widerstand" data-wert="330 Ω">
+<path class="d sig" d="M1120 362 L1220 362" />
+<path class="d sig" d="M1280 362 L1433.5 362" />
+<rect class="k" x="1220" y="351" width="60" height="22" />
+<text class="bz" x="1250" y="343" text-anchor="middle">R5 · 330 Ω</text>
+</g>
+<circle class="k" cx="1440" cy="408" r="6.5" />
+<path class="d gnd fein" d="M1446.5 408 L1454 408" />
+<text class="bz" x="1462" y="413">4</text>
+<text class="pn" x="1496" y="413">D5</text>
+<path class="f sig" d="M1056.8 395 L1092 395 L1104 408 L1092 421 L1056.8 421 Z" />
+<text class="fl" x="1076.4" y="413" text-anchor="middle">D5</text>
+<path class="d sig" d="M1104 408 L1120 408" />
+<g id="R6" class="bt" data-typ="Widerstand" data-wert="330 Ω">
+<path class="d sig" d="M1120 408 L1220 408" />
+<path class="d sig" d="M1280 408 L1433.5 408" />
+<rect class="k" x="1220" y="397" width="60" height="22" />
+<text class="bz" x="1250" y="389" text-anchor="middle">R6 · 330 Ω</text>
+</g>
+<circle class="k" cx="1440" cy="454" r="6.5" />
+<path class="d gnd fein" d="M1446.5 454 L1454 454" />
+<text class="bz" x="1462" y="459">5</text>
+<text class="pn" x="1496" y="459">D6</text>
+<path class="f sig" d="M1056.8 441 L1092 441 L1104 454 L1092 467 L1056.8 467 Z" />
+<text class="fl" x="1076.4" y="459" text-anchor="middle">D6</text>
+<path class="d sig" d="M1104 454 L1120 454" />
+<g id="R7" class="bt" data-typ="Widerstand" data-wert="330 Ω">
+<path class="d sig" d="M1120 454 L1220 454" />
+<path class="d sig" d="M1280 454 L1433.5 454" />
+<rect class="k" x="1220" y="443" width="60" height="22" />
+<text class="bz" x="1250" y="435" text-anchor="middle">R7 · 330 Ω</text>
+</g>
+<circle class="k" cx="1440" cy="500" r="6.5" />
+<path class="d gnd fein" d="M1446.5 500 L1454 500" />
+<text class="bz" x="1462" y="505">6</text>
+<text class="pn" x="1496" y="505">D7</text>
+<path class="f sig" d="M1056.8 487 L1092 487 L1104 500 L1092 513 L1056.8 513 Z" />
+<text class="fl" x="1076.4" y="505" text-anchor="middle">D7</text>
+<path class="d sig" d="M1104 500 L1120 500" />
+<g id="R8" class="bt" data-typ="Widerstand" data-wert="330 Ω">
+<path class="d sig" d="M1120 500 L1220 500" />
+<path class="d sig" d="M1280 500 L1433.5 500" />
+<rect class="k" x="1220" y="489" width="60" height="22" />
+<text class="bz" x="1250" y="481" text-anchor="middle">R8 · 330 Ω</text>
+</g>
+<circle class="k" cx="1440" cy="546" r="6.5" />
+<path class="d gnd fein" d="M1446.5 546 L1454 546" />
+<text class="bz" x="1462" y="551">7</text>
+<text class="pn" x="1496" y="551">frei</text>
+<text class="wt" x="1420" y="551" text-anchor="end">nicht verbunden</text>
+<circle class="k" cx="1440" cy="592" r="6.5" />
+<path class="d gnd fein" d="M1446.5 592 L1454 592" />
+<text class="bz" x="1462" y="597">8</text>
+<text class="pn" x="1496" y="597">frei</text>
+<text class="wt" x="1420" y="597" text-anchor="end">nicht verbunden</text>
+<circle class="k" cx="1440" cy="638" r="6.5" />
+<path class="d gnd fein" d="M1446.5 638 L1454 638" />
+<text class="bz" x="1462" y="643">9</text>
+<text class="pn" x="1496" y="643">GND</text>
+<path class="d gnd" d="M1433.5 638 L1360 638 L1360 644" />
+<path class="d gnd" d="M1348 644 L1372 644 M1352 650 L1368 650 M1356 656 L1364 656" />
+<circle class="k" cx="1440" cy="684" r="6.5" />
+<path class="d gnd fein" d="M1446.5 684 L1454 684" />
+<text class="bz" x="1462" y="689">10</text>
+<text class="pn" x="1496" y="689">3V3</text>
+<path class="f v3" d="M1361.7 671 L1405.5 671 L1417.5 684 L1405.5 697 L1361.7 697 Z" />
+<text class="fl" x="1385.6" y="689" text-anchor="middle">3V3</text>
+<path class="d v3" d="M1417.5 684 L1433.5 684" />
+</g>
+<g id="J5-steckerbild">
+<text class="kick" x="1640" y="266">STECKERBILD</text>
+<rect x="1660" y="290" width="150" height="300" rx="8" fill="#FFFFFF" stroke="#1A2430" stroke-width="2.4" />
+<rect x="1654" y="410" width="8" height="60" fill="#FFFFFF" stroke="#1A2430" stroke-width="2" />
+<rect x="1701" y="321" width="18" height="18" rx="2" fill="#C25E0F" />
+<text class="nr" x="1688" y="335" text-anchor="end">1</text>
+<rect x="1751" y="321" width="18" height="18" rx="2" fill="#C25E0F" />
+<text class="nr" x="1782" y="335">2</text>
+<rect x="1701" y="376" width="18" height="18" rx="2" fill="#C25E0F" />
+<text class="nr" x="1688" y="390" text-anchor="end">3</text>
+<rect x="1751" y="376" width="18" height="18" rx="2" fill="#C25E0F" />
+<text class="nr" x="1782" y="390">4</text>
+<rect x="1701" y="431" width="18" height="18" rx="2" fill="#C25E0F" />
+<text class="nr" x="1688" y="445" text-anchor="end">5</text>
+<rect x="1751" y="431" width="18" height="18" rx="2" fill="#C25E0F" />
+<text class="nr" x="1782" y="445">6</text>
+<rect x="1701" y="486" width="18" height="18" rx="2" fill="#C9D5E2" />
+<text class="nr" x="1688" y="500" text-anchor="end">7</text>
+<rect x="1751" y="486" width="18" height="18" rx="2" fill="#C9D5E2" />
+<text class="nr" x="1782" y="500">8</text>
+<rect x="1701" y="541" width="18" height="18" rx="2" fill="#5C6E82" />
+<text class="nr" x="1688" y="555" text-anchor="end">9</text>
+<rect x="1751" y="541" width="18" height="18" rx="2" fill="#6B4FA0" />
+<text class="nr" x="1782" y="555">10</text>
+<path class="pf" d="M1672 316 L1684 322 L1672 328 Z" />
+<text class="txm" x="1735" y="612" text-anchor="middle">Pin 1 mit Dreieck</text>
+<text class="txm" x="1735" y="630" text-anchor="middle">9 GND und 10 3V3 am Ende</text>
+</g>
+<g id="J6-einspeisung">
+<text class="kick" x="1640" y="700">J6 · 5,2 V VON AUSSEN</text>
+<g id="J6" class="bt" data-typ="Klemme" data-wert="2-polig: 1 5V_EXT vom Wandler U14, 2 GND">
+</g>
+<circle class="k" cx="1582" cy="782" r="6.5" />
+<text class="bz" x="1568" y="787" text-anchor="end">1</text>
+<g id="D1" class="bt" data-typ="Diode" data-wert="1N5817">
+<path class="d v5" d="M1588.5 782 L1624.25 782" />
+<path class="d v5" d="M1646.25 782 L1682 782" />
+<path class="k" d="M1624.25 771 L1624.25 793 L1646.25 782 Z" />
+<path class="d pl" d="M1646.25 771 L1646.25 793" />
+<text class="bz" x="1635.25" y="763" text-anchor="middle">D1 · 1N5817</text>
+</g>
+<g id="JP4" class="bt" data-typ="Steckbrücke" data-wert="2-polige Stiftleiste mit Jumper">
+<path class="d v5" d="M1682 782 L1712 782" />
+<path class="d v5" d="M1742 782 L1772 782" />
+<circle class="k" cx="1717.0" cy="782" r="4.5" /><circle class="k" cx="1737.0" cy="782" r="4.5" />
+<rect x="1709.0" y="766" width="36" height="9" rx="3" fill="#C25E0F" />
+<text class="bz" x="1727" y="808" text-anchor="middle">JP4</text>
+</g>
+<path class="d v5" d="M1772 782 L1788 782" />
+<path class="f v5" d="M1788 782 L1800 769 L1835.2 769 L1835.2 795 L1800 795 Z" />
+<text class="fl" x="1815.6" y="787" text-anchor="middle">5V</text>
+<text class="nr" x="1590" y="808">5V_EXT</text>
+<text class="nr" x="1668" y="808">5V_D1</text>
+<circle class="k" cx="1582" cy="838" r="6.5" />
+<text class="bz" x="1568" y="843" text-anchor="end">2</text>
+<path class="d gnd" d="M1588.5 838 L1634 838 L1634 844" />
+<path class="d gnd" d="M1622 844 L1646 844 M1626 850 L1642 850 M1630 856 L1638 856" />
+<text class="pn" x="1660" y="843">GND</text>
+</g>
+<text class="txm" x="1702" y="888" text-anchor="middle">D1 sperrt in Richtung J6</text>
+<text class="txm" x="1702" y="906" text-anchor="middle">USB nur bei gezogener JP4</text>
+<text class="txm" x="1702" y="924" text-anchor="middle">BAT-Pads bleiben frei</text>
+<g id="unveraendert">
+<text class="kick" x="1000" y="790">UNVERÄNDERT</text>
+<text class="txm" x="1000" y="816">J3 GND-Klemme · J4 Messleiste · TP1 Messöse · H1 bis H4</text>
+<text class="txm" x="1000" y="836">R1, R2, LED1, S1 wie V0.1 · Verbindung XIAO zu CAN-Modul wie V0.1</text>
+<text class="txm" x="1000" y="870">330 Ω: Kurzschluss an J5 begrenzt auf etwa 10 mA</text>
+<text class="txm" x="1000" y="890">I2C mit 4,7 kΩ: LOW etwa 0,2 V</text>
+</g>
+</g>
+<rect class="karte" x="48" y="956" width="1100" height="304" rx="18" />
+<g id="pintabelle">
+<text class="h2" x="76" y="990">PINS DES XIAO IN V0.2</text>
+<text class="th" x="76" y="1018">Pin</text>
+<text class="th" x="146" y="1018">GPIO</text>
+<text class="th" x="246" y="1018">ADC</text>
+<text class="th" x="316" y="1018">PWM</text>
+<text class="th" x="386" y="1018">Belegung</text>
+<text class="th" x="760" y="1018">Hinweis</text>
+<path class="d gnd fein" d="M76 1027 L1120 1027" />
+<text class="td" x="76" y="1048">D0</text>
+<text class="td" x="146" y="1048">1</text>
+<text class="td" x="246" y="1048">A0</text>
+<text class="td" x="316" y="1048">ja</text>
+<text class="td" x="386" y="1048">LED1 über JP2 · J5 Pin 1</text>
+<text class="td" x="760" y="1048" />
+<text class="td" x="76" y="1068">D1</text>
+<text class="td" x="146" y="1068">2</text>
+<text class="td" x="246" y="1068">A1</text>
+<text class="td" x="316" y="1068">ja</text>
+<text class="td" x="386" y="1068">S1 über JP3 · J5 Pin 2</text>
+<text class="td" x="760" y="1068" />
+<text class="td" x="76" y="1088">D2</text>
+<text class="td" x="146" y="1088">3</text>
+<text class="td" x="246" y="1088">A2</text>
+<text class="td" x="316" y="1088">ja</text>
+<text class="td" x="386" y="1088">INT vom CAN-Modul</text>
+<text class="td" x="760" y="1088">fest</text>
+<text class="td" x="76" y="1108">D3</text>
+<text class="td" x="146" y="1108">4</text>
+<text class="td" x="246" y="1108">A3</text>
+<text class="td" x="316" y="1108">ja</text>
+<text class="td" x="386" y="1108">nCS zum CAN-Modul</text>
+<text class="td" x="760" y="1108">fest</text>
+<text class="td" x="76" y="1128">D4</text>
+<text class="td" x="146" y="1128">5</text>
+<text class="td" x="246" y="1128">A4</text>
+<text class="td" x="316" y="1128">ja</text>
+<text class="td" x="386" y="1128">J5 Pin 3 · SDA</text>
+<text class="td" x="760" y="1128" />
+<text class="td" x="76" y="1148">D5</text>
+<text class="td" x="146" y="1148">6</text>
+<text class="td" x="246" y="1148">A5</text>
+<text class="td" x="316" y="1148">ja</text>
+<text class="td" x="386" y="1148">J5 Pin 4 · SCL</text>
+<text class="td" x="760" y="1148" />
+<text class="td" x="76" y="1168">D6</text>
+<text class="td" x="146" y="1168">43</text>
+<text class="td" x="246" y="1168">–</text>
+<text class="td" x="316" y="1168">ja</text>
+<text class="td" x="386" y="1168">J5 Pin 5 · TX</text>
+<text class="td" x="760" y="1168">sendet beim Booten</text>
+<text class="td" x="76" y="1188">D7</text>
+<text class="td" x="146" y="1188">44</text>
+<text class="td" x="246" y="1188">–</text>
+<text class="td" x="316" y="1188">ja</text>
+<text class="td" x="386" y="1188">J5 Pin 6 · RX</text>
+<text class="td" x="760" y="1188" />
+<text class="td" x="76" y="1208">D8</text>
+<text class="td" x="146" y="1208">7</text>
+<text class="td" x="246" y="1208">A8</text>
+<text class="td" x="316" y="1208">ja</text>
+<text class="td" x="386" y="1208">SCK</text>
+<text class="td" x="760" y="1208">fest</text>
+<text class="td" x="76" y="1228">D9</text>
+<text class="td" x="146" y="1228">8</text>
+<text class="td" x="246" y="1228">A9</text>
+<text class="td" x="316" y="1228">ja</text>
+<text class="td" x="386" y="1228">MISO</text>
+<text class="td" x="760" y="1228">fest</text>
+<text class="td" x="76" y="1248">D10</text>
+<text class="td" x="146" y="1248">9</text>
+<text class="td" x="246" y="1248">A10</text>
+<text class="td" x="316" y="1248">ja</text>
+<text class="td" x="386" y="1248">MOSI</text>
+<text class="td" x="760" y="1248">fest</text>
+</g>
+<rect class="karte" x="1164" y="956" width="708" height="304" rx="18" />
+<g id="aenderungen">
+<text class="h2" x="1192" y="990">ÄNDERUNGEN GEGENÜBER V0.1</text>
+<rect class="marke" x="1192" y="1010" width="7" height="7" />
+<text class="tx" x="1210" y="1020">J5: 1×6-Buchse wird Wannenstecker 2×5.</text>
+<rect class="marke" x="1192" y="1031" width="7" height="7" />
+<text class="tx" x="1210" y="1041">J5: 1 D0, 2 D1, 3 D4, 4 D5, 5 D6, 6 D7, 7 und 8 frei, 9 GND, 10 3V3.</text>
+<rect class="marke" x="1192" y="1052" width="7" height="7" />
+<text class="tx" x="1210" y="1062">R3 bis R8: 330 Ω in jeder Signalleitung von J5.</text>
+<rect class="marke" x="1192" y="1073" width="7" height="7" />
+<text class="tx" x="1210" y="1083">JP2 zwischen LED1 und D0, JP3 zwischen S1/R2 und D1.</text>
+<rect class="marke" x="1192" y="1094" width="7" height="7" />
+<text class="tx" x="1210" y="1104">J6, D1 (1N5817) und JP4: 5,2 V vom Wandler an das 5V-Netz.</text>
+<rect class="marke" x="1192" y="1115" width="7" height="7" />
+<text class="tx" x="1210" y="1125">USB nur bei gezogener JP4. BAT-Pads bleiben frei.</text>
+<rect class="marke" x="1192" y="1136" width="7" height="7" />
+<text class="tx" x="1210" y="1146">PWM: LEDC mit 8 Kanälen an jedem Ausgangspin.</text>
+<rect class="marke" x="1192" y="1157" width="7" height="7" />
+<text class="tx" x="1210" y="1167">Zählen: Impulszähler (PCNT) an jedem Eingangspin.</text>
+<rect class="marke" x="1192" y="1178" width="7" height="7" />
+<text class="tx" x="1210" y="1188">Analog frei an D0, D1, D4 und D5 (ADC1, geht mit WLAN).</text>
+<rect class="marke" x="1192" y="1199" width="7" height="7" />
+<text class="tx" x="1210" y="1209">D6 nur als Eingang oder nach dem Booten schalten.</text>
+</g>
+<rect class="karte" x="48" y="1276" width="1824" height="150" rx="18" />
+<g id="befestigung">
+<text class="h2" x="76" y="1310">BEFESTIGUNG</text>
+<circle class="k gnd" cx="94" cy="1352" r="12" />
+<circle class="k gnd" cx="134" cy="1352" r="12" />
+<circle class="k gnd" cx="174" cy="1352" r="12" />
+<circle class="k gnd" cx="214" cy="1352" r="12" />
+<text class="bz" x="154" y="1392" text-anchor="middle">H1 bis H4</text>
+<text class="nr" x="154" y="1408" text-anchor="middle">M3 · Füße</text>
+<circle class="k gnd" cx="330" cy="1352" r="12" />
+<text class="bz" x="330" y="1392" text-anchor="middle">Modul-H1</text>
+<text class="nr" x="330" y="1408" text-anchor="middle">bleibt frei</text>
+<circle class="k gnd" cx="470" cy="1352" r="12" />
+<text class="bz" x="470" y="1392" text-anchor="middle">Modul-H2</text>
+<text class="nr" x="470" y="1408" text-anchor="middle">Hülse optional</text>
+<rect class="marke" x="600" y="1296" width="7" height="7" />
+<text class="tx" x="618" y="1306">Modul-H2: Abstandshülse optional (F5): Hülse DI 10MM, Unterlegscheibe M3 1,0 mm, Ø 7 mm, zwischen Hülse und Platine.</text>
+<rect class="marke" x="600" y="1317" width="7" height="7" />
+<text class="tx" x="618" y="1327">Sperrfläche um Modul-H2 mit 3,50 mm Radius auf beiden Lagen, passend zur Scheibe Ø 7 mm.</text>
+<rect class="marke" x="600" y="1338" width="7" height="7" />
+<text class="tx" x="618" y="1348">Gemessen ab Lochmitte: unten GND-Fläche ab 3,50 mm, nächste Bahn 5,6 mm; oben nächstes Kupfer 7,0 mm (Pad J4/6).</text>
+<rect class="marke" x="600" y="1359" width="7" height="7" />
+<text class="tx" x="618" y="1369">Modul-H1 bleibt frei: kein Platz für Hülse und Scheibe, Kupfer liegt dort ab 1,90 mm (Anforderungen F5).</text>
+<rect class="marke" x="600" y="1380" width="7" height="7" />
+<text class="tx" x="618" y="1390">H1 bis H4: Füße M3, Freiraum 2,89 mm auf beiden Lagen, unten beginnt dort die GND-Fläche.</text>
+<rect class="marke" x="600" y="1401" width="7" height="7" />
+<text class="tx" x="618" y="1411">Offen: Unterlegscheibe mit belegter Dicke 1,0 mm (Bezug), Höhe der Modul-Stiftleiste (D6).</text>
+</g>
+<g id="fuss">
+<text class="txm" x="64" y="1446">Funktionsschaltbild · keine Pinlage · verbindlich: KiCad-Schaltplan V0.2 in knoten/</text>
+<text class="txm" x="1856" y="1446" text-anchor="end">21.11.2026 · 1920 × 1460 · SVG</text>
+</g>
+<g id="leitungsverzeichnis" transform="translate(0 1460)"><rect width="1920" height="3026" fill="white" /><text x="78" y="50" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#087379">KNOTENPLATINE V0.2   /   KABELBAUM</text><text x="78" y="104" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:42px;font-weight:700;fill:#19334A">Leitungsverzeichnis</text><text x="78" y="145" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:21px;font-weight:400;fill:#19334A">Farbwahl für den Eigenbau · Linienfarben im Schaltbild zeigen die Netze · beide Aderenden gleich beschriften</text><text x="78" y="185" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J5 ist rollenabhängig. Die Tabellen zeigen die Flachbandkabel zur BMS-Platine, zum Sensor und zum Aktor. Das Dashboard hat keine Platine an J5.</text><text x="78" y="213" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J3/1 und J3/2 sind GND. Projektwahl: an Zwischenknoten Eingang über J3/1, Ausgang über J3/2. CAN_H und CAN_L liegen am Modul-K3.</text><text x="78" y="241" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J4 ist eine Messleiste: 1 GND · 2 SCK · 3 MOSI · 4 MISO · 5 nCS · 6 INT. J1/J2, J4 und TP1 gehören zur Platine.</text><rect x="64" y="283" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="313" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">Knotenversorgung über X15</text><text x="78" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="370" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="395" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="395" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="395" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="395" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/1 (U14 OUT)</text><text x="1090" y="395" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-BMS/1 · Kabelbaum</text><text x="1480" y="395" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 5V_EXT</text><text x="78" y="432" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="432" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="432" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="432" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-BMS/1 · Knotenseite</text><text x="1090" y="432" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J6/1</text><text x="1480" y="432" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 5V_EXT</text><rect x="64" y="444" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="469" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="469" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="469" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="469" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/2 (0V_P)</text><text x="1090" y="469" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-BMS/2 · Kabelbaum</text><text x="1480" y="469" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 0V_P</text><text x="78" y="506" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="506" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="506" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="506" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-BMS/2 · Knotenseite</text><text x="1090" y="506" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J6/2</text><text x="1480" y="506" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 0V_P</text><rect x="64" y="518" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="543" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="543" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="543" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="543" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/3 (U14 OUT)</text><text x="1090" y="543" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-SEN/1 · Kabelbaum</text><text x="1480" y="543" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 5V_EXT</text><text x="78" y="580" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="580" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="580" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="580" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-SEN/1 · Knotenseite</text><text x="1090" y="580" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J6/1</text><text x="1480" y="580" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 5V_EXT</text><rect x="64" y="592" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="617" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="617" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="617" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="617" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/4 (0V_P)</text><text x="1090" y="617" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-SEN/2 · Kabelbaum</text><text x="1480" y="617" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 0V_P</text><text x="78" y="654" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="654" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="654" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="654" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-SEN/2 · Knotenseite</text><text x="1090" y="654" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J6/2</text><text x="1480" y="654" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 0V_P</text><rect x="64" y="666" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="691" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="691" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="691" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="691" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/5 (U14 OUT)</text><text x="1090" y="691" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-AKT/1 · Kabelbaum</text><text x="1480" y="691" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 5V_EXT</text><text x="78" y="728" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="728" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="728" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="728" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-AKT/1 · Knotenseite</text><text x="1090" y="728" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J6/1</text><text x="1480" y="728" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 5V_EXT</text><rect x="64" y="740" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="765" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="765" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="765" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="765" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/6 (0V_P)</text><text x="1090" y="765" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-AKT/2 · Kabelbaum</text><text x="1480" y="765" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 0V_P</text><text x="78" y="802" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="802" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="802" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="802" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-AKT/2 · Knotenseite</text><text x="1090" y="802" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J6/2</text><text x="1480" y="802" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 0V_P</text><rect x="64" y="814" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="839" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="839" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="839" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="839" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/7 (U14 OUT)</text><text x="1090" y="839" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-DASH/1 · Kabelbaum</text><text x="1480" y="839" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">DASH · 5V_EXT</text><text x="78" y="876" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Soll 5,2 V</text><text x="380" y="876" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rot/Weiß</text><text x="585" y="876" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="876" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-DASH/1 · Knotenseite</text><text x="1090" y="876" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">DASH J6/1</text><text x="1480" y="876" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">DASH · 5V_EXT</text><rect x="64" y="888" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="913" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="913" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="913" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="913" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS-Platine J13/8 (0V_P)</text><text x="1090" y="913" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-DASH/2 · Kabelbaum</text><text x="1480" y="913" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">DASH · 0V_P</text><text x="78" y="950" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückleiter</text><text x="380" y="950" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="950" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,75 mm²</text><text x="730" y="950" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X15-DASH/2 · Knotenseite</text><text x="1090" y="950" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">DASH J6/2</text><text x="1480" y="950" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">DASH · 0V_P</text><rect x="64" y="985" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="1015" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">BMS · Flachband J5 ↔ X11</text><text x="78" y="1060" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="1060" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="1060" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="1060" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="1060" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="1060" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="1072" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1097" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · I²C</text><text x="380" y="1097" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau, Rand rot</text><text x="585" y="1097" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="1097" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/1</text><text x="1090" y="1097" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/1</text><text x="1480" y="1097" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · SDA</text><text x="78" y="1134" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · I²C-Takt</text><text x="380" y="1134" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="1134" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="1134" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/2</text><text x="1090" y="1134" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/2</text><text x="1480" y="1134" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · SCL</text><rect x="64" y="1146" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1171" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Serielle Daten</text><text x="380" y="1171" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="1171" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="1171" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/3</text><text x="1090" y="1171" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/3</text><text x="1480" y="1171" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · TX</text><text x="78" y="1208" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Serielle Daten</text><text x="380" y="1208" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="1208" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="1208" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/4</text><text x="1090" y="1208" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/4</text><text x="1480" y="1208" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · RX</text><rect x="64" y="1220" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1245" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Bezug</text><text x="380" y="1245" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="1245" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="1245" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/9</text><text x="1090" y="1245" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/9</text><text x="1480" y="1245" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 0V_P</text><text x="78" y="1282" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung</text><text x="380" y="1282" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="1282" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="1282" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/10</text><text x="1090" y="1282" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/10</text><text x="1480" y="1282" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · 3V3</text><rect x="64" y="1294" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1319" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="1319" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="1319" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="1319" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/5</text><text x="1090" y="1319" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/5</text><text x="1480" y="1319" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · NC5</text><text x="78" y="1356" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="1356" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="1356" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="1356" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/6</text><text x="1090" y="1356" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/6</text><text x="1480" y="1356" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · NC6</text><rect x="64" y="1368" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1393" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="1393" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="1393" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="1393" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/7</text><text x="1090" y="1393" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/7</text><text x="1480" y="1393" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · NC7</text><text x="78" y="1430" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="1430" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="1430" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="1430" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J5/8</text><text x="1090" y="1430" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X11/8</text><text x="1480" y="1430" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS · NC8</text><rect x="64" y="1465" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="1495" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">CAN-Bus · drei Abschnitte</text><text x="78" y="1540" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="1540" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="1540" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="1540" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="1540" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="1540" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="1552" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1577" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · verdrilltes Paar</text><text x="380" y="1577" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Weiß</text><text x="585" y="1577" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,5 mm²</text><text x="730" y="1577" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS K3 CANH</text><text x="1090" y="1577" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN K3 CANH</text><text x="1480" y="1577" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS–SEN · CAN_H</text><text x="78" y="1614" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · verdrilltes Paar</text><text x="380" y="1614" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Blau</text><text x="585" y="1614" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,5 mm²</text><text x="730" y="1614" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS K3 CANL</text><text x="1090" y="1614" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN K3 CANL</text><text x="1480" y="1614" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS–SEN · CAN_L</text><rect x="64" y="1626" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1651" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Datenbezug</text><text x="380" y="1651" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1651" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,5 mm²</text><text x="730" y="1651" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">BMS J3/2</text><text x="1090" y="1651" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J3/1</text><text x="1480" y="1651" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">BMS–SEN · CAN_GND</text><text x="78" y="1688" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · verdrilltes Paar</text><text x="380" y="1688" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Weiß</text><text x="585" y="1688" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,5 mm²</text><text x="730" y="1688" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN K3 CANH</text><text x="1090" y="1688" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT K3 CANH</text><text x="1480" y="1688" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN–AKT · CAN_H</text><rect x="64" y="1700" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1725" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · verdrilltes Paar</text><text x="380" y="1725" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Blau</text><text x="585" y="1725" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,5 mm²</text><text x="730" y="1725" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN K3 CANL</text><text x="1090" y="1725" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT K3 CANL</text><text x="1480" y="1725" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN–AKT · CAN_L</text><text x="78" y="1762" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Datenbezug</text><text x="380" y="1762" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1762" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,5 mm²</text><text x="730" y="1762" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J3/2</text><text x="1090" y="1762" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J3/1</text><text x="1480" y="1762" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN–AKT · CAN_GND</text><rect x="64" y="1774" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1799" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · verdrilltes Paar</text><text x="380" y="1799" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Weiß</text><text x="585" y="1799" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,5 mm²</text><text x="730" y="1799" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT K3 CANH</text><text x="1090" y="1799" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">DASH K3 CANH</text><text x="1480" y="1799" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT–DASH · CAN_H</text><text x="78" y="1836" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · verdrilltes Paar</text><text x="380" y="1836" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Blau</text><text x="585" y="1836" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,5 mm²</text><text x="730" y="1836" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT K3 CANL</text><text x="1090" y="1836" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">DASH K3 CANL</text><text x="1480" y="1836" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT–DASH · CAN_L</text><rect x="64" y="1848" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1873" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Datenbezug</text><text x="380" y="1873" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1873" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,5 mm²</text><text x="730" y="1873" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J3/2</text><text x="1090" y="1873" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">DASH J3/1</text><text x="1480" y="1873" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT–DASH · CAN_GND</text><rect x="64" y="1908" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="1938" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">SEN · Flachband J5 ↔ X41</text><text x="78" y="1983" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="1983" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="1983" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="1983" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="1983" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="1983" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="1995" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2020" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Steuerung</text><text x="380" y="2020" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau, Rand rot</text><text x="585" y="2020" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2020" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/1</text><text x="1090" y="2020" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/1</text><text x="1480" y="2020" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · TRIG</text><text x="78" y="2057" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal</text><text x="380" y="2057" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2057" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2057" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/2</text><text x="1090" y="2057" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/2</text><text x="1480" y="2057" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · ECHO</text><rect x="64" y="2069" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2094" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · I²C</text><text x="380" y="2094" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2094" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2094" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/3</text><text x="1090" y="2094" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/3</text><text x="1480" y="2094" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · SDA</text><text x="78" y="2131" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · I²C</text><text x="380" y="2131" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2131" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2131" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/4</text><text x="1090" y="2131" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/4</text><text x="1480" y="2131" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · SCL</text><rect x="64" y="2143" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2168" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal</text><text x="380" y="2168" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2168" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2168" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/5</text><text x="1090" y="2168" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/5</text><text x="1480" y="2168" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · DUNKEL</text><text x="78" y="2205" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal</text><text x="380" y="2205" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2205" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2205" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/6</text><text x="1090" y="2205" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/6</text><text x="1480" y="2205" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · IMPULS</text><rect x="64" y="2217" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2242" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Bezug</text><text x="380" y="2242" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2242" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2242" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/9</text><text x="1090" y="2242" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/9</text><text x="1480" y="2242" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 0V_P</text><text x="78" y="2279" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung</text><text x="380" y="2279" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2279" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2279" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/10</text><text x="1090" y="2279" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/10</text><text x="1480" y="2279" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 3V3</text><rect x="64" y="2291" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2316" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="2316" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2316" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2316" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/7</text><text x="1090" y="2316" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/7</text><text x="1480" y="2316" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · NC7</text><text x="78" y="2353" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="2353" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2353" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2353" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/8</text><text x="1090" y="2353" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/8</text><text x="1480" y="2353" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · NC8</text><rect x="64" y="2388" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="2418" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">AKT · Flachband J5 ↔ X21</text><text x="78" y="2463" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="2463" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="2463" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="2463" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="2463" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="2463" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="2475" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2500" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Steuerung · PWM</text><text x="380" y="2500" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2500" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2500" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/3</text><text x="1090" y="2500" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/3</text><text x="1480" y="2500" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · RECHTS</text><text x="78" y="2537" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Steuerung · PWM</text><text x="380" y="2537" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2537" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2537" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/4</text><text x="1090" y="2537" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/4</text><text x="1480" y="2537" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · LINKS</text><rect x="64" y="2549" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2574" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rückmeldung</text><text x="380" y="2574" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2574" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2574" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/5</text><text x="1090" y="2574" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/5</text><text x="1480" y="2574" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · RÜCK</text><text x="78" y="2611" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Steuerung</text><text x="380" y="2611" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2611" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2611" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/6</text><text x="1090" y="2611" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/6</text><text x="1480" y="2611" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · RELAIS</text><rect x="64" y="2623" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2648" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Bezug · auf AKT über F22</text><text x="380" y="2648" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2648" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2648" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/9</text><text x="1090" y="2648" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/9</text><text x="1480" y="2648" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 0V_P</text><text x="78" y="2685" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung</text><text x="380" y="2685" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2685" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2685" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/10</text><text x="1090" y="2685" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/10</text><text x="1480" y="2685" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · 3V3</text><rect x="64" y="2697" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2722" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="2722" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau, Rand rot</text><text x="585" y="2722" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2722" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/1</text><text x="1090" y="2722" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/1</text><text x="1480" y="2722" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · NC1</text><text x="78" y="2759" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="2759" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2759" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2759" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/2</text><text x="1090" y="2759" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/2</text><text x="1480" y="2759" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · NC2</text><rect x="64" y="2771" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="2796" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="2796" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2796" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2796" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/7</text><text x="1090" y="2796" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/7</text><text x="1480" y="2796" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · NC7</text><text x="78" y="2833" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="2833" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="2833" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="2833" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">AKT J5/8</text><text x="1090" y="2833" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X21/8</text><text x="1480" y="2833" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">AKT · NC8</text><text x="78" y="2882" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Farben sind Projektfestlegungen. CAN Weiß/Blau folgt dem Kabelbeispiel Beckhoff ZB5200. Grün-Gelb bleibt dem Schutzleiter vorbehalten.</text><text x="78" y="2908" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">¹ Bei Herstelleradern gilt die tatsächliche Belegung.</text><text x="78" y="2934" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Flachband: graue Adern, roter Rand an Pin 1 als Projektwahl. NC = unbeschaltet. Quellen und Geltungsbereich stehen in links.md.</text><text x="78" y="2960" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Querschnitt: Lastpfad 1,5 mm² (mindestens 1,0 für 10 A), Kabelbaum 5 V 0,75 mm² (Kontakte X15), CAN 0,5 mm² (Aderendhülsen Modul-K3).</text><text x="78" y="2986" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Flachband 0,08 mm² am vorhandenen Kabel prüfen. 0,25 mm² für Signale ist ein Vorschlag. Hersteller = Originalader, Querschnitt laut Lieferung.</text></g></svg>

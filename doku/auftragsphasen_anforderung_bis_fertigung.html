@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auftragsphasen Knotenplatine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070D15;--panel:#0B131E;--row:#111C2B;--box:#0E1826;--line:#1D2C40;--line2:#2A3D55;
+  --text:#E6EEF5;--muted:#8FA3B8;--dim:#5C6E82;
+  --ok:#00FF66;--wt:#FF8A3D;--nx:#00E5FF;--op:#8FA3B8;--warn:#FFD23F;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--head:Oswald,'Arial Narrow',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:12.5px;line-height:1.55}
+.amr{max-width:960px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;overflow-wrap:anywhere}
+.k{font-family:var(--head);text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--muted)}
+.h{font-family:var(--head);font-weight:500;font-size:15px;letter-spacing:.02em}
+.m{color:var(--muted)}
+.g{margin-top:20px;margin-bottom:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ok{color:var(--ok)}.wt{color:var(--wt)}.nx{color:var(--nx)}.op{color:var(--op)}
+
+/* Kopf */
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+button,.btn{font-family:var(--head);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);background:var(--box);border:1px solid var(--line2);border-radius:999px;padding:4px 10px;cursor:pointer}
+button:hover,.btn:hover{color:var(--text);border-color:var(--muted)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--nx);outline-offset:2px}
+.stand{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.save{font-size:11px;color:var(--dim)}
+.save.on{color:var(--ok)}
+.save.err{color:var(--warn)}
+
+/* Fortschritt */
+.bar{display:flex;gap:3px;margin-top:12px}
+.bar span{flex:1;height:8px;border-radius:3px;background:var(--line)}
+.bar .s-fertig{background:var(--ok)}.bar .s-wartet{background:var(--wt)}.bar .s-naechster{background:var(--nx)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.p{font-family:var(--head);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+
+/* Auftragsschleife */
+.lp{display:flex;align-items:stretch;gap:6px;margin-top:8px}
+.b{flex:1;min-width:0;background:var(--box);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.a{align-self:center;color:var(--dim);font-size:16px}
+@media (max-width:640px){.lp{flex-direction:column}.a{transform:rotate(90deg);align-self:center}}
+
+/* Phasen */
+details.row{background:var(--row);border:1px solid var(--line);border-radius:10px;margin-top:6px}
+details.row.s-naechster{border-color:var(--nx)}
+details.row.s-wartet{border-color:#5a3a22}
+summary{list-style:none;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 12px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.n{font-family:var(--head);font-size:20px;font-weight:500;line-height:1.2}
+.cnt{font-size:11px;color:var(--dim);margin-top:2px}
+.cnt .full{color:var(--ok)}
+.chev{display:inline-block;transition:transform .15s;color:var(--dim);margin-left:6px}
+details[open] .chev{transform:rotate(90deg)}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+select.p{appearance:none;-webkit-appearance:none;background:var(--box);cursor:pointer;text-align:center}
+select.p option{background:var(--panel);color:var(--text)}
+select.s-fertig{color:var(--ok)}select.s-wartet{color:var(--wt)}select.s-naechster{color:var(--nx)}select.s-offen{color:var(--op)}
+
+.body{border-top:1px solid var(--line);padding:10px 12px 12px 60px}
+@media (max-width:640px){summary{grid-template-columns:28px minmax(0,1fr)}.right{grid-column:1 / -1;flex-direction:row;justify-content:flex-start;padding-left:40px}.body{padding-left:12px}}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{margin:2px 0}
+ul.check label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;padding:3px 4px;border-radius:6px}
+ul.check label:hover{background:var(--box)}
+ul.check input{accent-color:var(--ok);margin-top:3px;flex:none;width:14px;height:14px}
+ul.check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--dim)}
+.hint{margin-top:8px;padding:6px 10px;border-left:2px solid var(--warn);color:var(--text);background:rgba(255,210,63,.06);border-radius:0 6px 6px 0}
+.fields{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 12px;margin-top:10px;align-items:start}
+@media (max-width:640px){.fields{grid-template-columns:1fr}}
+input[type=date],textarea{width:100%;font-family:var(--mono);font-size:12px;color:var(--text);background:var(--box);border:1px solid var(--line2);border-radius:6px;padding:5px 8px}
+textarea{min-height:52px;resize:vertical}
+.sha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;padding:6px 8px;background:var(--box);border:1px solid var(--line);border-radius:6px}
+.sha code{font-size:11px;color:var(--nx)}
+.foot{margin-top:18px;color:var(--dim);font-size:11px}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<h1 class="sr-only">Auftragsphasen der Knotenplatine von der Anforderung bis zur Fertigung</h1>
+<main class="amr">
+  <div class="top">
+    <span class="k">CAN-Lernprüfstand · Knotenplatine · Auftragsphasen</span>
+    <span class="tools">
+      <button type="button" id="alleAuf">Alle aufklappen</button>
+      <button type="button" id="export">Sichern als Datei</button>
+      <label class="btn" for="importDatei">Laden aus Datei</label><input type="file" id="importDatei" accept="application/json,.json">
+      <button type="button" id="reset">Zurücksetzen</button>
+    </span>
+  </div>
+
+  <div class="stand">
+    <span class="h" id="fortschritt">–</span>
+    <span class="save" id="save" role="status" aria-live="polite"></span>
+  </div>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="legend">
+    <span class="p ok">freigegeben</span><span class="p wt">wartet auf Freigabe</span><span class="p nx">nächster Schritt</span><span class="p op">offen</span>
+  </div>
+
+  <div class="k g">So läuft jeder Auftrag</div>
+  <div class="lp">
+    <div class="b"><div class="k">Chat</div><div class="h">Auftrag</div><div class="m">schreiben</div></div>
+    <div class="a" aria-hidden="true">›</div>
+    <div class="b"><div class="k">Claude Code</div><div class="h">Erzeugen</div><div class="m">per Skript</div></div>
+    <div class="a" aria-hidden="true">›</div>
+    <div class="b"><div class="k">Claude Code</div><div class="h">Selbstprüfung</div><div class="m">Bericht, dann Halt</div></div>
+    <div class="a" aria-hidden="true">›</div>
+    <div class="b"><div class="k">Chat</div><div class="h">Gegenlesen</div><div class="m">Bericht und Dateien</div></div>
+    <div class="a" aria-hidden="true">›</div>
+    <div class="b" style="border-color:var(--nx)"><div class="k">Nutzer</div><div class="h">Freigabe</div><div class="m">oder Korrektur</div></div>
+  </div>
+
+  <div id="phasen"></div>
+
+  <p class="foot">Der Stand wird bei jeder Änderung im Browser gespeichert (localStorage, nur in diesem Browser auf diesem Rechner) und ist nach dem Schließen wieder da. „Sichern als Datei“ legt eine JSON-Kopie ab, „Laden aus Datei“ stellt sie wieder her. „Zurücksetzen“ stellt den Stand vom 15.11.2026 wieder her. Verbindlich bleiben <code>kicad/reports/ABNAHME.md</code> und das Anforderungsdokument.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var SCHLUESSEL = "can-lernpruefstand-auftragsphasen-v1";
+  var SHA = "a9c815d8a266a5072868417bd69bfd35d07a55da6d63195682c3b2b2d5ae39ff";
+  var STATUS = {
+    fertig:    "freigegeben",
+    wartet:    "wartet auf Freigabe",
+    naechster: "nächster Schritt",
+    offen:     "offen"
+  };
+
+  /* Ausgangsstand 15.11.2026. Punkte: [id, Text, erledigt] */
+  var PHASEN = [
+    { gruppe: "Spezifikation" },
+    { id: "p00", nr: "00", titel: "Anforderungen", fertigText: "festgelegt", status: "fertig",
+      text: "Schaltbild und Hardware-Bericht werden zur Spezifikation. Festlegungen A1–A4, V1, V2, F1–F8.",
+      nachweis: "Nachweis: verbindliche Verbindungstabelle, jede Angabe gekennzeichnet.",
+      punkte: [["a", "Tabelle „Verbindungen je Knoten“ verbindlich", true],
+               ["b", "Festlegungen A1–A4, V1, V2, F1–F8", true],
+               ["c", "Leiterplatte FR4, 1,6 mm, 1 oz festgelegt (14.11.2026)", true]] },
+
+    { gruppe: "Entwurf in fünf Stufen · je eine Auftragsschleife" },
+    { id: "p01", nr: "01", titel: "Belege, Bauteilliste, Bibliothek", status: "fertig",
+      text: "S1–S6 aus Herstellerunterlagen, Footprints J1 und J2.",
+      nachweis: "Nachweis: 317 Prüfungen ohne Abweichung, Auflegeprobe 1:1 passt.",
+      punkte: [["a", "Belege S1–S6 aus Herstellerunterlagen", true],
+               ["b", "Footprints J1 (XIAO) und J2 (CAN-Modul)", true],
+               ["c", "Auflegeprobe J1/J2 1:1 bestanden (D5, 14.11.2026)", true]] },
+    { id: "p02", nr: "02", titel: "Schaltplan", status: "fertig",
+      text: "Erzeugt per Skript, Netzliste gegen die Sollwerte.",
+      nachweis: "Nachweis: ERC 0 Meldungen.",
+      punkte: [["a", "ERC 0 Meldungen, nichts ausgeblendet (A1)", true],
+               ["b", "Netzliste gegen die Verbindungstabelle, 0 Abweichungen (A3)", true]] },
+    { id: "p03", nr: "03", titel: "Platzierung", status: "fertig",
+      text: "43,11 × 70,40 mm, Ausdruck 1:1.",
+      nachweis: "Nachweis: DRC und Platzierungsprüfung.",
+      punkte: [["a", "Platinenmaß 43,11 × 70,40 mm", true],
+               ["b", "DRC und Platzierungsprüfung", true],
+               ["c", "Ausdruck 1:1 mit 50-mm-Linie", true]] },
+    { id: "p04", nr: "04", titel: "Routing", status: "fertig",
+      text: "Freerouting per Skript, GND-Fläche unten.",
+      nachweis: "Nachweis: DRC 0 Verstöße, 0 unverbunden.",
+      punkte: [["a", "SES-Bezugsstand aus Lauf 2", true],
+               ["b", "GND-Fläche auf B.Cu", true],
+               ["c", "DRC 0 Verstöße, 0 unverbunden, Regeln nicht gelockert (A2)", true]] },
+    { id: "p05", nr: "05", titel: "Fertigungsdaten", status: "wartet",
+      text: "Gerber, Bohrdaten, ZIP mit SHA-256, Bestellunterlagen.",
+      nachweis: "Nachweis: Neuaufbau ergibt denselben Stand, Netzliste aus dem Kupfer zurückgewonnen.",
+      punkte: [["a", "Neuaufbau im leeren Ordner: 37 Dateien gleich", true],
+               ["b", "Gerber (7 Lagen) und Excellon (PTH, NPTH) als ZIP mit SHA-256", true],
+               ["c", "ZIP zurückgelesen: 59 Bohrungen, Umriss, Kupfer, Maske, 0 Abweichungen", true],
+               ["d", "Unabhängige Gegenprüfung mit gerbonara und shapely (14.11.2026)", true],
+               ["e", "Bestellblatt, Bestellliste, Bestückungsplan 1:1 erzeugt", true],
+               ["f", "Freigabe von Stufe 5 durch den Nutzer", false]] },
+
+    { gruppe: "Freigabe und Bestellung" },
+    { id: "p06", nr: "06", titel: "Passprobe und Sichtprüfung", status: "naechster",
+      text: "Bestückungsplan 1:1 drucken, XIAO und CAN-Modul auflegen, Fertigungsdaten ansehen.",
+      nachweis: "Wer: Nutzer.",
+      hinweis: "Passt etwas nicht, wird nichts freigegeben und nichts bestellt.",
+      punkte: [["a", "CAN_Lernpruefstand_Bestueckungsplan_1zu1.pdf mit „Tatsächliche Größe“ gedruckt", false],
+               ["b", "50-mm-Linie nachgemessen", false],
+               ["c", "XIAO aufgelegt: alle Stifte auf den Pads (A4)", false],
+               ["d", "CAN-Modul aufgelegt: alle Stifte auf den Pads, Spalt zum XIAO sichtbar (A4)", false],
+               ["e", "Steckrichtung beider Teile eindeutig (A5)", false],
+               ["f", "Sichtprüfung der Fertigungsdaten in GerbView oder im JLCPCB-Viewer (Z6)", false]] },
+    { id: "p07", nr: "07", titel: "Fertigungsfreigabe", status: "offen",
+      text: "Claude Code vergleicht die Prüfsumme, trägt die Freigabe ein, Commit mit Tag.",
+      nachweis: "Wer: Auftrag an Claude Code (Text in der Anleitung Fertigung-Bestellung.md).",
+      sha: true,
+      punkte: [["a", "Auftrag mit Datum der Passprobe an Claude Code gegeben", false],
+               ["b", "Prüfsumme des ZIP bestätigt", false],
+               ["c", "Freigabe in ABNAHME.md und im Anforderungsdokument eingetragen", false],
+               ["d", "Bestellblatt per Skript neu erzeugt, ZIP unverändert", false],
+               ["e", "Commit „Fertigungsfreigabe erteilt“ mit Tag", false]] },
+    { id: "p08", nr: "08", titel: "Bestellung bei JLCPCB", status: "offen",
+      text: "Geprüftes ZIP hochladen, Vorschau vergleichen, 5 Stück.",
+      nachweis: "Wer: Nutzer. Claude Code bestellt nichts.",
+      hinweis: "Weicht die Vorschau ab, wird nicht bestellt.",
+      punkte: [["a", "Freigegebenes ZIP hochgeladen", false],
+               ["b", "Erkennung: 2 Lagen, 43,11 × 70,4 mm", false],
+               ["c", "Vorschau mit Fertigung_Gerber_rueckgelesen.pdf verglichen, Druck nur oben", false],
+               ["d", "Optionen: FR-4, 1,6 mm, 1 oz, 5 Stück, Markierung nicht ändern, keine Bestückung", false],
+               ["e", "Versand mit DDP gewählt", false],
+               ["f", "Bezahlt, Bestellbestätigung abgelegt", false]] },
+    { id: "p09", nr: "09", titel: "Fertigung und Lieferung", status: "offen",
+      text: "JLCPCB fertigt die unbestückte Leiterplatte: 2 Lagen, FR-4, 1,6 mm.",
+      nachweis: "Wer: JLCPCB, Wareneingang durch den Nutzer.",
+      punkte: [["a", "Fertigung abgeschlossen, Sendung unterwegs", false],
+               ["b", "Platinen erhalten", false],
+               ["c", "Sichtkontrolle: Umriss, Bohrungen, Bestückungsdruck", false]] },
+
+    { gruppe: "Bestücken und Inbetriebnahme" },
+    { id: "p10", nr: "10", titel: "Bauteile, Bestücken, Messen", status: "offen",
+      text: "Bauteile nach Bestellliste, löten von flach nach hoch, vor dem Einstecken messen.",
+      nachweis: "Wer: Nutzer. Messliste in ABNAHME.md (B1–B3, C1, D1–D6).",
+      punkte: [["a", "Bauteile bestellt, Bezeichnungen im Warenkorb verglichen (Z3)", false],
+               ["b", "Höhe der Modul-Stiftleiste gemessen (D6)", false],
+               ["c", "Unterlegscheibe M3 × 1,0 mm beschafft (Z2)", false],
+               ["d", "Aufdruck der ICs auf dem CAN-Modul geprüft (H-03, D1)", false],
+               ["e", "Stiftleisten Modul-K1/K2 geprüft (H-04, D2)", false],
+               ["f", "Bestückt: R1, R2, S1, LED1, J4, J1/J2/J5, TP1, J3", false],
+               ["g", "Durchgang jeder Verbindung gemessen (B1)", false],
+               ["h", "Kein Durchgang zwischen 5V, 3V3 und GND (B2)", false],
+               ["i", "Polung von LED1 geprüft (B3)", false],
+               ["j", "Im Betrieb Modul-K2-1 gegen GND ≥ 4,5 V (C1, D4)", false]] }
+  ];
+  var NUR_PHASEN = PHASEN.filter(function (p) { return p.id; });
+
+  /* ---------- Zustand ---------- */
+  function ausgangsstand() {
+    var z = { version: 1, phasen: {} };
+    NUR_PHASEN.forEach(function (p) {
+      var punkte = {};
+      p.punkte.forEach(function (q) { punkte[q[0]] = q[2]; });
+      z.phasen[p.id] = { status: p.status, punkte: punkte, datum: "", notiz: "" };
+    });
+    return z;
+  }
+
+  function zusammenfuehren(gespeichert) {
+    /* Gespeicherte Werte über den Ausgangsstand legen; unbekannte Felder fallen weg */
+    var z = ausgangsstand();
+    if (!gespeichert || typeof gespeichert !== "object" || !gespeichert.phasen) return z;
+    NUR_PHASEN.forEach(function (p) {
+      var g = gespeichert.phasen[p.id], d = z.phasen[p.id];
+      if (!g || typeof g !== "object") return;
+      if (STATUS.hasOwnProperty(g.status)) d.status = g.status;
+      if (typeof g.datum === "string") d.datum = g.datum.slice(0, 10);
+      if (typeof g.notiz === "string") d.notiz = g.notiz.slice(0, 5000);
+      if (g.punkte && typeof g.punkte === "object") {
+        Object.keys(d.punkte).forEach(function (k) {
+          if (typeof g.punkte[k] === "boolean") d.punkte[k] = g.punkte[k];
+        });
+      }
+    });
+    if (Array.isArray(gespeichert.offen)) z.offen = gespeichert.offen.filter(function (x) { return typeof x === "string"; });
+    if (typeof gespeichert.gespeichert === "string") z.gespeichert = gespeichert.gespeichert;
+    return z;
+  }
+
+  var speicherOk = true;
+  function laden() {
+    try {
+      var roh = localStorage.getItem(SCHLUESSEL);
+      return zusammenfuehren(roh ? JSON.parse(roh) : null);
+    } catch (e) {
+      speicherOk = false;
+      return ausgangsstand();
+    }
+  }
+
+  var zustand = laden();
+  var saveEl = document.getElementById("save");
+
+  function zeitText(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    return d.toLocaleDateString("de-DE") + " " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function speichern() {
+    zustand.offen = Array.prototype.map.call(document.querySelectorAll("details.row[open]"), function (d) { return d.dataset.id; });
+    zustand.gespeichert = new Date().toISOString();
+    try {
+      localStorage.setItem(SCHLUESSEL, JSON.stringify(zustand));
+      speicherOk = true;
+      saveEl.className = "save on";
+      saveEl.textContent = "gespeichert " + zeitText(zustand.gespeichert);
+    } catch (e) {
+      speicherOk = false;
+      saveEl.className = "save err";
+      saveEl.textContent = "Speichern im Browser nicht möglich – „Sichern als Datei“ verwenden";
+    }
+  }
+
+  var timer = null;
+  function spaeterSpeichern() {
+    clearTimeout(timer);
+    timer = setTimeout(speichern, 300);
+  }
+  window.addEventListener("pagehide", function () { clearTimeout(timer); speichern(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") speichern(); });
+
+  /* ---------- Darstellung ---------- */
+  function el(tag, attrs, kinder) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "text") e.textContent = attrs[k];
+      else if (k === "class") e.className = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    });
+    (kinder || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+
+  function statusKlasse(s) { return { fertig: "ok", wartet: "wt", naechster: "nx", offen: "op" }[s]; }
+
+  function zaehlen(p) {
+    var d = zustand.phasen[p.id], n = 0;
+    p.punkte.forEach(function (q) { if (d.punkte[q[0]]) n++; });
+    return n;
+  }
+
+  function aufbauen() {
+    var wurzel = document.getElementById("phasen");
+    wurzel.textContent = "";
+    var offen = zustand.offen || ["p06"];
+    PHASEN.forEach(function (p) {
+      if (!p.id) { wurzel.appendChild(el("div", { class: "k g", text: p.gruppe })); return; }
+      var d = zustand.phasen[p.id];
+
+      var nr = el("div", { class: "n", text: p.nr });
+      var cnt = el("div", { class: "cnt" });
+      var kopf = el("div", null, [
+        el("div", { class: "h" }, [document.createTextNode(p.titel), el("span", { class: "chev", "aria-hidden": "true", text: "›" })]),
+        el("div", { text: p.text }),
+        el("div", { class: "m", text: p.nachweis }),
+        cnt
+      ]);
+
+      var sel = el("select", { class: "p", "aria-label": "Status Phase " + p.nr });
+      Object.keys(STATUS).forEach(function (s) {
+        var o = el("option", { value: s, text: s === "fertig" && p.fertigText ? p.fertigText : STATUS[s] });
+        if (s === d.status) o.selected = true;
+        sel.appendChild(o);
+      });
+      /* Klick auf die Auswahl soll die Zeile nicht auf- oder zuklappen */
+      sel.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); });
+      sel.addEventListener("keydown", function (ev) { ev.stopPropagation(); });
+      sel.addEventListener("keyup", function (ev) { ev.preventDefault(); });
+
+      var summary = el("summary", null, [nr, kopf, el("div", { class: "right" }, [sel])]);
+
+      var liste = el("ul", { class: "check" });
+      p.punkte.forEach(function (q) {
+        var cb = el("input", { type: "checkbox" });
+        cb.checked = !!d.punkte[q[0]];
+        cb.addEventListener("change", function () {
+          d.punkte[q[0]] = cb.checked;
+          aktualisieren(); spaeterSpeichern();
+        });
+        liste.appendChild(el("li", null, [el("label", null, [cb, el("span", { text: q[1] })])]));
+      });
+
+      var datum = el("input", { type: "date", "aria-label": "Datum Phase " + p.nr });
+      datum.value = d.datum;
+      datum.addEventListener("change", function () { d.datum = datum.value; spaeterSpeichern(); });
+      var notiz = el("textarea", { placeholder: "Notiz, Beleg, Bestellnummer …", "aria-label": "Notiz Phase " + p.nr });
+      notiz.value = d.notiz;
+      notiz.addEventListener("input", function () { d.notiz = notiz.value; spaeterSpeichern(); });
+
+      var body = el("div", { class: "body" }, [
+        liste,
+        p.hinweis ? el("div", { class: "hint", text: p.hinweis }) : null,
+        p.sha ? shaBox() : null,
+        el("div", { class: "fields" }, [
+          el("span", { class: "k", text: "Erledigt am" }), datum,
+          el("span", { class: "k", text: "Notiz" }), notiz
+        ])
+      ]);
+
+      var det = el("details", { class: "row", "data-id": p.id }, [summary, body]);
+      if (offen.indexOf(p.id) >= 0) det.open = true;
+      det.addEventListener("toggle", spaeterSpeichern);
+      sel.addEventListener("change", function () {
+        d.status = sel.value;
+        aktualisieren(); spaeterSpeichern();
+      });
+
+      p._dom = { det: det, sel: sel, nr: nr, cnt: cnt };
+      wurzel.appendChild(det);
+    });
+    aktualisieren();
+  }
+
+  function shaBox() {
+    var knopf = el("button", { type: "button", text: "kopieren" });
+    knopf.addEventListener("click", function () {
+      var fertig = function () { knopf.textContent = "kopiert"; setTimeout(function () { knopf.textContent = "kopieren"; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SHA).then(fertig, function () { knopf.textContent = "nicht möglich"; });
+      } else { knopf.textContent = "nicht möglich"; }
+    });
+    return el("div", { class: "sha" }, [
+      el("span", { class: "k", text: "SHA-256 ZIP" }),
+      el("code", { text: SHA }),
+      knopf
+    ]);
+  }
+
+  function aktualisieren() {
+    var bar = document.getElementById("bar");
+    bar.textContent = "";
+    var fertig = 0;
+    NUR_PHASEN.forEach(function (p) {
+      var d = zustand.phasen[p.id], dom = p._dom, k = statusKlasse(d.status);
+      if (d.status === "fertig") fertig++;
+      dom.det.className = "row s-" + d.status;
+      dom.sel.className = "p s-" + d.status;
+      dom.sel.value = d.status;
+      dom.nr.className = "n " + k;
+      var n = zaehlen(p), m = p.punkte.length;
+      dom.cnt.textContent = "";
+      dom.cnt.appendChild(el("span", { class: n === m ? "full" : "", text: n + " / " + m + " Punkte erledigt" }));
+      bar.appendChild(el("span", { class: "s-" + d.status, title: p.nr + " " + p.titel + ": " + STATUS[d.status] }));
+    });
+    var naechste = NUR_PHASEN.filter(function (p) { return zustand.phasen[p.id].status === "naechster"; })
+                             .map(function (p) { return p.nr + " " + p.titel; });
+    document.getElementById("fortschritt").textContent =
+      fertig + " von " + NUR_PHASEN.length + " Phasen abgeschlossen" +
+      (naechste.length ? " · nächster Schritt: " + naechste.join(", ") : "");
+  }
+
+  /* ---------- Werkzeuge ---------- */
+  document.getElementById("alleAuf").addEventListener("click", function () {
+    var alle = document.querySelectorAll("details.row");
+    var zu = Array.prototype.some.call(alle, function (d) { return !d.open; });
+    Array.prototype.forEach.call(alle, function (d) { d.open = zu; });
+    this.textContent = zu ? "Alle zuklappen" : "Alle aufklappen";
+  });
+
+  document.getElementById("export").addEventListener("click", function () {
+    speichern();
+    var blob = new Blob([JSON.stringify(zustand, null, 2)], { type: "application/json" });
+    var a = el("a", { href: URL.createObjectURL(blob), download: "auftragsphasen_stand_" + new Date().toISOString().slice(0, 10) + ".json" });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  document.getElementById("importDatei").addEventListener("change", function () {
+    var datei = this.files && this.files[0], input = this;
+    if (!datei) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        zustand = zusammenfuehren(JSON.parse(r.result));
+        aufbauen(); speichern();
+      } catch (e) {
+        saveEl.className = "save err";
+        saveEl.textContent = "Datei nicht lesbar";
+      }
+      input.value = "";
+    };
+    r.readAsText(datei);
+  });
+
+  var resetKnopf = document.getElementById("reset"), resetTimer = null;
+  resetKnopf.addEventListener("click", function () {
+    /* Zweiter Klick innerhalb von 3 s bestätigt, ohne Browser-Dialog */
+    if (resetKnopf.dataset.armed) {
+      clearTimeout(resetTimer);
+      delete resetKnopf.dataset.armed;
+      resetKnopf.textContent = "Zurücksetzen";
+      zustand = ausgangsstand();
+      aufbauen(); speichern();
+      return;
+    }
+    resetKnopf.dataset.armed = "1";
+    resetKnopf.textContent = "Wirklich? Nochmal klicken";
+    resetTimer = setTimeout(function () { delete resetKnopf.dataset.armed; resetKnopf.textContent = "Zurücksetzen"; }, 3000);
+  });
+
+  aufbauen();
+  if (!speicherOk) {
+    saveEl.className = "save err";
+    saveEl.textContent = "Speichern im Browser nicht möglich – „Sichern als Datei“ verwenden";
+  } else if (zustand.gespeichert) {
+    saveEl.className = "save on";
+    saveEl.textContent = "gespeichert " + zeitText(zustand.gespeichert);
+  } else {
+    saveEl.textContent = "Ausgangsstand 15.11.2026, noch nichts geändert";
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 2644" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titel beschreibung" version="1.1" style="display:block;width:100%;height:auto;max-width:100%" data-schaltbild-hoehe="1280">
+<title id="titel">CAN-Lernprüfstand: Schaltplan des Sensorknotens</title>
+<desc id="beschreibung">Funktionsschaltbild, Entwurf vom 21.11.2026. Sensorplatine an J5 des Sensorknotens, Stecker X41 1:1 zu J5. I²C an D4 (SDA) und D5 (SCL) mit ADS1115 für NTC-Spannungsteiler, Versorgungsspannung, LDR-Spannung und Schwellenspannung. Die Strommessung mit INA226 sitzt am BMS-Knoten (Plan Akku und BMS). Ultraschallmodul HC-SR04P an D0 (TRIG) und D1 (ECHO). LDR-Messbrücke mit Komparator LM393 und Hysterese meldet dunkel an D6 (aktiv LOW). Drehzahlgeber an D7. Alle Typen und Werte sind Annahmen. Das Leitungsverzeichnis folgt unter dem Schaltbild.</desc>
+<metadata id="schaltplan-metadaten">{
+ "titel": "CAN-Lernprüfstand · Sensorknoten · Schaltplan",
+ "datum": "2026-11-21",
+ "status": "entwurf",
+ "J43": {
+  "1": "NTC_RAUM · Messknoten R44 / U42 A0",
+  "2": "NTC_0V · GND (0V_P)"
+ },
+ "X41": "Wannenstecker 2x5, Belegung 1:1 wie J5 V0.2: 1 D0 TRIG, 2 D1 ECHO, 3 D4, 4 D5, 5 D6, 6 D7, 7 und 8 frei, 9 GND, 10 3V3; JP2 und JP3 auf dem Sensorknoten offen",
+ "netze": {
+  "SDA": "X41 Pin 3 (D4, GPIO5), R41, U42",
+  "SCL": "X41 Pin 4 (D5, GPIO6), R42, U42",
+  "TRIG": "X41 Pin 1 (D0, GPIO1), J46 Pin 2",
+  "ECHO": "X41 Pin 2 (D1, GPIO2), J46 Pin 3; Echo-Pegel gleich VCC 3,3 V",
+  "DUNKEL": "Ausgang U43 (Pin 1), R47 an 3V3, R48 zum Plus-Eingang, über R50 an X41 Pin 5 (D6, GPIO43); LOW = dunkel",
+  "IMPULS": "J45 Pin 3, R49 an 3V3, über R51 an X41 Pin 6 (D7, GPIO44)",
+  "M": "LDR41 und R46, Plus-Eingang U43, R48, ADS1115 A2",
+  "REF": "R45 und RV41, Minus-Eingang U43, ADS1115 A3",
+  "NTC": "R44 und RT41, C41, ADS1115 A0"
+ },
+ "strommessung": "INA226 (U41), R43, J41 und J42 seit 21.11.2026 am BMS-Knoten, siehe CAN-Lernpruefstand-Akku-BMS-Schaltplan.svg",
+ "adressen": {
+  "U42 ADS1115": "0x48, ADDR an GND",
+  "J46 HC-SR04P": "kein I2C, TRIG an D0, ECHO an D1"
+ },
+ "bauteile": [
+  {
+   "id": "X41",
+   "typ": "Steckverbinder",
+   "wert": "Wannenstecker 2×5, Belegung wie J5"
+  },
+  {
+   "id": "R50",
+   "typ": "Widerstand",
+   "wert": "1 kΩ"
+  },
+  {
+   "id": "R51",
+   "typ": "Widerstand",
+   "wert": "1 kΩ"
+  },
+  {
+   "id": "R41",
+   "typ": "Widerstand",
+   "wert": "4,7 kΩ"
+  },
+  {
+   "id": "R42",
+   "typ": "Widerstand",
+   "wert": "4,7 kΩ"
+  },
+  {
+   "id": "U42",
+   "typ": "AD-Wandler 16 bit",
+   "wert": "ADS1115-Modul, Adresse 0x48"
+  },
+  {
+   "id": "R44",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "RT41",
+   "typ": "NTC",
+   "wert": "10 kΩ, B 3988"
+  },
+  {
+   "id": "J43",
+   "typ": "Leiterplattenklemme 2-polig",
+   "wert": "Raumfühler RT41 extern, Pin 1 NTC_RAUM, Pin 2 NTC_0V"
+  },
+  {
+   "id": "C41",
+   "typ": "Kondensator",
+   "wert": "100 nF"
+  },
+  {
+   "id": "R45",
+   "typ": "Widerstand",
+   "wert": "22 kΩ"
+  },
+  {
+   "id": "RV41",
+   "typ": "Trimmer",
+   "wert": "10 kΩ, Schwelle"
+  },
+  {
+   "id": "LDR41",
+   "typ": "Fotowiderstand",
+   "wert": "Fotowiderstand"
+  },
+  {
+   "id": "R46",
+   "typ": "Widerstand",
+   "wert": "4,7 kΩ"
+  },
+  {
+   "id": "U43",
+   "typ": "Komparator",
+   "wert": "LM393, DIP-8"
+  },
+  {
+   "id": "R47",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "R48",
+   "typ": "Widerstand",
+   "wert": "470 kΩ"
+  },
+  {
+   "id": "C42",
+   "typ": "Kondensator",
+   "wert": "100 nF an U43"
+  },
+  {
+   "id": "J45",
+   "typ": "Steckverbinder",
+   "wert": "Geber 3-polig"
+  },
+  {
+   "id": "R49",
+   "typ": "Widerstand",
+   "wert": "10 kΩ"
+  },
+  {
+   "id": "J46",
+   "typ": "Steckverbinder",
+   "wert": "HC-SR04P, 4-polig"
+  }
+ ]
+}</metadata>
+<style>
+  .bg{fill:#F2F6FA} .karte{fill:#FFFFFF;stroke:#C9D5E2;stroke-width:1.5} .block{fill:none;stroke:#5C6E82;stroke-width:1.5;stroke-dasharray:6 5}
+  .stk{fill:#F2F6FA;stroke:#C9D5E2;stroke-width:1.5} .relais{fill:none;stroke:#5C6E82;stroke-width:1.5;stroke-dasharray:10 4 2 4}
+  .d{fill:none;stroke:#1A2430;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .d.plus{stroke:#C21E3C} .d.gnd{stroke:#5C6E82} .d.a{stroke:#C25E0F} .d.b{stroke:#0B8A3E} .d.sig{stroke:#007A99}
+  .d.ext{stroke:#5C6E82;stroke-dasharray:7 6} .d.pl{stroke-width:3.2} .d.dd{stroke:#5C6E82;stroke-width:1.6} .d.fein{stroke-width:1.2}
+  .d.mech{stroke:#5C6E82;stroke-width:1.6;stroke-dasharray:4 4}
+  .k{fill:#FFFFFF;stroke:#1A2430;stroke-width:2.6;stroke-linejoin:round} .k.a{stroke:#C25E0F} .k.b{stroke:#0B8A3E} .k.plus{stroke:#C21E3C} .k.gnd{stroke:#5C6E82}
+  .k.ext{stroke:#5C6E82;stroke-dasharray:7 6}
+  .kd{fill:#FFFFFF;stroke:#5C6E82;stroke-width:1.6;stroke-linejoin:round} .ic{fill:#F2F6FA;stroke:#1A2430;stroke-width:2.6}
+  .p{fill:#1A2430} .p.plus{fill:#C21E3C} .p.gnd{fill:#5C6E82} .p.a{fill:#C25E0F} .p.b{fill:#0B8A3E} .p.sig{fill:#007A99} .pf{fill:#1A2430}
+  .f{stroke:none} .f.sig{fill:#007A99} .f.plus{fill:#C21E3C} .marke{fill:#007A99}
+  text{font-family:'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace;fill:#1A2430}
+  .kl{font-size:12px} .bz{font-size:14px;font-weight:700} .wt{font-size:14px;fill:#5C6E82} .pn{font-size:13px} .nr{font-size:11px;fill:#5C6E82}
+  .fl{font-size:14px;font-weight:700;fill:#FFFFFF} .tm{font-size:20px;font-weight:700} .tm.a{fill:#C25E0F} .tm.b{fill:#0B8A3E} .tm.plus{fill:#C21E3C} .tm.gnd{fill:#5C6E82}
+  .kick{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:15px;font-weight:700;letter-spacing:1.6px;fill:#5C6E82}
+  .h1{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:46px;font-weight:700;fill:#0B131E} .h2{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:21px;font-weight:700;fill:#007A99;letter-spacing:1px}
+  .sub{font-family:'DejaVu Sans', Arial, sans-serif;font-size:21px;fill:#5C6E82} .tx{font-family:'DejaVu Sans', Arial, sans-serif;font-size:15px} .txm{font-family:'DejaVu Sans', Arial, sans-serif;font-size:14px;fill:#5C6E82}
+  .icn{font-family:Oswald, 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif;font-size:24px;font-weight:700;fill:#0B131E} .icn.klein{font-size:18px} .th{font-size:14px;font-weight:700;fill:#5C6E82} .td{font-size:15px}
+  .rail{font-size:17px;font-weight:700} .rail.plus{fill:#C21E3C} .rail.gnd{fill:#5C6E82}
+</style>
+<style>
+  .d.v3{stroke:#6B4FA0} .p.v3{fill:#6B4FA0} .f.v3{fill:#6B4FA0} .d.fein{stroke-width:1.6}
+  .stk{fill:#F2F6FA;stroke:#C9D5E2;stroke-width:1.5}
+</style>
+<rect class="bg" x="0" y="0" width="1920" height="1280" />
+<g id="kopf">
+<rect class="marke" x="64" y="38" width="46" height="5" rx="2.5" />
+<text class="kick" x="124" y="47">SCHALTPLAN · ENTWURF</text>
+<text class="h1" x="64" y="106">CAN-Lernprüfstand · Sensorknoten</text>
+<text class="sub" x="64" y="142">Raumtemperatur, Helligkeit mit Messbrücke und Komparator, Drehzahl, Abstand</text>
+<rect class="karte" x="1548" y="46" width="324" height="78" rx="14" />
+<text class="kick" x="1710" y="79" text-anchor="middle">ENTWURF · NICHT FREIGEGEBEN</text>
+<text class="txm" x="1710" y="105" text-anchor="middle">Typen und Werte sind Annahmen</text>
+</g>
+<rect class="karte" x="48" y="168" width="1824" height="832" rx="18" />
+<g id="schaltung">
+<g id="stecker-X41">
+<text class="kick" x="72" y="208">X41 · 2×5, 1:1 ZU J5</text>
+<g id="X41" class="bt" data-typ="Steckverbinder" data-wert="Wannenstecker 2×5, Belegung wie J5">
+<rect class="stk" x="80" y="228" width="96" height="328" rx="8" />
+<text class="bz" x="92" y="255">10</text>
+<text class="pn" x="120" y="255">3V3</text>
+<path class="d gnd fein" d="M176 250 L181.5 250" />
+<circle class="k" cx="188" cy="250" r="6.5" />
+<text class="bz" x="92" y="295">9</text>
+<text class="pn" x="120" y="295">GND</text>
+<path class="d gnd fein" d="M176 290 L181.5 290" />
+<circle class="k" cx="188" cy="290" r="6.5" />
+<text class="bz" x="92" y="335">1</text>
+<text class="pn" x="120" y="335">D0</text>
+<path class="d gnd fein" d="M176 330 L181.5 330" />
+<circle class="k" cx="188" cy="330" r="6.5" />
+<text class="bz" x="92" y="375">2</text>
+<text class="pn" x="120" y="375">D1</text>
+<path class="d gnd fein" d="M176 370 L181.5 370" />
+<circle class="k" cx="188" cy="370" r="6.5" />
+<text class="bz" x="92" y="415">3</text>
+<text class="pn" x="120" y="415">D4</text>
+<path class="d gnd fein" d="M176 410 L181.5 410" />
+<circle class="k" cx="188" cy="410" r="6.5" />
+<text class="bz" x="92" y="455">4</text>
+<text class="pn" x="120" y="455">D5</text>
+<path class="d gnd fein" d="M176 450 L181.5 450" />
+<circle class="k" cx="188" cy="450" r="6.5" />
+<text class="bz" x="92" y="495">5</text>
+<text class="pn" x="120" y="495">D6</text>
+<path class="d gnd fein" d="M176 490 L181.5 490" />
+<circle class="k" cx="188" cy="490" r="6.5" />
+<text class="bz" x="92" y="535">6</text>
+<text class="pn" x="120" y="535">D7</text>
+<path class="d gnd fein" d="M176 530 L181.5 530" />
+<circle class="k" cx="188" cy="530" r="6.5" />
+</g>
+<path class="d sig" d="M194.5 330 L210 330" />
+<path class="f sig" d="M210 317 L262.4 317 L274.4 330 L262.4 343 L210 343 Z" />
+<text class="fl" x="238.2" y="335" text-anchor="middle">TRIG</text>
+<path class="d sig" d="M194.5 370 L210 370" />
+<path class="f sig" d="M210 357 L262.4 357 L274.4 370 L262.4 383 L210 383 Z" />
+<text class="fl" x="238.2" y="375" text-anchor="middle">ECHO</text>
+<path class="d v3" d="M194.5 250 L210 250" />
+<path class="f v3" d="M210 237 L253.8 237 L265.8 250 L253.8 263 L210 263 Z" />
+<text class="fl" x="233.9" y="255" text-anchor="middle">3V3</text>
+<path class="d gnd" d="M194.5 290 L232 290 L232 296" />
+<path class="d gnd" d="M220 296 L244 296 M224 302 L240 302 M228 308 L236 308" />
+<path class="d sig" d="M194.5 410 L210 410" />
+<path class="f sig" d="M210 397 L253.8 397 L265.8 410 L253.8 423 L210 423 Z" />
+<text class="fl" x="233.9" y="415" text-anchor="middle">SDA</text>
+<path class="d sig" d="M194.5 450 L210 450" />
+<path class="f sig" d="M210 437 L253.8 437 L265.8 450 L253.8 463 L210 463 Z" />
+<text class="fl" x="233.9" y="455" text-anchor="middle">SCL</text>
+<g id="R50" class="bt" data-typ="Widerstand" data-wert="1 kΩ">
+<path class="d sig" d="M194.5 490 L240 490" />
+<path class="d sig" d="M300 490 L380 490" />
+<rect class="k" x="240" y="479" width="60" height="22" />
+<text class="bz" x="270" y="471" text-anchor="middle">R50 · 1 kΩ</text>
+</g>
+<path class="f sig" d="M380 490 L392 477 L461.6 477 L461.6 503 L392 503 Z" />
+<text class="fl" x="424.8" y="495" text-anchor="middle">DUNKEL</text>
+<g id="R51" class="bt" data-typ="Widerstand" data-wert="1 kΩ">
+<path class="d sig" d="M194.5 530 L320 530" />
+<path class="d sig" d="M380 530 L400 530" />
+<rect class="k" x="320" y="519" width="60" height="22" />
+<text class="bz" x="350" y="511" text-anchor="middle">R51 · 1 kΩ</text>
+</g>
+<path class="f sig" d="M400 530 L412 517 L481.6 517 L481.6 543 L412 543 Z" />
+<text class="fl" x="444.8" y="535" text-anchor="middle">IMPULS</text>
+<text class="txm" x="80" y="584">Pin 7, 8 frei · JP2, JP3 offen</text>
+</g>
+<g id="i2c-pullup">
+<text class="kick" x="72" y="626">I²C · PULL-UP</text>
+<path class="f v3" d="M74.2 649 L118 649 L130 662 L118 675 L74.2 675 Z" />
+<text class="fl" x="98.1" y="667" text-anchor="middle">3V3</text>
+<path class="d v3" d="M130 662 L150 662" />
+<circle class="p v3" cx="150" cy="662" r="4.6" />
+<g id="R41" class="bt" data-typ="Widerstand" data-wert="4,7 kΩ">
+<path class="d " d="M150 662 L150 687" />
+<path class="d " d="M150 737 L150 762" />
+<rect class="k" x="139" y="687" width="22" height="50" />
+<text class="bz" x="168" y="710">R41</text>
+<text class="wt" x="168" y="727">4,7 kΩ</text>
+</g>
+<path class="d sig" d="M150 762 L150 778 L162 778" />
+<path class="f sig" d="M162 765 L205.8 765 L217.8 778 L205.8 791 L162 791 Z" />
+<text class="fl" x="185.9" y="783" text-anchor="middle">SDA</text>
+<path class="f v3" d="M224.2 649 L268 649 L280 662 L268 675 L224.2 675 Z" />
+<text class="fl" x="248.1" y="667" text-anchor="middle">3V3</text>
+<path class="d v3" d="M280 662 L300 662" />
+<circle class="p v3" cx="300" cy="662" r="4.6" />
+<g id="R42" class="bt" data-typ="Widerstand" data-wert="4,7 kΩ">
+<path class="d " d="M300 662 L300 687" />
+<path class="d " d="M300 737 L300 762" />
+<rect class="k" x="289" y="687" width="22" height="50" />
+<text class="bz" x="318" y="710">R42</text>
+<text class="wt" x="318" y="727">4,7 kΩ</text>
+</g>
+<path class="d sig" d="M300 762 L300 778 L312 778" />
+<path class="f sig" d="M312 765 L355.8 765 L367.8 778 L355.8 791 L312 791 Z" />
+<text class="fl" x="335.9" y="783" text-anchor="middle">SCL</text>
+<text class="txm" x="72" y="822">Hat U42 eigene Pull-ups,</text>
+<text class="txm" x="72" y="840">entfallen R41 und R42.</text>
+</g>
+<g id="ads1115-ntc">
+<text class="h2" x="470" y="208">AD-WANDLER · RAUMTEMPERATUR</text>
+<g id="U42" class="bt" data-typ="AD-Wandler 16 bit" data-wert="ADS1115-Modul, Adresse 0x48">
+<rect class="ic" x="560" y="258" width="220" height="240" rx="8" />
+<text class="icn" x="670" y="382" text-anchor="middle">ADS1115</text>
+<text class="bz" x="670" y="406" text-anchor="middle">U42 · 0x48</text>
+</g>
+<text class="pn" x="572" y="293">VDD</text>
+<text class="pn" x="572" y="333">GND</text>
+<text class="pn" x="572" y="373">SCL</text>
+<text class="pn" x="572" y="413">SDA</text>
+<text class="pn" x="572" y="453">ADDR</text>
+<path class="f v3" d="M484.2 275 L528 275 L540 288 L528 301 L484.2 301 Z" />
+<text class="fl" x="508.1" y="293" text-anchor="middle">3V3</text>
+<path class="d v3" d="M540 288 L560 288" />
+<path class="d gnd" d="M560 328 L528 328 L528 334" />
+<path class="d gnd" d="M516 334 L540 334 M520 340 L536 340 M524 346 L532 346" />
+<path class="f sig" d="M484.2 355 L528 355 L540 368 L528 381 L484.2 381 Z" />
+<text class="fl" x="508.1" y="373" text-anchor="middle">SCL</text>
+<path class="d sig" d="M540 368 L560 368" />
+<path class="f sig" d="M484.2 395 L528 395 L540 408 L528 421 L484.2 421 Z" />
+<text class="fl" x="508.1" y="413" text-anchor="middle">SDA</text>
+<path class="d sig" d="M540 408 L560 408" />
+<path class="d gnd" d="M560 448 L528 448 L528 454" />
+<path class="d gnd" d="M516 454 L540 454 M520 460 L536 460 M524 466 L532 466" />
+<text class="pn" x="768" y="293" text-anchor="end">A0</text>
+<text class="pn" x="768" y="383" text-anchor="end">A1</text>
+<text class="pn" x="768" y="423" text-anchor="end">A2</text>
+<text class="pn" x="768" y="463" text-anchor="end">A3</text>
+<path id="n-NTC" class="d sig" d="M780 288 L940 288" />
+<circle class="p sig" cx="940" cy="288" r="4.6" />
+<g id="R44" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d " d="M940 228 L940 229" />
+<path class="d " d="M940 279 L940 288" />
+<rect class="k" x="929" y="229" width="22" height="50" />
+<text class="bz" x="958" y="252">R44</text>
+<text class="wt" x="958" y="269">10 kΩ</text>
+</g>
+<path class="d v3" d="M940 229 L940 218 L952 218" />
+<path class="f v3" d="M952 205 L995.8 205 L1007.8 218 L995.8 231 L952 231 Z" />
+<text class="fl" x="975.9" y="223" text-anchor="middle">3V3</text>
+<g id="RT41" class="bt" data-typ="NTC" data-wert="10 kΩ, B 3988">
+<path class="d " d="M940 288 L940 328" />
+<path class="d " d="M940 378 L940 418" />
+<rect class="k" x="929" y="328" width="22" height="50" />
+<path class="d fein" d="M920 375 L928 375 L956 331" />
+<text class="wt" x="916" y="391" text-anchor="middle">−ϑ</text>
+<text class="bz" x="958" y="351">RT41</text>
+<text class="wt" x="958" y="368">10 kΩ, B 3988</text>
+</g>
+<path class="d gnd" d="M928 418 L952 418 M932 424 L948 424 M936 430 L944 430" />
+<g id="J43" class="bt" data-typ="Leiterplattenklemme 2-polig" data-wert="Raumfühler RT41 extern, Pin 1 NTC_RAUM, Pin 2 NTC_0V">
+<circle class="k" cx="940" cy="306" r="5" />
+<text class="bz" x="952" y="310">J43/1</text>
+<text class="nr" x="952" y="325">NTC_RAUM</text>
+<circle class="k" cx="940" cy="401" r="5" />
+<text class="bz" x="952" y="405">J43/2</text>
+<text class="nr" x="952" y="420">NTC_0V</text>
+</g>
+<circle class="p sig" cx="880" cy="288" r="4.6" />
+<g id="C41" class="bt" data-typ="Kondensator" data-wert="100 nF">
+<path class="d " d="M880 288 L880 315" />
+<path class="d " d="M880 325 L880 358" />
+<path class="d pl" d="M865 315 L895 315 M865 325 L895 325" />
+<text class="bz" x="858" y="318" text-anchor="end">C41</text>
+<text class="wt" x="858" y="335" text-anchor="end">100 nF</text>
+</g>
+<path class="d gnd" d="M868 358 L892 358 M872 364 L888 364 M876 370 L884 370" />
+<path class="d v3" d="M780 378 L796 378" />
+<path class="f v3" d="M796 365 L839.8 365 L851.8 378 L839.8 391 L796 391 Z" />
+<text class="fl" x="819.9" y="383" text-anchor="middle">3V3</text>
+<path class="d sig" d="M780 418 L796 418" />
+<path class="f sig" d="M796 418 L808 405 L851.8 405 L851.8 431 L808 431 Z" />
+<text class="fl" x="827.9" y="423" text-anchor="middle">LDR</text>
+<path class="d sig" d="M780 458 L796 458" />
+<path class="f sig" d="M796 458 L808 445 L851.8 445 L851.8 471 L808 471 Z" />
+<text class="fl" x="827.9" y="463" text-anchor="middle">REF</text>
+<text class="txm" x="560" y="530">RT41 · externer Raumfühler,</text>
+<text class="txm" x="560" y="548">NTC ungepolt</text>
+</g>
+<g id="lichtsensor">
+<text class="h2" x="1080" y="208">NACHTLICHT · LDR-MESSBRÜCKE MIT KOMPARATOR</text>
+<path class="f v3" d="M1074.2 249 L1118 249 L1130 262 L1118 275 L1074.2 275 Z" />
+<text class="fl" x="1098.1" y="267" text-anchor="middle">3V3</text>
+<path class="d v3" d="M1130 262 L1150 262" />
+<path id="n-3V3-bruecke" class="d v3" d="M1150 262 L1700 262" />
+<circle class="p v3" cx="1150" cy="262" r="4.6" />
+<circle class="p v3" cx="1320" cy="262" r="4.6" />
+<circle class="p v3" cx="1700" cy="262" r="4.6" />
+<g id="R45" class="bt" data-typ="Widerstand" data-wert="22 kΩ">
+<path class="d " d="M1150 262 L1150 305" />
+<path class="d " d="M1150 355 L1150 420" />
+<rect class="k" x="1139" y="305" width="22" height="50" />
+<text class="bz" x="1132" y="328" text-anchor="end">R45</text>
+<text class="wt" x="1132" y="345" text-anchor="end">22 kΩ</text>
+</g>
+<circle class="p sig" cx="1150" cy="420" r="4.6" />
+<g id="RV41" class="bt" data-typ="Trimmer" data-wert="10 kΩ, Schwelle">
+<path class="d " d="M1150 420 L1150 465" />
+<path class="d " d="M1150 515 L1150 560" />
+<rect class="k" x="1139" y="465" width="22" height="50" />
+<path class="d fein" d="M1130 512 L1168 470" />
+<path class="pf" d="M1172 466 L1161 469 L1167 476 Z" />
+<text class="bz" x="1126" y="488" text-anchor="end">RV41</text>
+<text class="wt" x="1126" y="505" text-anchor="end">10 kΩ, Schwelle</text>
+</g>
+<g id="LDR41" class="bt" data-typ="Fotowiderstand" data-wert="Fotowiderstand">
+<path class="d " d="M1320 262 L1320 290" />
+<path class="d " d="M1320 340 L1320 380" />
+<rect class="k" x="1309" y="290" width="22" height="50" />
+<path class="d fein" d="M1278 287 L1302 301" />
+<path class="pf" d="M1304 302 L1295 300 L1299 294 Z" />
+<path class="d fein" d="M1278 303 L1302 317" />
+<path class="pf" d="M1304 318 L1295 316 L1299 310 Z" />
+<text class="bz" x="1338" y="313">LDR41</text>
+<text class="wt" x="1338" y="330">Fotowiderstand</text>
+</g>
+<circle class="p sig" cx="1320" cy="380" r="4.6" />
+<g id="R46" class="bt" data-typ="Widerstand" data-wert="4,7 kΩ">
+<path class="d " d="M1320 380 L1320 455" />
+<path class="d " d="M1320 505 L1320 560" />
+<rect class="k" x="1309" y="455" width="22" height="50" />
+<text class="bz" x="1338" y="478">R46</text>
+<text class="wt" x="1338" y="495">4,7 kΩ</text>
+</g>
+<path class="d gnd" d="M1150 560 L1320 560" />
+<circle class="p gnd" cx="1150" cy="560" r="4.6" />
+<circle class="p gnd" cx="1320" cy="560" r="4.6" />
+<path class="d gnd" d="M1223 560 L1247 560 M1227 566 L1243 566 M1231 572 L1239 572" />
+<path id="n-M" class="d sig" d="M1320 380 L1470 380" />
+<path id="n-REF" class="d sig" d="M1150 420 L1470 420" />
+<g id="U43" class="bt" data-typ="Komparator" data-wert="LM393, DIP-8">
+<path class="k" d="M1470 340 L1470 460 L1570 400.0 Z" />
+<text class="bz" x="1480" y="385">+</text>
+<text class="bz" x="1480" y="425">−</text>
+<text class="bz" x="1514" y="405" text-anchor="middle">U43</text>
+</g>
+<path id="n-DUNKEL" class="d sig" d="M1570 400 L1700 400" />
+<circle class="p sig" cx="1620" cy="400" r="4.6" />
+<circle class="p sig" cx="1700" cy="400" r="4.6" />
+<g id="R47" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d " d="M1700 262 L1700 306" />
+<path class="d " d="M1700 356 L1700 400" />
+<rect class="k" x="1689" y="306" width="22" height="50" />
+<text class="bz" x="1718" y="329">R47</text>
+<text class="wt" x="1718" y="346">10 kΩ</text>
+</g>
+<path class="d sig" d="M1700 400 L1730 400" />
+<path class="f sig" d="M1730 387 L1799.6 387 L1811.6 400 L1799.6 413 L1730 413 Z" />
+<text class="fl" x="1766.8" y="405" text-anchor="middle">DUNKEL</text>
+<path class="d sig" d="M1620 400 L1620 338 L1560 338" />
+<g id="R48" class="bt" data-typ="Widerstand" data-wert="470 kΩ">
+<rect class="k" x="1500" y="327" width="60" height="22" />
+<text class="bz" x="1530" y="319" text-anchor="middle">R48 · 470 kΩ</text>
+</g>
+<path class="d sig" d="M1500 338 L1420 338 L1420 380" />
+<circle class="p sig" cx="1420" cy="380" r="4.6" />
+<circle class="p sig" cx="1240" cy="420" r="4.6" />
+<path class="d sig" d="M1240 420 L1240 486" />
+<path class="f sig" d="M1252 473 L1295.8 473 L1307.8 486 L1295.8 499 L1252 499 Z" />
+<text class="fl" x="1275.9" y="491" text-anchor="middle">REF</text>
+<path class="d sig" d="M1240 486 L1252 486" />
+<circle class="p sig" cx="1400" cy="380" r="4.6" />
+<path class="d sig" d="M1400 380 L1400 486" />
+<path class="f sig" d="M1412 473 L1455.8 473 L1467.8 486 L1455.8 499 L1412 499 Z" />
+<text class="fl" x="1435.9" y="491" text-anchor="middle">LDR</text>
+<path class="d sig" d="M1400 486 L1412 486" />
+<text class="txm" x="1470" y="512">U43 LM393: Pin 3 +, Pin 2 −, Pin 1 Ausgang,</text>
+<text class="txm" x="1470" y="530">Pin 8 an 3V3, Pin 4 an GND, C42 100 nF.</text>
+<text class="txm" x="1470" y="548">Zweiter Komparator: Pin 5 an GND, Pin 6 an REF.</text>
+<g id="C42" class="bt" data-typ="Kondensator" data-wert="100 nF an U43">
+</g>
+</g>
+<g id="drehzahl">
+<text class="h2" x="1080" y="620">J45 · DREHZAHL · SPÄTER</text>
+<g id="J45" class="bt" data-typ="Steckverbinder" data-wert="Geber 3-polig">
+<rect class="stk" x="1080" y="654" width="96" height="128" rx="8" />
+<text class="bz" x="1092" y="681">1</text>
+<text class="pn" x="1120" y="681">3V3</text>
+<path class="d gnd fein" d="M1176 676 L1181.5 676" />
+<circle class="k" cx="1188" cy="676" r="6.5" />
+<text class="bz" x="1092" y="721">2</text>
+<text class="pn" x="1120" y="721">GND</text>
+<path class="d gnd fein" d="M1176 716 L1181.5 716" />
+<circle class="k" cx="1188" cy="716" r="6.5" />
+<text class="bz" x="1092" y="761">3</text>
+<text class="pn" x="1120" y="761">SIG</text>
+<path class="d gnd fein" d="M1176 756 L1181.5 756" />
+<circle class="k" cx="1188" cy="756" r="6.5" />
+</g>
+<path class="d v3" d="M1194.5 676 L1210 676" />
+<path class="f v3" d="M1210 663 L1253.8 663 L1265.8 676 L1253.8 689 L1210 689 Z" />
+<text class="fl" x="1233.9" y="681" text-anchor="middle">3V3</text>
+<path class="d gnd" d="M1194.5 716 L1232 716 L1232 722" />
+<path class="d gnd" d="M1220 722 L1244 722 M1224 728 L1240 728 M1228 734 L1236 734" />
+<path id="n-IMPULS" class="d sig" d="M1194.5 756 L1330 756" />
+<circle class="p sig" cx="1300" cy="756" r="4.6" />
+<g id="R49" class="bt" data-typ="Widerstand" data-wert="10 kΩ">
+<path class="d " d="M1300 650 L1300 684" />
+<path class="d " d="M1300 734 L1300 756" />
+<rect class="k" x="1289" y="684" width="22" height="50" />
+<text class="bz" x="1318" y="707">R49</text>
+<text class="wt" x="1318" y="724">10 kΩ</text>
+</g>
+<path class="d v3" d="M1300 650 L1300 640" />
+<path class="f v3" d="M1312 627 L1355.8 627 L1367.8 640 L1355.8 653 L1312 653 Z" />
+<text class="fl" x="1335.9" y="645" text-anchor="middle">3V3</text>
+<path class="d v3" d="M1300 640 L1312 640" />
+<path class="d sig" d="M1330 756 L1342 756" />
+<path class="f sig" d="M1342 743 L1411.6 743 L1423.6 756 L1411.6 769 L1342 769 Z" />
+<text class="fl" x="1378.8" y="761" text-anchor="middle">IMPULS</text>
+<text class="txm" x="1080" y="820">Gabellichtschranke oder Hall-Schalter,</text>
+<text class="txm" x="1080" y="838">Ausgang Open-Drain, an der Abtriebswelle</text>
+</g>
+<g id="ultraschall">
+<text class="h2" x="1500" y="620">J46 · ABSTAND · ULTRASCHALL</text>
+<g id="J46" class="bt" data-typ="Steckverbinder" data-wert="HC-SR04P, 4-polig">
+<rect class="stk" x="1500" y="654" width="96" height="168" rx="8" />
+<text class="bz" x="1512" y="681">1</text>
+<text class="pn" x="1540" y="681">VCC</text>
+<path class="d gnd fein" d="M1596 676 L1601.5 676" />
+<circle class="k" cx="1608" cy="676" r="6.5" />
+<text class="bz" x="1512" y="721">2</text>
+<text class="pn" x="1540" y="721">TRIG</text>
+<path class="d gnd fein" d="M1596 716 L1601.5 716" />
+<circle class="k" cx="1608" cy="716" r="6.5" />
+<text class="bz" x="1512" y="761">3</text>
+<text class="pn" x="1540" y="761">ECHO</text>
+<path class="d gnd fein" d="M1596 756 L1601.5 756" />
+<circle class="k" cx="1608" cy="756" r="6.5" />
+<text class="bz" x="1512" y="801">4</text>
+<text class="pn" x="1540" y="801">GND</text>
+<path class="d gnd fein" d="M1596 796 L1601.5 796" />
+<circle class="k" cx="1608" cy="796" r="6.5" />
+</g>
+<path class="d v3" d="M1614.5 676 L1630 676" />
+<path class="f v3" d="M1630 663 L1673.8 663 L1685.8 676 L1673.8 689 L1630 689 Z" />
+<text class="fl" x="1653.9" y="681" text-anchor="middle">3V3</text>
+<path class="d sig" d="M1614.5 716 L1630 716" />
+<path class="f sig" d="M1630 703 L1682.4 703 L1694.4 716 L1682.4 729 L1630 729 Z" />
+<text class="fl" x="1658.2" y="721" text-anchor="middle">TRIG</text>
+<path class="d sig" d="M1614.5 756 L1630 756" />
+<path class="f sig" d="M1630 743 L1682.4 743 L1694.4 756 L1682.4 769 L1630 769 Z" />
+<text class="fl" x="1658.2" y="761" text-anchor="middle">ECHO</text>
+<path class="d gnd" d="M1614.5 796 L1652 796 L1652 802" />
+<path class="d gnd" d="M1640 802 L1664 802 M1644 808 L1660 808 M1648 814 L1656 814" />
+<text class="txm" x="1500" y="860">HC-SR04P an 3V3 · TRIG an D0, ECHO an D1</text>
+<text class="txm" x="1500" y="878">Echo-Pegel 3,3 V, kein Pegelwandler</text>
+</g>
+<g id="legende">
+<path class="d v3" d="M470 960 L506 960" />
+<text class="txm" x="516" y="965">3V3 vom XIAO</text>
+<path class="d gnd" d="M670 960 L706 960" />
+<text class="txm" x="716" y="965">GND</text>
+<path class="d sig" d="M790 960 L826 960" />
+<text class="txm" x="836" y="965">Signal</text>
+</g>
+</g>
+<rect class="karte" x="48" y="1016" width="592" height="218" rx="18" />
+<g id="kanaele">
+<text class="h2" x="76" y="1052">ADS1115 · KANÄLE</text>
+<text class="th" x="76" y="1084">Kanal</text>
+<text class="th" x="136" y="1084">Messgröße</text>
+<text class="th" x="330" y="1084">Zweck</text>
+<path class="d gnd fein" d="M76 1093 L612 1093" />
+<text class="td" x="76" y="1116">A0</text>
+<text class="td" x="136" y="1116">U_Sensor am NTC</text>
+<text class="td" x="330" y="1116">Raumtemperatur</text>
+<text class="td" x="76" y="1141">A1</text>
+<text class="td" x="136" y="1141">U0 = 3V3</text>
+<text class="td" x="330" y="1141">Bezug für R_NTC</text>
+<text class="td" x="76" y="1166">A2</text>
+<text class="td" x="136" y="1166">Spannung M am LDR</text>
+<text class="td" x="330" y="1166">Helligkeit</text>
+<text class="td" x="76" y="1191">A3</text>
+<text class="td" x="136" y="1191">Schwelle REF</text>
+<text class="td" x="330" y="1191">Anzeige der Schwelle</text>
+<text class="tx" x="76" y="1220">R_NTC = U_A0 · R44 / (U_A1 − U_A0)</text>
+</g>
+<rect class="karte" x="656" y="1016" width="560" height="218" rx="18" />
+<g id="signale">
+<text class="h2" x="684" y="1052">SIGNALE AN J5</text>
+<text class="th" x="684" y="1084">Pin</text>
+<text class="th" x="766" y="1084">Signal</text>
+<text class="th" x="892" y="1084">Bedeutung</text>
+<path class="d gnd fein" d="M684 1093 L1188 1093" />
+<text class="td" x="684" y="1116">D0, D1</text>
+<text class="td" x="766" y="1116">TRIG, ECHO</text>
+<text class="td" x="892" y="1116">Ultraschall HC-SR04P</text>
+<text class="td" x="684" y="1140">D4, D5</text>
+<text class="td" x="766" y="1140">SDA, SCL</text>
+<text class="td" x="892" y="1140">I²C: U42</text>
+<text class="td" x="684" y="1164">D6</text>
+<text class="td" x="766" y="1164">DUNKEL</text>
+<text class="td" x="892" y="1164">LOW = dunkel</text>
+<text class="td" x="684" y="1188">D7</text>
+<text class="td" x="766" y="1188">IMPULS</text>
+<text class="td" x="892" y="1188">Drehzahl, später</text>
+<text class="txm" x="684" y="1220">JP2, JP3 auf dem Knoten offen · D6 sendet beim Booten</text>
+</g>
+<rect class="karte" x="1232" y="1016" width="640" height="218" rx="18" />
+<g id="hinweise">
+<text class="h2" x="1260" y="1052">HINWEISE</text>
+<rect class="marke" x="1260" y="1076" width="7" height="7" />
+<text class="tx" x="1278" y="1086">Dunkel: M sinkt unter REF, U43 zieht DUNKEL auf LOW.</text>
+<rect class="marke" x="1260" y="1101" width="7" height="7" />
+<text class="tx" x="1278" y="1111">R48 gibt Hysterese, gegen Flackern in der Dämmerung.</text>
+<rect class="marke" x="1260" y="1126" width="7" height="7" />
+<text class="tx" x="1278" y="1136">LM393 an 3,3 V: REF höchstens 1,03 V, Grenze 1,3 V (belegt).</text>
+<rect class="marke" x="1260" y="1151" width="7" height="7" />
+<text class="tx" x="1278" y="1161">ADS1115: PGA auf ±4,096 V (001b), sonst fehlt A1.</text>
+<rect class="marke" x="1260" y="1176" width="7" height="7" />
+<text class="tx" x="1278" y="1186">Strom und Spannung an J22 misst U41 am BMS-Knoten.</text>
+<rect class="marke" x="1260" y="1201" width="7" height="7" />
+<text class="tx" x="1278" y="1211">NTC-Prüfwert an J43 bei 25 °C: 1,65 V.</text>
+</g>
+<g id="fuss">
+<text class="txm" x="64" y="1262">Funktionsschaltbild · keine Pinlage auf der Platine · Bezeichner ab 41 · Typen und Werte bis zum Beleg in Stufe 1 Annahme</text>
+<text class="txm" x="1856" y="1262" text-anchor="end">21.11.2026 · 1920 × 1280 · SVG</text>
+</g>
+<g id="leitungsverzeichnis" transform="translate(0 1280)"><rect width="1920" height="1364" fill="white" /><text x="78" y="50" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#087379">SENSORKNOTEN   /   KABELBAUM</text><text x="78" y="104" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:42px;font-weight:700;fill:#19334A">Leitungsverzeichnis</text><text x="78" y="145" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:21px;font-weight:400;fill:#19334A">Farbwahl für den Eigenbau · Linienfarben im Schaltbild zeigen die Netze · beide Aderenden gleich beschriften</text><text x="78" y="185" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41 ↔ J5 ist ein 10-poliges Flachbandkabel. Pin 1 am Dreieck ausrichten. Die JP2- und JP3-Brücken am Sensorknoten sind offen.</text><text x="78" y="213" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Die Strommessung (U41, R43, J41, J42) sitzt am BMS-Knoten, siehe Plan Akku und BMS. J43/1 = NTC_RAUM (U42/A0), J43/2 = NTC_0V (GND). J45 ist ein späterer Ausbau.</text><text x="78" y="241" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Prüfwert zwischen J43/1 und J43/2 bei 3,3 V und R44 = RT41 = 10 kΩ: 1,65 V. Beim Erwärmen sinkt die Spannung.</text><rect x="64" y="283" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="313" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">SEN · Flachband J5 ↔ X41</text><text x="78" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="358" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="370" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="395" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Steuerung</text><text x="380" y="395" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau, Rand rot</text><text x="585" y="395" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="395" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/1</text><text x="1090" y="395" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/1</text><text x="1480" y="395" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · TRIG</text><text x="78" y="432" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal</text><text x="380" y="432" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="432" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="432" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/2</text><text x="1090" y="432" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/2</text><text x="1480" y="432" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · ECHO</text><rect x="64" y="444" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="469" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · I²C</text><text x="380" y="469" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="469" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="469" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/3</text><text x="1090" y="469" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/3</text><text x="1480" y="469" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · SDA</text><text x="78" y="506" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Daten · I²C</text><text x="380" y="506" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="506" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="506" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/4</text><text x="1090" y="506" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/4</text><text x="1480" y="506" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · SCL</text><rect x="64" y="518" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="543" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal</text><text x="380" y="543" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="543" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="543" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/5</text><text x="1090" y="543" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/5</text><text x="1480" y="543" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · DUNKEL</text><text x="78" y="580" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal</text><text x="380" y="580" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="580" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="580" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/6</text><text x="1090" y="580" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/6</text><text x="1480" y="580" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · IMPULS</text><rect x="64" y="592" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="617" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Bezug</text><text x="380" y="617" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="617" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="617" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/9</text><text x="1090" y="617" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/9</text><text x="1480" y="617" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 0V_P</text><text x="78" y="654" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung</text><text x="380" y="654" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="654" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="654" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/10</text><text x="1090" y="654" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/10</text><text x="1480" y="654" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · 3V3</text><rect x="64" y="666" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="691" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="691" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="691" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="691" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/7</text><text x="1090" y="691" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/7</text><text x="1480" y="691" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · NC7</text><text x="78" y="728" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Reserve · unbeschaltet</text><text x="380" y="728" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="728" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,08 mm²</text><text x="730" y="728" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">SEN J5/8</text><text x="1090" y="728" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">X41/8</text><text x="1480" y="728" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">SEN · NC8</text><rect x="64" y="763" width="1792" height="45" rx="5" fill="#DCEBEC" /><text x="78" y="793" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:23px;font-weight:700;fill:#12595C">Externe Messfühler und Geber</text><text x="78" y="838" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Funktion</text><text x="380" y="838" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Aderfarbe</text><text x="585" y="838" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Querschnitt</text><text x="730" y="838" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Start</text><text x="1090" y="838" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Ziel</text><text x="1480" y="838" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:700;fill:#4E6273">Beschriftung</text><rect x="64" y="850" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="875" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung</text><text x="380" y="875" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Violett</text><text x="585" y="875" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,25 mm²</text><text x="730" y="875" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J46/1</text><text x="1090" y="875" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">HC-SR04P VCC</text><text x="1480" y="875" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">US · 3V3</text><text x="78" y="912" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Steuerimpuls</text><text x="380" y="912" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Rosa</text><text x="585" y="912" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,25 mm²</text><text x="730" y="912" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J46/2</text><text x="1090" y="912" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">HC-SR04P TRIG</text><text x="1480" y="912" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">US · TRIG</text><rect x="64" y="924" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="949" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal</text><text x="380" y="949" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="949" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,25 mm²</text><text x="730" y="949" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">HC-SR04P ECHO</text><text x="1090" y="949" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J46/3</text><text x="1480" y="949" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">US · ECHO</text><text x="78" y="986" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Bezug</text><text x="380" y="986" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="986" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,25 mm²</text><text x="730" y="986" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J46/4</text><text x="1090" y="986" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">HC-SR04P GND</text><text x="1480" y="986" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">US · 0V_P</text><rect x="64" y="998" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1023" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Versorgung · Option</text><text x="380" y="1023" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Violett</text><text x="585" y="1023" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,25 mm²</text><text x="730" y="1023" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J45/1</text><text x="1090" y="1023" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Drehzahlgeber 3V3</text><text x="1480" y="1023" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">RPM · 3V3</text><text x="78" y="1060" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Bezug · Option</text><text x="380" y="1060" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1060" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,25 mm²</text><text x="730" y="1060" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J45/2</text><text x="1090" y="1060" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Drehzahlgeber 0V_P</text><text x="1480" y="1060" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">RPM · 0V_P</text><rect x="64" y="1072" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1097" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Impulssignal · Option</text><text x="380" y="1097" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="1097" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,25 mm²</text><text x="730" y="1097" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Drehzahlgeber SIG</text><text x="1090" y="1097" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J45/3</text><text x="1480" y="1097" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">RPM · IMPULS</text><text x="78" y="1134" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Messsignal · Temperatur</text><text x="380" y="1134" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Grau</text><text x="585" y="1134" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,25 mm²</text><text x="730" y="1134" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J43/1 · R44 / U42/A0</text><text x="1090" y="1134" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">RT41 · Messseite</text><text x="1480" y="1134" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">NTC_RAUM</text><rect x="64" y="1146" width="1792" height="37" fill="#F0F4F7" /><text x="78" y="1171" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Fühlerrückleiter</text><text x="380" y="1171" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">Schwarz</text><text x="585" y="1171" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">0,25 mm²</text><text x="730" y="1171" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">RT41 · Rückseite</text><text x="1090" y="1171" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:18px;font-weight:400;fill:#19334A">J43/2 · GND (0V_P)</text><text x="1480" y="1171" style="font-family:DejaVu Sans Mono,monospace;font-size:18px;font-weight:700;fill:#19334A">NTC_0V</text><text x="78" y="1220" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Farben sind Projektfestlegungen. CAN Weiß/Blau folgt dem Kabelbeispiel Beckhoff ZB5200. Grün-Gelb bleibt dem Schutzleiter vorbehalten.</text><text x="78" y="1246" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">¹ Bei Herstelleradern gilt die tatsächliche Belegung.</text><text x="78" y="1272" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Flachband: graue Adern, roter Rand an Pin 1 als Projektwahl. NC = unbeschaltet. Quellen und Geltungsbereich stehen in links.md.</text><text x="78" y="1298" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Querschnitt: Lastpfad 1,5 mm² (mindestens 1,0 für 10 A), Kabelbaum 5 V 0,75 mm² (Kontakte X15), CAN 0,5 mm² (Aderendhülsen Modul-K3).</text><text x="78" y="1324" style="font-family:DejaVu Sans,Arial,sans-serif;font-size:17px;font-weight:400;fill:#4E6273">Flachband 0,08 mm² am vorhandenen Kabel prüfen. 0,25 mm² für Signale ist ein Vorschlag. Hersteller = Originalader, Querschnitt laut Lieferung.</text></g></svg>

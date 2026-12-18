@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+._*
+# Python
+__pycache__/
+*.pyc
+
+# Persoenliche Unterlagen der Bestellungen (Rechnung, Kaufvertrag: Anschrift, Kontaktdaten), nur lokal
+doku/bestellung/*/kosten/
+# zur Sicherheit auch an anderer Stelle unter doku/
+doku/**/*[Rr]echnung*.pdf
+doku/**/*[Kk]aufvertrag*.pdf
+doku/**/*KAUFVERTRAG*.pdf
+
+# Eigene Fotos nur ohne Standortdaten einchecken (exiftool -gps:all= <datei>);
+# unbearbeitete Handyfotos (IMG_*) gar nicht
+IMG_*.heic
+IMG_*.HEIC
+IMG_*.jpg
+IMG_*.JPG

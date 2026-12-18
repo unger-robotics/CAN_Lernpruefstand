@@ -1,0 +1,1 @@
+SES-Import: 139 Leiterbahnen, 9 Durchkontaktierungen, Bauteile unverändert: ja; geschrieben: /var/folders/hk/ymx4p4h16k122t2k1tdfrgtc0000gn/T//ses_kopie.8dDLIT/CAN_Lernpruefstand.kicad_pcb
