@@ -2,7 +2,7 @@
 /* T-L06, Teil modell.js: fremdes Schema gibt einen Hinweis statt eines
  * Absturzes, sinkende Laufzeit heisst Neustart, dazu Historie und die
  * Aenderungsflags je Karte.
- * Lauf aus Code/esp32s3: node --test "web/test/*.test.js" */
+ * Lauf aus firmware/: node --test "web/test/*.test.js" */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const modell = require('../src/js/modell.js');

@@ -7,7 +7,7 @@ wie die Teile zusammenhängen und wo die Einzelheiten stehen. Die Entscheidungen
 Entwürfen unter `entwurf/`. Bedienen und Ablesen des Prüfstands beschreibt `benutzerinfo.md`.
 
 Kennzeichnung wie in der README: [gemessen], [erwartet], [abgeleitet], [Einschätzung]. `Datei:Zeile` bezieht sich auf
-`Code/esp32s3/` und gilt für `adf0f13`.
+`firmware/` und gilt für `adf0f13`.
 
 ## 1 Stand
 
@@ -62,7 +62,7 @@ Die Entwürfe bauen aufeinander auf: Was 2a festlegt, gilt in 2b und 3 weiter, s
 | cantools | 43.0.2 in `.venv/` | eigener Python-Kontext, `make can-venv`; nur für `make can` und `make test` |
 | node | für `web/test` (hier v24) | `node --test`, kein npm |
 
-| Ziel (`make -C Code/esp32s3 …`) | Wirkung |
+| Ziel (`make -C firmware …`) | Wirkung |
 |---|---|
 | `hilfe` (Vorgabe) | Ziele, Dashboard-Adressen, Bauvariante – baut nichts |
 | `bauen ENV=…` | `pio run -e $(ENV)`; der Vorbau baut das Dashboard und die Bau-Kennung mit |
@@ -110,9 +110,10 @@ Die Entwürfe bauen aufeinander auf: Was 2a festlegt, gilt in 2b und 3 weiter, s
 1. `src/dashboard.html` aus `web/src` bauen, nur bei geänderten Bytes;
 2. `FLASH_GEBAUT_MB` aus `upload.flash_size` der Board-Definition;
 3. `src/konfig/bau_kennung.h` (gitignoriert) mit der Bau-Kennung: Kurzhash, `+` bei nicht committeten Änderungen unter
-   `Code/esp32s3`, Bauzeit MMTThhmm – 16 Zeichen.
+   `firmware/`, Bauzeit MMTThhmm – 16 Zeichen.
 
-**Zugangsdaten:** `src/net/wlan.cpp:19` bindet `src/zugang.h` über `__has_include` ein. Fehlt sie, entsteht ein offener Access Point.
+**Zugangsdaten:** `src/net/wlan.cpp:19` bindet `src/zugang.h` über `__has_include` ein. Fehlt sie, bleibt das WLAN aus (seit 19.12.2026; vorher entstand ein offener Access Point). Einen Access Point gibt es
+nur mit `AP_PASSWORT` (WPA2) oder ausdrücklich offen mit `AP_OFFEN_ERLAUBT`; der Platzhalter der Vorlage bricht den Bau ab.
 Die Datei ist gitignoriert; `AP_PASSWORT` muss 8–63 Zeichen haben, sonst bricht der Bau ab.
 
 ## 5 Architektur

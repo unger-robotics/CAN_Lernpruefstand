@@ -6,7 +6,7 @@
  * kuerzeste gemessene Druck dauerte 44 ms. Jede Folge muss genau eine
  * entprellte Flanke je Richtung ergeben.
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

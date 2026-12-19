@@ -4,7 +4,7 @@
  * eine bekannte Folge mit einem Wert je Fach; Werte im Ueberlauffach; ein Fach, das
  * bei 65 535 saettigt (docs/entwurf/stufe-2a.md, 2.5).
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

@@ -481,7 +481,7 @@ Das vorhandene `main(4).cpp` enthält Webhandler für LED, Blinken, Leuchtanteil
 
 Die künftige Anzeige muss mindestens Tasterzustand, Sendezähler, letzten angewendeten Zähler, Rückmeldungsalter, Leuchtanteil, Frequenz, Betriebsart und CAN-Fehlerzustand trennen. `0 %` ist nicht automatisch „Verbindung ausgefallen“: Es kann auch ein gültiger Aus-Befehl sein.
 
-Die beiden Geräte erhalten verschiedene Hostnamen, beispielsweise `can-a` und `can-b`, statt zweimal `amr-esp32s3`. Ohne Zugangskonfiguration eröffnet der vorhandene Code einen offenen Access Point. Für einen weiterverwendeten Dashboard-Betrieb wird deshalb eine bewusste Netzkonfiguration mit getrennten Gerätenamen und geschütztem Zugang vorgesehen. Der Browser transportiert keine CAN-Befehle zwischen den Boards. [^F2-netz]
+Die beiden Geräte erhalten verschiedene Hostnamen, beispielsweise `can-a` und `can-b`, statt zweimal `amr-esp32s3`. Ohne Zugangskonfiguration eröffnete der damalige Code einen offenen Access Point; seit 19.12.2026 bleibt das WLAN dann aus. Für einen weiterverwendeten Dashboard-Betrieb wird deshalb eine bewusste Netzkonfiguration mit getrennten Gerätenamen und geschütztem Zugang vorgesehen. Der Browser transportiert keine CAN-Befehle zwischen den Boards. [^F2-netz]
 
 ## 12. Zeitverhalten und Fehlerreaktion
 

@@ -79,7 +79,7 @@ Die gewählten Teile stehen im Abschnitt „Bauteilliste“.
 
 ## Verbindungen je Knoten
 
-Diese Tabelle ist verbindlich und darf nicht geändert werden. Die Firmware in `automatisiertes-fahren/Code/esp32s3` baut auf dieser Belegung auf. Die Spalte „Modul-Kontakt“ ist am 14.11.2026 ergänzt worden (Festlegung F4).
+Diese Tabelle ist verbindlich und darf nicht geändert werden. Die Firmware in `firmware/` baut auf dieser Belegung auf. Die Spalte „Modul-Kontakt“ ist am 14.11.2026 ergänzt worden (Festlegung F4).
 
 | Netz | XIAO-Pin | GPIO | Modul-Pin | Modul-Kontakt | Richtung |
 |-------|----------|------|-----------|---------------|----------------------|

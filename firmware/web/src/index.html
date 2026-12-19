@@ -143,8 +143,8 @@
 
     <section class="card board s5" aria-labelledby="h-board">
       <div class="sec-head"><span class="idx">04</span><h2 id="h-board">Board &amp; WLAN</h2><span class="note" id="bd-bau"></span></div>
-      <div class="callout warn" id="ap-warnung" hidden><span class="t">Access Point offen</span>Ohne
-        <code>AP_PASSWORT</code> in <code>src/zugang.h</code> kann jedes Gerät in Reichweite schalten.</div>
+      <div class="callout warn" id="ap-warnung" hidden><span class="t">Access Point offen</span>Mit
+        <code>AP_OFFEN_ERLAUBT</code> in <code>src/zugang.h</code> kann jedes Gerät in Reichweite schalten.</div>
       <table>
         <tbody>
           <tr><th scope="row">Chip</th><td id="bd-chip">–</td></tr>
@@ -244,7 +244,7 @@
 <footer class="site"><div class="wrap">
   <div>Soll = Zustand der Firmware · Ist = digitalRead-Abtastung am Pad D0, kein Oszilloskop ·
     Helligkeit nicht gemessen · Frequenz laut LEDC-Treiber.</div>
-  <div>Quelle <code>Code/esp32s3/src/</code> · Seite <code>web/src/</code> → <code>src/dashboard.html</code> ·
+  <div>Quelle <code>firmware/src/</code> · Seite <code>web/src/</code> → <code>src/dashboard.html</code> ·
     parallel bedienbar über den seriellen Monitor (<code>s</code>, <code>l</code>, <code>b</code>, <code>t</code>).</div>
   <div class="sig">AMR Dashboard Serie · #0B131E / #00E5FF / #00FF66 / #FF8A3D · Oswald + JetBrains Mono</div>
 </div></footer>

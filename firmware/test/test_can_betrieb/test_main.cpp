@@ -8,7 +8,7 @@
  * waehrend der Flut (5.4), auch ueber den Ueberlauf von millis. Seit Stufe 3 der Wechsel des
  * Formats (docs/entwurf/stufe-3.md, 7.1).
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

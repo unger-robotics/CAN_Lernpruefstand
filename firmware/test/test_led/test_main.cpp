@@ -6,7 +6,7 @@
  * T-L03: tastgrad() fuer aktiv LOW -- 0 % -> 255, 50 % -> 128, 100 % -> 0; die
  *        README (D6) nennt fuer 20 % den Wert 205.
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

@@ -6,7 +6,7 @@
  * nach Format: im Format FD gilt ein Classic-Rahmen nicht und umgekehrt, die Diagnose nie im
  * Format Classic (docs/entwurf/stufe-3.md, 2.1, 8 und 11).
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

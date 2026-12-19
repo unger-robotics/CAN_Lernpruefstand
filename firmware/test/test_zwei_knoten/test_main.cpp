@@ -22,7 +22,7 @@
  * Format FD (Stufe 3): dazu X_DIAGNOSE je Sekunde als Rang 3 (docs/entwurf/stufe-3.md, 9 und 11). Damit
  * sie in die Fenster faellt, schwingen die Szenarien FD 1000 Ticks ein; es gelten dieselben Grenzen.
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

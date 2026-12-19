@@ -9,7 +9,7 @@
  * verloren (empfangen + Luecken = gesendet); Beginn ohne Anfang; Abbruch durch Abwesenheit,
  * Neustart (mit und ohne Flag) und Moduswechsel; die Schleife laesst ihn aus; beide fluten.
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

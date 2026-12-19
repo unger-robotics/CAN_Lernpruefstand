@@ -1,6 +1,7 @@
 /* WLAN -- Heimnetz oder Access Point, Adresse und Statuszeilen.
  *
- * Zweck:          Verhalten wie seit 2026-09-10 (README "Zugang"); Automat:
+ * Zweck:          Verhalten laut README "Zugang" (seit 2026-12-19 ohne offenen
+ *                 Access Point, ausser mit AP_OFFEN_ERLAUBT); Automat:
  *                 docs/entwurf/architektur.md, Abschnitt 6.7. Startet mDNS und
  *                 ueber http_server_starten() den Webserver, sobald ein Netz steht.
  * Besitzer-Task:  task_http; vor dem Start der Tasks setup().

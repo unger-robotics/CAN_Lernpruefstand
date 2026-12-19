@@ -240,13 +240,18 @@ blockiert `s` und kann das nicht zeigen.
 Ablegen eines Tasterereignisses – dazu, sobald der gelesene Tastgrad wechselt (Abschnitt 6.2), also
 höchstens einmal je Schaltung. `live_offen` wird wie heute nur beim Senden und Anmelden gezählt.
 
-### 6.7 Netz (`net/wlan`) – unverändert
+### 6.7 Netz (`net/wlan`) – geändert 2026-12-19
+
+Ein Access Point ist nur erlaubt mit `AP_PASSWORT` oder `AP_OFFEN_ERLAUBT` („AP erlaubt“). Vorher öffnete
+das Board ohne `src/zugang.h` einen Access Point ohne Passwort.
 
 | von          | Ereignis                     | nach         | Ausgang                                         |
 |--------------|------------------------------|--------------|-------------------------------------------------|
-| – (ohne `WLAN_SSID`) | Start                | access_point | `softAP`, mDNS, Server, Zeile                   |
+| – (ohne `WLAN_SSID`, AP erlaubt) | Start    | access_point | `softAP`, mDNS, Server, Zeile                   |
+| – (ohne `WLAN_SSID`, kein AP) | Start       | aus          | `WiFi.mode(WIFI_OFF)`, Zeile `WLAN AUS`, kein Server |
 | verbinde     | `WL_CONNECTED`               | heimnetz     | mDNS, Server, Zeile mit Dauer und IP            |
-| verbinde     | 15 s ohne Verbindung         | access_point | `disconnect(true)`, `softAP`, Zeile             |
+| verbinde     | 15 s ohne Verbindung, AP erlaubt | access_point | `disconnect(true)`, `softAP`, Zeile         |
+| verbinde     | 15 s ohne Verbindung, kein AP | verbinde    | `disconnect(false)`, neues `begin()`, Zeile nur beim ersten Mal |
 | heimnetz     | Verbindung wechselt          | heimnetz     | Zeile „verloren“ oder „wieder verbunden“        |
 | access_point | 1 s vergangen, Geräte anders | access_point | Zeile mit Geräteanzahl                          |
 
@@ -420,7 +425,7 @@ trotzdem. Neu `make test` (`pio test -e native`, `node --test "web/test/*.test.j
 4. ~~**K2-Skripte**~~ (§12.4) – geklärt in `stufe-2a.md` §1: sie liegen nur auf dem Pi 5 und sind nicht
    nach GitHub gepusht (`amr-projekt/transfer/auswertung-k2.md`); `ssh amr` lief am 2026-09-12 zweimal in
    einen Timeout, und auf GitHub fehlen sie ebenfalls (nur `main`, den K2-Commit `7dd12bf` gibt es dort nicht). Generator und Check sind nach der dortigen Beschreibung nachgebaut, cantools 43.0.2 liegt
-   in `Code/esp32s3/.venv/`.
+   in `firmware/.venv/`.
 5. **Phasenstarre Verdrängung der Pegelprobe** [abgeleitet]. Der 1-ms-Tick und der LEDC-Takt
    hängen am selben Quarz. Bei 1 kHz fällt jede Verdrängung durch `task_anwendung` auf dieselbe
    PWM-Phase, bei 5 kHz ebenso (5 Perioden je Tick); der fehlende Phasenbereich verschiebt den

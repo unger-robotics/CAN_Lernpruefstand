@@ -39,7 +39,8 @@ Zwei Firmware-Familien sprechen CAN:
 | B | XIAO ESP32S3 Standard oder Sense, 8 MB | `E8:06:90:A0:E5:14` | `knoten_b_fd` |
 
 Beide sind ohne `src/zugang.h` gebaut, spannen also je einen offenen Access Point auf [abgeleitet: die Datei fehlt im
-Arbeitsbaum, `T-L12.md` 5.8].
+Arbeitsbaum, `T-L12.md` 5.8]. Das gilt für den damals geflashten Stand. Seit 19.12.2026 bleibt das WLAN ohne `src/zugang.h`
+aus, einen offenen Access Point gibt es nur noch mit `AP_OFFEN_ERLAUBT` (README „Zugang“); wirksam erst nach neuem Flashen.
 
 ## 2 Aufbau
 
@@ -84,11 +85,11 @@ Arbeitsbaum, `T-L12.md` 5.8].
 **Flashen überschreibt, was auf dem Board liegt, und läuft nie automatisch.** Die Schritte aus der Wurzel des Repos:
 
 ```bash
-make -C Code/esp32s3 ports                        # Port und Seriennummer je Board -- ohne Neustart
-make -C Code/esp32s3 bauen   ENV=knoten_a_fd      # nur übersetzen
-make -C Code/esp32s3 flashen ENV=knoten_a_fd PORT=/dev/cu.usbmodem101    # Port von A laut make ports
-make -C Code/esp32s3 flashen ENV=knoten_b_fd PORT=/dev/cu.usbmodem1101   # Port von B laut make ports
-make -C Code/esp32s3 monitor ENV=knoten_a_fd PORT=/dev/cu.usbmodem101    # serielle Ausgabe, Ende mit Strg-C
+make -C firmware ports                        # Port und Seriennummer je Board -- ohne Neustart
+make -C firmware bauen   ENV=knoten_a_fd      # nur übersetzen
+make -C firmware flashen ENV=knoten_a_fd PORT=/dev/cu.usbmodem101    # Port von A laut make ports
+make -C firmware flashen ENV=knoten_b_fd PORT=/dev/cu.usbmodem1101   # Port von B laut make ports
+make -C firmware monitor ENV=knoten_a_fd PORT=/dev/cu.usbmodem101    # serielle Ausgabe, Ende mit Strg-C
 ```
 
 - **Ports wechseln mit dem Steckplatz**, die Seriennummer nicht. Vor jedem Flash `make ports` und die Seriennummer mit der
@@ -96,7 +97,7 @@ make -C Code/esp32s3 monitor ENV=knoten_a_fd PORT=/dev/cu.usbmodem101    # serie
 - **A bekommt Rolle A, B Rolle B.** Laufen beide als dieselbe Rolle, senden sie dieselben Kennungen: `rx_fremd` steigt, TEC steigt.
 - **Beide Boards aus demselben Commit** und einzeln nacheinander flashen. Solange nur eines umgeflasht ist, laufen 1 Mbit/s und
   500 kbit/s gegeneinander: Fehlerrahmen, TEC und REC steigen, Bus-Off ist möglich. Danach beide zurücksetzen (`T-L12.md` 0.4).
-- **Heimnetz statt Access Point:** `make -C Code/esp32s3 zugang` legt `src/zugang.h` aus der Vorlage an. Die Platzhalter
+- **Heimnetz statt Access Point:** `make -C firmware zugang` legt `src/zugang.h` aus der Vorlage an. Die Platzhalter
   ersetzen, dann neu bauen und flashen. `make bauen` nennt vor dem Bau, welche Variante entsteht.
 - **Das Öffnen des Ports kann das Board neu starten.** Beim Mitlesen mit pyserial kam das vor [gemessen 2026-09-10,
   README „Prüfschritte“]. Den Kopf holt dann der Neustart; sonst die Reset-Taste drücken.
@@ -184,7 +185,7 @@ Gerät kein Internet; die Seite nimmt dann Systemschriften.
 - **Karten 05 und 06** erscheinen nur in Knoten-Builds.
 - **Urteil der Karte 06:** L1 p95 höchstens 5 ms, in der Schleife höchstens 3 ms.
 - **Die Pegelprobe an D0** läuft im Sekundentakt nur, solange das Dashboard offen ist; sonst nur auf `s`.
-- **Ohne Anmeldung:** Jeder im selben WLAN kann schalten, beim offenen Access Point jeder in Reichweite.
+- **Ohne Anmeldung:** Jeder im selben WLAN kann schalten, beim offenen Access Point (`AP_OFFEN_ERLAUBT`) jeder in Reichweite.
 
 ### 5.4 HTTP
 
@@ -340,7 +341,7 @@ Quittungen fielen in den ersten Tick, und derselbe Build zeigte in einem früher
   an jeder festen Stelle zweimal (`T-L09.md`, nach T-L07 G2).
 - **Heap:** Die Niedrigmarke fällt beim Laden der Dashboards um rund 20 kB und bleibt dann stehen – kein Leck, soweit bisher
   beobachtet [gemessen und Einschätzung, `T-L12.md` B7].
-- **Dashboard ohne Schutz:** kein Passwort am offenen Access Point, keine Anmeldung, nur HTTP.
+- **Dashboard ohne Schutz:** keine Anmeldung, nur HTTP; kein Passwort, wenn der Access Point mit `AP_OFFEN_ERLAUBT` offen gebaut ist.
 - **Nicht gemessen:** die Bitbreite mit dem Oszilloskop (T-L12 6.10), die Zeit vom Druck bis zum Leuchten der LED (LNFA-02, T-L09 §5
   ausgelassen), die Route `/api/can_format` per `curl` (T-L12 5.8).
 

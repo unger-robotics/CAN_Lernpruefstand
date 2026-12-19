@@ -9,7 +9,7 @@
  * Alive-Ueberlauf ohne Verlust, doppelter Alive, Neustart des Partners; Status und
  * Taster nur bei Aenderung; Ruecksetzen nach einem Moduswechsel.
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

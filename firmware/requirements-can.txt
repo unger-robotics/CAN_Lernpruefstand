@@ -1,4 +1,4 @@
-# cantools fuer den Signalkatalog src/can/lab_can.dbc -- nur in Code/esp32s3/.venv/,
+# cantools fuer den Signalkatalog src/can/lab_can.dbc -- nur in firmware/.venv/,
 # angelegt mit `make can-venv`. Ein eigener Python-Kontext: weder System-Python
 # noch die venvs des Repos (CLAUDE.md, Abschnitt Bauen).
 #

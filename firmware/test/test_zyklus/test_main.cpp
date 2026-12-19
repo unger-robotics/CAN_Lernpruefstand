@@ -7,7 +7,7 @@
  * ruhiger Tick, Rangfolge und Deckel, Schranke auch nach dem Mindestabstand, das Raster nach dem
  * Weichen und die Schleife auf dem Host mit einem Druck bei jedem Versatz gegen den Plan.
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

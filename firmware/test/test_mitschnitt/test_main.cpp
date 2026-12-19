@@ -4,7 +4,7 @@
  * weiter; Empfang und TEF gemischt nach dem Stempel geordnet, auch ueber den Ueberlauf des Time Base
  * Counter; gleiche Stempel bleiben in Ankunftsreihenfolge (docs/entwurf/stufe-3.md, 18.5).
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

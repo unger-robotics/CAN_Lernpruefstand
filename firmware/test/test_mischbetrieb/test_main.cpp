@@ -4,7 +4,7 @@
  * PARTNER_TIMEOUT_MS ohne Hinweis, auch ueber den Ueberlauf von millis; ein neuer Beginn danach;
  * Zuruecksetzen ohne Uebergang (docs/entwurf/stufe-3.md, 8 und 11).
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

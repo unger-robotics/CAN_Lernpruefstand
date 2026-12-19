@@ -7,7 +7,7 @@
  * Tickende mit den Rahmen des Ticks; beide im selben Tick; eine Quittung zu einem anderen
  * Zaehler; jeder Satz nur einmal.
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

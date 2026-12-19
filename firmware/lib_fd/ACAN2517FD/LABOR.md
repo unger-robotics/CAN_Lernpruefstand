@@ -39,5 +39,5 @@ Warum es die Kopie gibt: `docs/entwurf/stufe-3.md`, 2.6 und 18.4.
 Die Unterschiede zeigt:
 
 ```bash
-diff -ru .pio/libdeps/knoten_a/ACAN2517FD/src lib_fd/ACAN2517FD/src   # aus Code/esp32s3, nach einem Bau von knoten_a
+diff -ru .pio/libdeps/knoten_a/ACAN2517FD/src lib_fd/ACAN2517FD/src   # aus firmware/, nach einem Bau von knoten_a
 ```

@@ -77,7 +77,7 @@ Handshake mit Rückfall.
 
 16 ASCII-Zeichen, etwa `04f3e51+09162211`:
 - **Zeichen 1–7:** Kurzhash von `HEAD` (`git rev-parse --short=7`);
-- **Zeichen 8:** `+`, wenn unter `Code/esp32s3` nicht committete Änderungen an versionierten Dateien liegen, sonst Leerzeichen;
+- **Zeichen 8:** `+`, wenn unter `firmware/` nicht committete Änderungen an versionierten Dateien liegen, sonst Leerzeichen;
 - **Zeichen 9–16:** Bauzeit MMTThhmm des Rechners.
 
 `tools/pio_vorbau.py` schreibt `src/konfig/bau_kennung.h` (gitignoriert), nur bei geänderten Bytes. `src/konfig/bau.cpp` bindet

@@ -147,20 +147,20 @@ der Automat rechnet den Tastgrad, `src/hal/led_pwm.cpp` schreibt ihn. Zwei Dinge
 ## Bauen, Flashen, Monitor
 
 ```bash
-make -C Code/esp32s3                  # Zielliste, baut nichts
-make -C Code/esp32s3 bauen            # nur übersetzen (ENV=solo), baut das Dashboard mit
-make -C Code/esp32s3 bauen ENV=knoten_a   # Knoten A mit CAN
-make -C Code/esp32s3 bauen ENV=knoten_b   # Knoten B mit CAN (Stufe 2b)
-make -C Code/esp32s3 test             # Host-Tests: Signalkatalog, Kerne (Unity), Dashboard (node) -- ohne Board
-make -C Code/esp32s3 dashboard        # nur src/dashboard.html aus web/src
-make -C Code/esp32s3 can-venv         # .venv/ mit cantools anlegen -- einmal, braucht Netz
-make -C Code/esp32s3 can              # Generat und Signalkatalog aus src/can/lab_can.dbc
-make -C Code/esp32s3 can-pruefen      # Signalkatalog in zehn Schritten prüfen
-make -C Code/esp32s3 flashen          # auf das Board -- nie automatisch
-make -C Code/esp32s3 monitor          # serielle Ausgabe, Ende mit Strg-C
-make -C Code/esp32s3 zugang           # src/zugang.h aus der Vorlage -- überschreibt nie
-make -C Code/esp32s3 ports            # je /dev/cu.usbmodem* die USB-Seriennummer (MAC) -- ohne Reset
-make -C Code/esp32s3 flashen ENV=knoten_a PORT=/dev/cu.usbmodem101
+make -C firmware                  # Zielliste, baut nichts
+make -C firmware bauen            # nur übersetzen (ENV=solo), baut das Dashboard mit
+make -C firmware bauen ENV=knoten_a   # Knoten A mit CAN
+make -C firmware bauen ENV=knoten_b   # Knoten B mit CAN (Stufe 2b)
+make -C firmware test             # Host-Tests: Signalkatalog, Kerne (Unity), Dashboard (node) -- ohne Board
+make -C firmware dashboard        # nur src/dashboard.html aus web/src
+make -C firmware can-venv         # .venv/ mit cantools anlegen -- einmal, braucht Netz
+make -C firmware can              # Generat und Signalkatalog aus src/can/lab_can.dbc
+make -C firmware can-pruefen      # Signalkatalog in zehn Schritten prüfen
+make -C firmware flashen          # auf das Board -- nie automatisch
+make -C firmware monitor          # serielle Ausgabe, Ende mit Strg-C
+make -C firmware zugang           # src/zugang.h aus der Vorlage -- überschreibt nie
+make -C firmware ports            # je /dev/cu.usbmodem* die USB-Seriennummer (MAC) -- ohne Reset
+make -C firmware flashen ENV=knoten_a PORT=/dev/cu.usbmodem101
 ```
 
 `flashen` greift auf Hardware zu und läuft nie automatisch mit — dieselbe Klasse wie
@@ -569,7 +569,7 @@ So am Board gesehen, auf B wortgleich mit `Knoten B` [gemessen 2026-09-18, `T-L1
 
 - **`X_DIAGNOSE`** (0x140/0x141, 64 Byte) geht im Format FD einmal je Sekunde hinaus: Heap frei und minimal, längster
   `handleClient()` (beides je Sekunde aus `task_http` über ein Postfach), Takt max, RTT p50/p95/max und die Bau-Kennung.
-- **Bau-Kennung:** 16 Zeichen, etwa `c0f26ac+09162250` – Kurzhash, `+` bei nicht committeten Änderungen unter `Code/esp32s3`,
+- **Bau-Kennung:** 16 Zeichen, etwa `c0f26ac+09162250` – Kurzhash, `+` bei nicht committeten Änderungen unter `firmware/`,
   Bauzeit MMTThhmm. `tools/pio_vorbau.py` schreibt sie vor jedem Bau nach `src/konfig/bau_kennung.h` (gitignoriert). Das JSON
   trägt sie als `knoten.kennung`.
 - **Anzeige:** `p` (Zeile `Diagnose`), Karte 06 (Block „Partner · Diagnose über CAN FD“), JSON `partner.diagnose` – bis zur
@@ -628,15 +628,19 @@ solange diese Verbindung fehlt, fragt die Seite `/api/zustand` alle 300 ms ab.
 ### Zugang
 
 ```bash
-make -C Code/esp32s3 zugang    # legt src/zugang.h aus src/konfig/zugang_vorlage.h an
+make -C firmware zugang    # legt src/zugang.h aus src/konfig/zugang_vorlage.h an
 # Platzhalter ersetzen, dann bauen und flashen
 ```
 
 | in `src/zugang.h`            | Wirkung                                                                              |
 |------------------------------|--------------------------------------------------------------------------------------|
-| `WLAN_SSID`, `WLAN_PASSWORT` | erst das Heimnetz; ohne Verbindung nach 15 s (`WLAN_TIMEOUT_MS`) ein Access Point    |
-| `AP_PASSWORT`                | Access Point mit WPA2; 8 bis 63 Zeichen, sonst bricht der Bau ab (`static_assert`)   |
-| Datei fehlt                  | sofort ein Access Point **ohne Passwort** — seriell und im Dashboard als Warnung     |
+| `WLAN_SSID`, `WLAN_PASSWORT` | erst das Heimnetz; ohne Verbindung nach 15 s (`WLAN_TIMEOUT_MS`) ein Access Point, wenn einer erlaubt ist, sonst weitere Versuche |
+| `AP_PASSWORT`                | Access Point mit WPA2; 8 bis 63 Zeichen und nicht der Platzhalter der Vorlage, sonst bricht der Bau ab (`static_assert`) |
+| `AP_OFFEN_ERLAUBT`           | nur ohne `AP_PASSWORT`: Access Point **ohne Passwort**, für einen abgeschirmten Laboraufbau — seriell und im Dashboard als Warnung |
+| Datei fehlt                  | kein WLAN; seriell die Zeile `WLAN AUS`, Bedienung nur über USB                      |
+
+Bis 19.12.2026 öffnete das Board ohne `src/zugang.h` sofort einen Access Point ohne Passwort. Boards,
+die mit einem älteren Stand ohne `src/zugang.h` geflasht sind, tun das weiter, bis sie neu geflasht werden.
 
 `src/zugang.h` ist gitignoriert, versioniert ist nur die Vorlage. Passwörter gibt die Firmware
 nirgends aus. `make bauen` nennt vor dem Bau, welche Variante entsteht.
@@ -724,8 +728,8 @@ Seit Stufe 3 kommen nur Felder dazu, das Schema bleibt v2 (`docs/entwurf/stufe-3
 
 **Grenzen.**
 
-- Keine Anmeldung, nur HTTP: jeder im selben Netz kann schalten, beim offenen Access Point jeder
-  in Reichweite. CORS bleibt aus.
+- Keine Anmeldung, nur HTTP: jeder im selben Netz kann schalten, beim offenen Access Point
+  (`AP_OFFEN_ERLAUBT`) jeder in Reichweite. CORS bleibt aus.
 - Der Webserver des Kerns bedient einen Client zur Zeit, und solange er sendet, steht `task_http` –
   seit Stufe 1 nur sie: Taster, LED und Blinktest laufen in `task_anwendung` weiter, eine Schaltung
   aus dem Dashboard wartet. Wie lange, zeigt die Karte 04 (`tasks.http_max_ms`).

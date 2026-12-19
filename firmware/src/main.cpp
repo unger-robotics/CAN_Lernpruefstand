@@ -33,11 +33,11 @@
  *   task_http       Core 0, Prio 2   WLAN, Webserver, Live-Push, CLI, Serial -- hier
  *
  * Zugang: src/zugang.h, gitignoriert, Vorlage src/konfig/zugang_vorlage.h
- * (make -C Code/esp32s3 zugang). Ohne die Datei oeffnet das Board einen
- * offenen Access Point.
+ * (make -C firmware zugang). Ohne die Datei bleibt das WLAN aus; einen
+ * offenen Access Point gibt es nur mit AP_OFFEN_ERLAUBT.
  *
- * Bauen:   make -C Code/esp32s3 bauen
- * Flashen: make -C Code/esp32s3 flashen    (nie automatisch)
+ * Bauen:   make -C firmware bauen
+ * Flashen: make -C firmware flashen    (nie automatisch)
  */
 #include <Arduino.h>
 #include <freertos/FreeRTOS.h>

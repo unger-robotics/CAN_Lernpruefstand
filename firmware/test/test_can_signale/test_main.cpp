@@ -9,7 +9,7 @@
  * Alles im Format Classic -- Diagnose und Format prueft test_can_fd (Stufe 3).
  * Den Katalog selbst prueft tools/can_dbc_check.py (make can-pruefen).
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

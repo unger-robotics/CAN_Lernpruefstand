@@ -32,9 +32,9 @@ endif
 # Welche Netzvariante gebaut wird, entscheidet allein, ob src/zugang.h existiert
 # (main.cpp: __has_include). Die Zeile dient nur der Orientierung vor dem Bau.
 ifeq ($(wildcard src/zugang.h),)
-ZUGANG := ohne src/zugang.h -- nur Access Point, offen
+ZUGANG := ohne src/zugang.h -- WLAN aus, Bedienung seriell
 else
-ZUGANG := mit src/zugang.h -- Heimnetz laut WLAN_SSID, sonst Access Point
+ZUGANG := mit src/zugang.h -- Heimnetz laut WLAN_SSID, Access Point nur mit AP_PASSWORT
 endif
 
 .DEFAULT_GOAL := hilfe

@@ -6,7 +6,7 @@
  * moeglich, die SSID aus 32 Steuerzeichen -- er muss in JSON_PUFFER_BYTE passen,
  * sonst antwortete das Board mit 500.
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

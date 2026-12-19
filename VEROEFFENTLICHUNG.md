@@ -7,6 +7,10 @@ Diese Fassung ist am 18.12.2026 aus dem privaten Arbeitsrepository erzeugt, Stan
 - `firmware/images/CAN_FDCAN_esp32.HEIC`: GPS- und XMP-Daten entfernt (`exiftool -gps:all= -xmp:all=`), Bild unverändert.
 - Neu: `LICENSE`, `LICENSES/CERN-OHL-S-2.0.txt` (Wortlaut aus der SPDX-Lizenzliste), `LICENSES/MIT.txt`, diese Datei, `.gitignore` in `knoten/referenzen/` und `doku/datenblaetter/`, Regel gegen unbearbeitete Handyfotos in `.gitignore`.
 
+## Nachgetragen aus dem Arbeitsrepository
+
+- 19.12.2026, Arbeitsrepository Commit `4f2a173`: kein offener WLAN-Access-Point mehr ohne `src/zugang.h` (WLAN aus, offener AP nur mit `AP_OFFEN_ERLAUBT`), Platzhalter-Passwort bricht den Bau ab, `espressif32@7.1.2` gepinnt, Pfad `make -C firmware` statt `make -C Code/esp32s3`. Nur diese Änderungen sind übernommen, nicht der übrige neuere Stand des Arbeitsrepositorys.
+
 ## Nicht enthalten
 
 Die Dateien sind urheberrechtlich geschützt und dürfen nicht ohne Erlaubnis weitergegeben werden. Herkunft, URL und SHA-256 stehen weiter in `knoten/referenzen/QUELLEN.csv` (zitiert als „Nr. …“) bzw. in `doku/datenblaetter/INDEX.md`. Mit der SHA-256 lässt sich prüfen, ob eine neu geladene Datei dieselbe ist. Verweise in der Dokumentation auf diese Dateien führen hier ins Leere.

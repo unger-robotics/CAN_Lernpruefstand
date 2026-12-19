@@ -4,7 +4,7 @@
  * vielen Stopfbits, die ein Python-Skript unabhaengig nachgerechnet hat; Rahmen und Kennungen; Auswertung
  * lueckenlos, mit fremdem Eintrag, SEQ-Luecke, fehlender TEF und eigenem Echo; Trennung der Bitzeiten.
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

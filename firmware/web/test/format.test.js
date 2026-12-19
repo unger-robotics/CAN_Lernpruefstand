@@ -1,7 +1,7 @@
 'use strict';
 /* T-L06, Teil format.js: Texte des Dashboards, Beispiele aus den Karten und
  * aus den Werten der README (Tastgrad HIGH 128/256 bei 50 %, 205/256 bei 20 %).
- * Lauf aus Code/esp32s3: node --test "web/test/*.test.js" */
+ * Lauf aus firmware/: node --test "web/test/*.test.js" */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const f = require('../src/js/format.js');

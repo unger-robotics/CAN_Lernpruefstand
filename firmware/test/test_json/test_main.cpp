@@ -4,7 +4,7 @@
  * antwortet dann mit 500 statt mit abgeschnittenem JSON. Zeichenketten werden
  * nach RFC 8259 maskiert -- die SSID aus zugang.h darf alles enthalten.
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 

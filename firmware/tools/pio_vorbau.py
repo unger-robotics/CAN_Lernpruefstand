@@ -12,7 +12,7 @@ Laeuft vor jedem Bau der Umgebung, die ihn eintraegt, im Python von PlatformIO
    (cores/esp32/Esp.cpp, getFlashChipSize), und die meldet auf dem Labor-Board
    16 MB [gemessen 2026-09-10, README].
 3. src/konfig/bau_kennung.h (gitignoriert) mit der Bau-Kennung: Kurzhash von HEAD,
-   "+" bei nicht committeten Aenderungen an versionierten Dateien unter Code/esp32s3,
+   "+" bei nicht committeten Aenderungen an versionierten Dateien unter firmware/,
    sonst ein Leerzeichen, dahinter die Bauzeit MMTThhmm -- 16 Zeichen, etwa
    "04f3e51+09162211" (docs/entwurf/stufe-3.md, 2.4). Ohne git "kein git " und die
    Bauzeit. Geschrieben wird nur bei geaenderten Bytes; nur src/konfig/bau.cpp

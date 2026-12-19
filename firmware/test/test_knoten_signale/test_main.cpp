@@ -5,7 +5,7 @@
  * Laufzeit in Sekunden und Stufe (docs/entwurf/stufe-2a.md, 6); Diagnose mit Postfach, Kennung und
  * gesaettigter RTT (docs/entwurf/stufe-3.md, 5.1).
  *
- * Lauf: make -C Code/esp32s3 test   (pio test -e native)
+ * Lauf: make -C firmware test   (pio test -e native)
  */
 #include <unity.h>
 
