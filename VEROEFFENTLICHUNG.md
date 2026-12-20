@@ -10,6 +10,7 @@ Diese Fassung ist am 18.12.2026 aus dem privaten Arbeitsrepository erzeugt, Stan
 ## Nachgetragen aus dem Arbeitsrepository
 
 - 19.12.2026, Arbeitsrepository Commit `4f2a173`: kein offener WLAN-Access-Point mehr ohne `src/zugang.h` (WLAN aus, offener AP nur mit `AP_OFFEN_ERLAUBT`), Platzhalter-Passwort bricht den Bau ab, `espressif32@7.1.2` gepinnt, Pfad `make -C firmware` statt `make -C Code/esp32s3`. Nur diese Änderungen sind übernommen, nicht der übrige neuere Stand des Arbeitsrepositorys.
+- 20.12.2026, Arbeitsrepository Commits `20a6bdb` und `75ff54d` (Bezugsstand `75ff54d`): Hardware-Pakete `Hardware-gefertigt-V0.2-D01/` (Zeichnungssatz D01 der Knotenplatine V0.2) und `Hardware-Entwurf-E01/` (Entwurf E01 der Zusatzplatinen BMS, Sensor, Aktor), je ZIP und PDF, unverändert; dazu der Abschnitt „Hardware-Pakete D01 und E01“ in der README und der zugehörige Eintrag in `CLAUDE.md`, der Satz zu den Bezeichnern an diese Fassung angepasst (die Umbenennung nach DIN EN IEC 81346-2 fehlt hier). Die Archive sind vor der Übernahme Datei für Datei angesehen: keine Datenblätter, Herstellerunterlagen oder Buchseiten, Fotos nur die schon veröffentlichten unter `90-GitHub-9df91f2/`, Normen und Datenblätter nur verlinkt; `90-GitHub-9df91f2/` im ZIP D01 ist inhaltsgleich mit Commit `9df91f2` dieser Fassung, ohne die 15 Bestellunterlagen und Fotos. Der übrige neuere Stand des Arbeitsrepositorys ist weiter nicht übernommen.
 
 ## Nicht enthalten
 

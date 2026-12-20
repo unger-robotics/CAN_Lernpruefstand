@@ -94,6 +94,15 @@ B.Silkscreen ist leer, weil der gesamte Bestückungsdruck oben liegt; die Datei 
 - **Platine (A4):** `knoten/fertigung/CAN_Lernpruefstand_Bestueckungsplan_1zu1.pdf` mit „Tatsächliche Größe“ drucken und die 50-mm-Linie nachmessen. Dann XIAO und CAN-Modul mit den Stiften nach unten auflegen. Alle Stifte müssen auf die Bohrungen treffen, USB-Seite, Klemmenseite und Pin 1 müssen mit dem Aufdruck übereinstimmen.
 - **J5 (V1):** `knoten/reports/Auflegeprobe_J5_1zu1.pdf` ebenso drucken und den vorhandenen Wannenstecker auflegen.
 
+## Hardware-Pakete D01 und E01
+
+Im Wurzelverzeichnis liegen zwei Pakete, je ein ZIP mit KiCad-Projekten und Listen, daneben der Zeichnungssatz als PDF. Sie sind nicht aus den Skripten unter `knoten/scripts/` erzeugt und gehören nicht zu den Stufenfreigaben.
+
+- [`Hardware-gefertigt-V0.2-D01/`](Hardware-gefertigt-V0.2-D01/): Zeichnungssatz D01 der Knotenplatine V0.2 vom 19.12.2026, 14 Seiten. Das ZIP enthält das KiCad-Projekt der Knotenplatine mit überarbeiteter Darstellung (Schriftfeld, Maßblatt, Kupferlagen, Anschlussplan), den Verbindungsplan des Vier-Knoten-Aufbaus als KiCad-Projekt, Funktionspläne, Listen (Adern, Stecker, Bauteilfinder, CAN-Botschaften und -Signale), ERC- und DRC-Berichte, ein ausfüllbares Prüfprotokoll, die Hilfsskripte und unter `90-GitHub-9df91f2/` den Stand der öffentlichen Fassung. D01 ist ein Dokumentationspaket. Fertigungsdaten bleiben `knoten/fertigung/CAN_Lernpruefstand_JLCPCB.zip` (`4109d840…a910`). Nach `05-Pruefung/Vergleich-D01.md` im Paket sind Bauteile, Netze und Leiterbahnen gleich V0.2, geändert sind nur Schriftfeld und Zeichnungselemente.
+- [`Hardware-Entwurf-E01/`](Hardware-Entwurf-E01/): Entwurf E01 der Zusatzplatinen vom 20.12.2026, 15 Seiten: BMS und Verteilung (160 × 100 mm), Sensor (110 × 80 mm), Aktor (160 × 100 mm), je mit Schaltplan, gerouteter Platine mit zwei Lagen, eigenen Bibliotheken, Stückliste, Anschlussliste und Maßblatt. ERC und DRC je 0 Meldungen, die J5-Pins sind mit dem Leitungsverzeichnis abgeglichen. Technischer Entwurf ohne Fertigungs- oder Lastfreigabe; offene Punkte in `05-Unterlagen/Pruefhinweise.md` im Paket.
+
+Die Bezeichner in beiden Paketen folgen der Benennung dieser Fassung (J5, U14, X11, X21, X41 …).
+
 ## Verzeichnisse
 
 ```text
@@ -122,6 +131,8 @@ knoten/
   referenzen/                         Herstellerunterlagen, Verzeichnis in QUELLEN.csv
   sicherung/                          Sicherungen vor jeder Stufe (nicht versioniert)
 aktor/, bms/, sensor/, dashboard/     angelegt, noch leer
+Hardware-gefertigt-V0.2-D01/          Zeichnungssatz D01 der Knotenplatine V0.2: ZIP und PDF (19.12.2026)
+Hardware-Entwurf-E01/                 Entwurf E01 der Zusatzplatinen BMS, Sensor, Aktor: ZIP und PDF (20.12.2026)
 ```
 
 Schaltplan, Bibliotheken, Platine und Fertigungsdaten werden von Skripten erzeugt und nicht von Hand bearbeitet. Elektrische Änderungen gehören in `gen_schematic.py`, Platzierung und Bestückungsdruck in `gen_pcb.py`, Bibliotheken, Projektdatei und Netzklassen in `gen_lib.py`. Zwei Läufe ergeben bitgleiche Schaltpläne und Platinen.
