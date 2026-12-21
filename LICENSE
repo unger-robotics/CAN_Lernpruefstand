@@ -8,7 +8,8 @@ Hardware (CERN-OHL-S-2.0, Text: LICENSES/CERN-OHL-S-2.0.txt)
 
 Software (MIT, Text: LICENSES/MIT.txt)
   firmware/ (ausgenommen firmware/lib_fd/), knoten/scripts/ und alle Python-
-  und Shell-Skripte unter doku/.
+  und Shell-Skripte unter doku/. Im Laborheft: Laborheft/Makefile,
+  Laborheft/scripts/, Laborheft/tests/ und Laborheft/I2C-Probe/.
 
 Fremde Bestandteile mit eigener Lizenz
   firmware/lib_fd/ACAN2517FD/   MIT, Pierre Molinaro (siehe LICENSE dort),

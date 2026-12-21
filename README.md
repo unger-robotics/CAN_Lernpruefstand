@@ -103,6 +103,14 @@ Im Wurzelverzeichnis liegen zwei Pakete, je ein ZIP mit KiCad-Projekten und List
 
 Die Bezeichner in beiden Paketen folgen der Benennung dieser Fassung (J5, U14, X11, X21, X41 …).
 
+## Laborheft
+
+[`Laborheft/`](Laborheft/README.md) (21.12.2026) führt mit dem Oszilloskop durch zwölf Versuche und die Zusatzaufgabe V06b: Abschluss, Versorgung, SPI, CAN 2.0B, CAN FD und die Zeit vom Tastendruck bis zur LED am Aufbau mit Knoten A und B, dazu I²C an einem separaten XIAO.
+
+- [Laborheft](Laborheft/docs/CAN-Laborheft.pdf) (PDF, 20 Seiten mit Formularfeldern) und [Lernnotiz zu den Busprotokollen](Laborheft/docs/Lernnotiz-Busprotokolle.pdf)
+- [Messprotokoll-Vorlage](Laborheft/protokolle/README.md) (CSV) und [I²C-Probe](Laborheft/I2C-Probe/README.md) (eigenes PlatformIO-Projekt)
+- [Prüfbericht](Laborheft/PRUEFUNG.md): Die Prüfungen laufen nur auf dem Rechner. Der ESP32-Build der I²C-Probe und die Messungen am Prüfstand stehen aus.
+
 ## Verzeichnisse
 
 ```text
@@ -133,6 +141,7 @@ knoten/
 aktor/, bms/, sensor/, dashboard/     angelegt, noch leer
 Hardware-gefertigt-V0.2-D01/          Zeichnungssatz D01 der Knotenplatine V0.2: ZIP und PDF (19.12.2026)
 Hardware-Entwurf-E01/                 Entwurf E01 der Zusatzplatinen BMS, Sensor, Aktor: ZIP und PDF (20.12.2026)
+Laborheft/                            Messlabor mit zwölf Versuchen, Lernnotiz, Messprotokoll, I²C-Probe; eigenes Makefile
 ```
 
 Schaltplan, Bibliotheken, Platine und Fertigungsdaten werden von Skripten erzeugt und nicht von Hand bearbeitet. Elektrische Änderungen gehören in `gen_schematic.py`, Platzierung und Bestückungsdruck in `gen_pcb.py`, Bibliotheken, Projektdatei und Netzklassen in `gen_lib.py`. Zwei Läufe ergeben bitgleiche Schaltpläne und Platinen.
