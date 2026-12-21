@@ -1,0 +1,2 @@
+# auswertung.py schreibt CSV mit CRLF, der Selbsttest vergleicht Byte für Byte
+Laborheft/protokolle/*.csv text eol=crlf

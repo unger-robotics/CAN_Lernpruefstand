@@ -14,6 +14,7 @@ Diese Fassung ist am 18.12.2026 aus dem privaten Arbeitsrepository erzeugt, Stan
 - 21.12.2026, Arbeitsrepository Commit `693e85b` (Bezugsstand `693e85b`): Ordner `Laborheft/` (Messlabor mit zwölf Versuchen, Lernnotiz zu CAN 2.0B, CAN FD, SPI und I²C, Messprotokoll-Vorlage, I²C-Probe, Satzdateien) unverändert übernommen, dazu der Eintrag in `LICENSE`. Vor der Übernahme geprüft: keine Datenblätter, Herstellerunterlagen oder Zugangsdaten; Schriften mit ihren Lizenztexten. Der übrige neuere Stand des Arbeitsrepositorys ist weiter nicht übernommen.
 - 21.12.2026, Arbeitsrepository Commit `6e7c5f9` (Bezugsstand `6e7c5f9`): Abschnitt „Laborheft“ in der README und Eintrag in `CLAUDE.md`, der Satz zu den Bezeichnern an diese Fassung angepasst. In `LICENSE` stehen Makefile, Skripte, Tests und I²C-Probe des Laborhefts jetzt unter MIT.
 - 21.12.2026, Arbeitsrepository Commit `e913ca8` (Bezugsstand `e913ca8`): Größenregel im `<svg>`-Tag der 19 SVGs in `Laborheft/images/`, damit sie sich der Fenstergröße anpassen und 16:9 bleiben; Bildinhalt und PDFs unverändert.
+- 21.12.2026, Arbeitsrepository Commit `43a717a` (Bezugsstand `43a717a`): `.gitattributes`, damit Git die CSV-Dateien in `Laborheft/protokolle/` mit CRLF auscheckt. Ohne sie schlug `make -C Laborheft pruefen` in einem frischen Klon fehl.
 
 ## Nicht enthalten
 
