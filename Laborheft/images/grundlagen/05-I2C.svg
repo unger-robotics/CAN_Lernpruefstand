@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" role="img" aria-labelledby="titel beschreibung">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:177.7778vh;max-height:100vh;margin:auto" xml:lang="de" role="img" aria-labelledby="titel beschreibung">
   <title id="titel">I²C – zwei Leitungen für viele Bausteine</title>
   <desc id="beschreibung">Wie liest der XIAO zwei Bytes aus dem Spannungsregister des INA226? Im Einzelaufbau des BMS sind D0 und D1 aktiv. D4 und D5 gehören zur Sensorvariante mit ADS1115. Bei A1 und A0 an Masse lautet die 7-Bit-Adresse 0x40. Der XIAO wählt Register 0x02 und liest nach einem wiederholten Start die zwei Bytes 0x25 und 0x80. Ein NACK des XIAO beendet die Leseanforderung.</desc>
   <metadata>

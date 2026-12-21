@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:177.7778vh;max-height:100vh;margin:auto" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
 <title>V09 · Vom Tastendruck zur Partner-LED</title><desc>Welche Zeit vergeht vom realen Kontakt bis zur ersten elektrischen LED-Ansteuerung? D1 fällt auf LOW. Nach 20 ms stabilem Eingang verarbeitet A den Druck. A sendet den LED-Befehl 0x100. B schaltet aktiv LOW und bestätigt mit 0x113. Bei 1 kHz und 50 % dauert eine LOW-Phase etwa 0,5 ms.</desc>
 <g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
 <rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" role="img" aria-labelledby="titel beschreibung">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:177.7778vh;max-height:100vh;margin:auto" xml:lang="de" role="img" aria-labelledby="titel beschreibung">
   <title id="titel">CAN 2.0B, CAN FD, SPI und I²C</title>
   <desc id="beschreibung">Welche Signale lassen sich heute messen und welche gehören zum Ausbau? Geplanter Datenweg von U41 bis zur Anzeige. Im A/B-Labor sendet 0x120 ein Lebenszeichen. Im Vier-Knoten-Entwurf trägt 0x300 die Spannung im dritten und vierten Byte. V12 übt die Umrechnung offline.</desc>
   <metadata>

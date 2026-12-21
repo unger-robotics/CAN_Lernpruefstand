@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:177.7778vh;max-height:100vh;margin:auto" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
 <title>V06b · Eine Kennung am Signal erkennen</title><desc>Welche beiden Bits unterscheiden das Basisformat vom erweiterten Format? Für eine reale zweite Aufnahme ist bei unveränderter A/B-Firmware ein CAN-Testsender nötig. Nur am getrennten Tischbus und ohne dritten Abschluss anschließen. Mit 1 Mbit/s einmal 0x1EA80001 als erweiterten Classic-Datenrahmen mit acht Byte 0x55 senden. Beide Zeilen zeigen einzeln gesendete Rahmen.</desc>
 <g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
 <rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>

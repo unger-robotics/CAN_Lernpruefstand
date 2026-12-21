@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:177.7778vh;max-height:100vh;margin:auto" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
 <title>V06 · Bitzeit und ACK im Classic-Rahmen</title><desc>Wie lassen sich Nutzbits, Empfangsbestätigung und Rahmenabstand unterscheiden? 0x55 ergibt abwechselnd 0 und 1. Bei 1 Mbit/s dauert ein Bit 1 µs und die volle Signalperiode 2 µs. Im separaten Classic-Build dauert ein Bit 2 µs. Der Empfänger bestätigt den Rahmen mit einer dominanten 0 im ACK-Feld.</desc>
 <g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
 <rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>

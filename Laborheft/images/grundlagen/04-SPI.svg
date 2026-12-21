@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" role="img" aria-labelledby="titel beschreibung">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:177.7778vh;max-height:100vh;margin:auto" xml:lang="de" role="img" aria-labelledby="titel beschreibung">
   <title id="titel">SPI – vier Leitungen zum CAN-Controller</title>
   <desc id="beschreibung">Wie schreibt der XIAO ESP32-S3 Daten in den MCP2518FD? Die Pfeile zeigen die Richtung der vier SPI-Signale am Prüfstand. Das Zeitdiagramm zeigt das erste Byte 0x24 eines beispielhaften Schreibbefehls im Modus 0. Es folgen die unteren acht Adressbits und die Daten.</desc>
   <metadata>

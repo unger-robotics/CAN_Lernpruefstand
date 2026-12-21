@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:177.7778vh;max-height:100vh;margin:auto" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
 <title>V01 · Abschluss und Masse prüfen</title><desc>Sind beide Busenden abgeschlossen und die Bezugspotenziale verbunden? Zwei parallel geschaltete Widerstände von je 120 Ω ergeben 60 Ω. T-L11 dokumentiert 60,3 Ω Anzeige und 59,8 Ω nach Leitungskorrektur. Das sind frühere Werte vom Steckbrett.</desc>
 <g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
 <rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>

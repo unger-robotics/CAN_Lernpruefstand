@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:177.7778vh;max-height:100vh;margin:auto" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
 <title>V12 · Vom Register zur CAN-Botschaft</title><desc>Wie unterscheiden sich die Bytes des INA226 vom geplanten CAN-Datenfeld? 0x2580 entspricht 9 600 Schritten. 9 600 × 1,25 mV ergibt 12 000 mV. Das Signal spannung in 0x300 beginnt bei Bit 16 mit 1 mV pro Schritt. 12 000 = 0x2EE0. Im CAN-Entwurf steht E0 in Byte 2 und 2E in Byte 3.</desc>
 <g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
 <rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>

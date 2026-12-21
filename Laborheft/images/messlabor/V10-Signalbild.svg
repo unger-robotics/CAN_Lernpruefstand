@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:177.7778vh;max-height:100vh;margin:auto" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
 <title>V10 · Adresse, Antwort und Lesedaten</title><desc>Bestätigt der richtige Baustein seine Adresse und liefert er zwei lesbare Bytes? INA226 mit A1/A0 an GND antwortet auf 0x40. Schreibbyte 0x80, Zeiger 0xFE, Lesebyte 0x81, Rückgabe 0x54 0x49. ADS1115 mit ADDR an GND nutzt 0x48. Auf 0x90 0x01 und 0x91 folgt nach Reset typischerweise 0x85 0x83.</desc>
 <g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
 <rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
