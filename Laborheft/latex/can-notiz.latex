@@ -1,0 +1,30 @@
+% !TeX program = xelatex
+% Aus docs/Lernnotiz-Busprotokolle.md mit make notiz erzeugt.
+% Im Projektstamm zweimal xelatex -output-directory=docs docs/Lernnotiz-Busprotokolle.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm,headheight=16pt]{geometry}
+\usepackage{fontspec,xcolor,graphicx,amsmath,amssymb,calc,array}
+\usepackage{babel}
+\babelprovide[import,main]{ngerman}
+\usepackage{xurl}
+\input{latex/amr-notes-style.tex}
+\usepackage[colorlinks=true,pdfstartview=Fit]{hyperref}
+\usepackage{bookmark}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\def\AmrTitleImage{}
+\def\AmrTags{$amrtags$}
+\title{$title$}
+\subtitle{$subtitle$}
+\author{}
+\date{$date$}
+\hypersetup{pdftitle={$title$},pdflang={de-DE},pdfdisplaydoctitle=true}
+\setcounter{secnumdepth}{-\maxdimen}
+\setcounter{tocdepth}{1}
+\begin{document}
+\maketitle
+\tableofcontents
+$body$
+\end{document}

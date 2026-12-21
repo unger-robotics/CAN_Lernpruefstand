@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<title>V08 · Kurzen und langen Zug vergleichen</title><desc>Stimmen die Abstände auf dem Bus mit den Zeitstempeln des Controllers überein? Lang sind es 29 nominale und 550 schnelle Bitzeiten, kurz 29 und 97. Damit folgen 139,0 µs bzw. 48,4 µs pro Abstand. Über sieben Abstände ergeben sich 973,0 µs und 338,8 µs.</desc>
+<g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
+<rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text id="text2" x="960" y="36" font-size="19.33" font-weight="700" text-anchor="middle" fill="#165B90">CAN-LERNPRÜFSTAND     ·     V08     ·     CAN FD</text>
+<text id="text3" x="960" y="99" font-size="47.8" font-weight="700" text-anchor="middle" fill="#09264D">Kurzen und langen Zug vergleichen</text>
+<text id="text4" x="960" y="144" font-size="28.05" font-weight="700" text-anchor="middle" fill="#153850">Stimmen die Abstände auf dem Bus mit den Zeitstempeln des Controllers überein?</text>
+</g>
+<g id="Ebene2" inkscape:groupmode="layer" inkscape:label="Messpunkte">
+<rect id="rect5" x="30" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle6" cx="68" cy="207" r="23" fill="#CF173A"/>
+<text id="text7" x="68" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+<text id="text8" x="105" y="218" font-size="26.51" font-weight="700" text-anchor="start" fill="#09264D">Messpunkte</text>
+<rect id="rect9" x="41" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text10" x="55" y="282.5" font-size="23.95" font-weight="400" text-anchor="start" fill="#153850">CH1 CAN_H · CH2 CAN_L. Beide Massen an</text>
+<text id="text11" x="55" y="310.5" font-size="22.52" font-weight="400" text-anchor="start" fill="#153850">TP1. Messort für beide Längen beibehalten.</text>
+</g>
+<g id="Ebene3" inkscape:groupmode="layer" inkscape:label="Auslösung">
+<rect id="rect12" x="658" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle13" cx="696" cy="207" r="23" fill="#CF173A"/>
+<text id="text14" x="696" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<text id="text15" x="733" y="218" font-size="27.67" font-weight="700" text-anchor="start" fill="#09264D">Auslösung</text>
+<rect id="rect16" x="669" y="240" width="582" height="96" rx="7" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text17" x="683" y="282.5" font-size="22.52" font-weight="400" text-anchor="start" fill="#153850">CH1 steigend bei 3 V wie in V07. FD auf A und</text>
+<text id="text18" x="683" y="310.5" font-size="22.13" font-weight="400" text-anchor="start" fill="#153850">B. Auf A z, Auswertung abwarten, dann k.</text>
+<polyline id="polyline19" points="634,206 658,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle20" cx="658" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene4" inkscape:groupmode="layer" inkscape:label="Einstellung">
+<rect id="rect21" x="1286" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle22" cx="1324" cy="207" r="23" fill="#CF173A"/>
+<text id="text23" x="1324" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+<text id="text24" x="1361" y="218" font-size="26.72" font-weight="700" text-anchor="start" fill="#09264D">Einstellung</text>
+<rect id="rect25" x="1297" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text26" x="1311" y="282.5" font-size="22.26" font-weight="400" text-anchor="start" fill="#153850">1 V/div · lang 200 µs/div, kurz 50 µs/div. Cursor</text>
+<text id="text27" x="1311" y="310.5" font-size="22.21" font-weight="400" text-anchor="start" fill="#153850">vom 1. zum 8. Rahmenstart.</text>
+<polyline id="polyline28" points="1262,206 1286,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle29" cx="1286" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene5" inkscape:groupmode="layer" inkscape:label="Erwarteter Verlauf">
+<rect id="rect30" x="30" y="370" width="1860" height="492" rx="12" fill="#F5F9FC" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle31" cx="68" cy="408" r="23" fill="#CF173A"/>
+<text id="text32" x="68" y="417" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<text id="text33" x="105" y="417" font-size="26.39" font-weight="700" text-anchor="start" fill="#09264D">Acht Rahmenstarts ergeben sieben Abstände · gleiche Zeitachse</text>
+<text id="text34" x="1856" y="415" font-size="18.03" font-weight="700" text-anchor="end" fill="#46627C">SCHEMA  ·  KEIN MESSBILD</text>
+<g transform="translate(55 428) scale(1.81)">
+<text id="text35" x="12" y="64" font-size="16.74" font-weight="700" text-anchor="start" fill="#165B90">z · 64 Byte</text>
+<text id="text36" x="12" y="91" font-size="16.16" font-weight="400" text-anchor="start" fill="#153850">139,0 µs</text>
+<polyline id="polyline37" points="159,83 974,83" fill="none" stroke="#A9C6D9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline38" points="159.0,53 159.0,84" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle39" cx="159.0" cy="53" r="4" fill="#165B90"/>
+<text id="text40" x="159.0" y="104" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<polyline id="polyline41" points="271.59,53 271.59,84" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle42" cx="271.59" cy="53" r="4" fill="#165B90"/>
+<text id="text43" x="271.59" y="104" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">2</text>
+<polyline id="polyline44" points="384.18,53 384.18,84" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle45" cx="384.18" cy="53" r="4" fill="#165B90"/>
+<text id="text46" x="384.18" y="104" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">3</text>
+<polyline id="polyline47" points="496.77,53 496.77,84" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle48" cx="496.77" cy="53" r="4" fill="#165B90"/>
+<text id="text49" x="496.77" y="104" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">4</text>
+<polyline id="polyline50" points="609.36,53 609.36,84" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle51" cx="609.36" cy="53" r="4" fill="#165B90"/>
+<text id="text52" x="609.36" y="104" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">5</text>
+<polyline id="polyline53" points="721.95,53 721.95,84" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle54" cx="721.95" cy="53" r="4" fill="#165B90"/>
+<text id="text55" x="721.95" y="104" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">6</text>
+<polyline id="polyline56" points="834.54,53 834.54,84" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle57" cx="834.54" cy="53" r="4" fill="#165B90"/>
+<text id="text58" x="834.54" y="104" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">7</text>
+<polyline id="polyline59" points="947.13,53 947.13,84" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle60" cx="947.13" cy="53" r="4" fill="#165B90"/>
+<text id="text61" x="947.13" y="104" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">8</text>
+<polyline id="polyline62" points="159,37 947.13,37" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline63" points="159,32 159,42" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline64" points="947.13,32 947.13,42" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="text65" x="553.065" y="29" font-size="14.41" font-weight="700" text-anchor="middle" fill="#CF173A">7 × 139,0 µs = 973,0 µs</text>
+<text id="text66" x="12" y="156" font-size="16.77" font-weight="700" text-anchor="start" fill="#007884">k · 8 Byte</text>
+<text id="text67" x="12" y="183" font-size="16.21" font-weight="400" text-anchor="start" fill="#153850">48,4 µs</text>
+<polyline id="polyline68" points="159,175 974,175" fill="none" stroke="#A9C6D9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline69" points="159.0,145 159.0,176" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle70" cx="159.0" cy="145" r="4" fill="#007884"/>
+<text id="text71" x="159.0" y="196" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<polyline id="polyline72" points="198.204,145 198.204,176" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle73" cx="198.204" cy="145" r="4" fill="#007884"/>
+<text id="text74" x="198.204" y="196" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">2</text>
+<polyline id="polyline75" points="237.408,145 237.408,176" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle76" cx="237.408" cy="145" r="4" fill="#007884"/>
+<text id="text77" x="237.408" y="196" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">3</text>
+<polyline id="polyline78" points="276.612,145 276.612,176" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle79" cx="276.612" cy="145" r="4" fill="#007884"/>
+<text id="text80" x="276.612" y="196" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">4</text>
+<polyline id="polyline81" points="315.816,145 315.816,176" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle82" cx="315.816" cy="145" r="4" fill="#007884"/>
+<text id="text83" x="315.816" y="196" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">5</text>
+<polyline id="polyline84" points="355.02,145 355.02,176" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle85" cx="355.02" cy="145" r="4" fill="#007884"/>
+<text id="text86" x="355.02" y="196" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">6</text>
+<polyline id="polyline87" points="394.224,145 394.224,176" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle88" cx="394.224" cy="145" r="4" fill="#007884"/>
+<text id="text89" x="394.224" y="196" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">7</text>
+<polyline id="polyline90" points="433.428,145 433.428,176" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle91" cx="433.428" cy="145" r="4" fill="#007884"/>
+<text id="text92" x="433.428" y="196" font-size="12.11" font-weight="700" text-anchor="middle" fill="#153850">8</text>
+<polyline id="polyline93" points="159,129 433.428,129" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline94" points="159,124 159,134" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline95" points="433.428,124 433.428,134" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="text96" x="296.214" y="121" font-size="14.4" font-weight="700" text-anchor="middle" fill="#CF173A">7 × 48,4 µs = 338,8 µs</text>
+<text id="text97" x="625" y="218" font-size="14.4" font-weight="700" text-anchor="middle" fill="#153850">Jede Marke steht für einen Rahmenstart (SOF).</text>
+</g>
+</g>
+<g id="Ebene6" inkscape:groupmode="layer" inkscape:label="Auswertung">
+<rect id="rect98" x="30" y="882" width="1860" height="139" rx="12" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<circle id="circle99" cx="68" cy="920" r="23" fill="#CF173A"/>
+<text id="text100" x="68" y="929" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text>
+<text id="text101" x="106" y="929" font-size="25.77" font-weight="700" text-anchor="start" fill="#007884">Auswertung</text>
+<text id="text102" x="58" y="966" font-size="21.41" font-weight="700" text-anchor="start" fill="#09264D">Mit den Mitteln L und K in µs gilt tD = (L − K) / 453 und tN = (K − 97 × tD) / 29. Sollwerte sind 0,200 µs und 1,000 µs. Beide gegen die direkten</text>
+<text id="text103" x="58" y="998" font-size="22.11" font-weight="700" text-anchor="start" fill="#09264D">Messungen aus V07 prüfen.</text>
+</g>
+<g id="Ebene7" inkscape:groupmode="layer" inkscape:label="Quellen">
+<text id="text104" x="35" y="1058" font-size="19.24" font-weight="400" text-anchor="start" fill="#46627C">CAN_Lernpruefstand  ·  99915b2    /    Quellen im Laborheft    P4 · P7 · P9 § 6 und B1 · P14</text>
+<text id="text105" x="1885" y="1058" font-size="17.66" font-weight="700" text-anchor="end" fill="#46627C">SDS1104X-E    ·    V08 / 12</text>
+</g>
+</svg>

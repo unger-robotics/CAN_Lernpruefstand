@@ -1,0 +1,651 @@
+% ============================================================
+% AMR-Notizen-Stil (helle Variante des AMR-Dashboard-Farbdesigns)
+% Verwendung:
+%   a) pandoc -H latex/amr-notes-style.tex   (Markdown -> PDF)
+%   b) via vorlage.tex in eigenständigen XeLaTeX-Dokumenten
+% \AmrPath = Pfad zum Ordner latex/ (Default: latex/)
+% ============================================================
+\providecommand{\AmrPath}{latex/}
+
+% ---------- Öffnungs-Ansicht: KEIN Lesezeichen-Panel ----------
+% pdfpagemode=UseNone muss als PAKETOPTION an hyperref gehen: ein spätes
+% \hypersetup (via \AtBeginDocument) wird vom danach ladenden bookmark-Paket
+% wieder auf UseOutlines gesetzt -> Lesezeichen-Panel klappt sonst doch auf.
+% Bei pandoc >= 3.10 wird dieser -H-Header VOR \usepackage{hyperref} eingefügt,
+% daher greift die Option. (pdfstartview=Fit steht unten im \AtBeginDocument.)
+\PassOptionsToPackage{pdfpagemode=UseNone}{hyperref}
+
+% ---------- Farben (AMR-Palette, für hellen Grund abgeleitet) ----------
+\definecolor{amrdark}{HTML}{0B131E}   % Original-Hintergrund -> Titel/Balken
+\definecolor{amrnavy}{HTML}{1D2C40}   % line (exakt) -> Tabellenkopf, Kastentitel
+\definecolor{amrpanel}{HTML}{F2F6FA}  % white-lv -> Panelflächen
+\definecolor{amrline}{HTML}{C9D5E2}   % line, aufgehellt -> Rahmen/Trennlinien
+\definecolor{amrcyan}{HTML}{007A99}   % cyan abgedunkelt -> Primärakzent
+\definecolor{amrgreen}{HTML}{0B8A3E}  % green abgedunkelt -> Positiv/Praxis
+\definecolor{amrorange}{HTML}{C25E0F} % orange abgedunkelt -> Warnung/Esoterik
+\definecolor{amrred}{HTML}{C1121F}    % Logo-Rot (Flächenrot der Palette) -> Tags, Gefahr-Kästen
+% amrwarm war bis 07.12.2026 eine eigene Ausnahme neben amrred #C21E3C. Seit E3
+% gibt es nur noch ein Rot, und es stammt aus der Palette: amrwarm bleibt als
+% Alias, damit ältere Verweise weiter bauen.
+\colorlet{amrwarm}{amrred}
+\definecolor{amrtxt}{HTML}{1A2430}    % Fließtext
+\definecolor{amrmut}{HTML}{5C6E82}    % Sekundär/Metadaten, Code-Kommentare
+% Abgeleitete Code-Farben (Syntax-Theme latex/amr-code.theme, §8): amrgreen und
+% amrorange erreichen auf amrpanel nur 4,1:1 und 3,95:1, die Ableger 4,6:1.
+\definecolor{amrcodegreen}{HTML}{0A813A}  % amrgreen abgedunkelt -> Zeichenketten
+\definecolor{amrcodeorange}{HTML}{B1560E} % amrorange abgedunkelt -> Zahlen, Konstanten
+\color{amrtxt}
+
+% ---------- Schriften ----------
+% Alle Schriften werden aus \AmrPath fonts/ geladen (Path-basiert),
+% damit der Build ohne systemweit installierte Fonts läuft (Linux + macOS).
+\defaultfontfeatures{Ligatures=TeX}
+% Fließtext: TeX Gyre Pagella (Palatino-Klon) — akademische Serifenschrift mit
+% großer x-Höhe, sehr gut lesbar bei 11pt. OTF aus fonts/ (path-basiert, portabel).
+\setmainfont[Path=\AmrPath fonts/,
+  UprightFont=texgyrepagella-regular.otf,
+  BoldFont=texgyrepagella-bold.otf,
+  ItalicFont=texgyrepagella-italic.otf,
+  BoldItalicFont=texgyrepagella-bolditalic.otf]{TeXGyrePagella}
+\setsansfont[Path=\AmrPath fonts/,
+  UprightFont=DejaVuSans.ttf,
+  BoldFont=DejaVuSans-Bold.ttf,
+  ItalicFont=DejaVuSans-Oblique.ttf,
+  BoldItalicFont=DejaVuSans-BoldOblique.ttf]{DejaVuSans}
+\newfontfamily\oswald[Path=\AmrPath fonts/,
+  UprightFont=Oswald-Regular.ttf,
+  BoldFont=Oswald-SemiBold.ttf]{Oswald}
+% Mono OHNE TeX-Ligaturen (sonst wird "--" in Codeblöcken zum Halbgeviertstrich)
+\defaultfontfeatures{}
+\setmonofont[Path=\AmrPath fonts/,
+  UprightFont=JetBrainsMono-Regular.ttf,
+  BoldFont=JetBrainsMono-Bold.ttf,
+  ItalicFont=JetBrainsMono-Italic.ttf,
+  % -calt: JetBrains Mono setzt Code-Ligaturen (-> als Pfeil, << als ≪, == lang)
+  % über das Feature calt. Gedruckt täuschen sie andere Zeichen vor, kopiert
+  % liefert pdftotext/Copy & Paste Müll wie „std^:cout ^<“ oder „g^+“.
+  RawFeature=-calt,
+  % HyphenChar=None: Code wird nie mit Trennstrich getrennt, auch nicht in
+  % Kästen und Tabellen (bis 07.12.2026 „unde-“/„clared“). Umbruchstellen in
+  % Inline-Code setzt feinsatz.lua (§19).
+  HyphenChar=None,
+  Scale=0.90]{JetBrainsMono}
+
+% Glyphen-Fallback (Oswald fehlen Pfeile): DejaVu Sans einspringen lassen
+\newfontfamily\dvsansfb[Path=\AmrPath fonts/,UprightFont=DejaVuSans.ttf]{DejaVuSans}
+\usepackage{newunicodechar}
+\newunicodechar{→}{{\dvsansfb\symbol{"2192}}}
+\newunicodechar{↔}{{\dvsansfb\symbol{"2194}}}
+\newunicodechar{←}{{\dvsansfb\symbol{"2190}}}
+\newunicodechar{⚠}{{\dvsansfb\color{amrorange}\symbol{"26A0}}}
+\newunicodechar{✓}{{\dvsansfb\symbol{"2713}}}% U+2713 (schmales Häkchen)
+\newunicodechar{✔}{{\dvsansfb\symbol{"2714}}}% U+2714 (fettes Häkchen)
+\newunicodechar{✖}{{\dvsansfb\symbol{"2716}}}
+\newunicodechar{☐}{{\dvsansfb\symbol{"2610}}}% leeres Kästchen im Fließtext (wie die Checkboxen, §5)
+\newunicodechar{✦}{{\dvsansfb\symbol{"2726}}}
+\newunicodechar{⟲}{{\dvsansfb\symbol{"27F2}}}
+\newunicodechar{↺}{{\dvsansfb\symbol{"21BA}}}% Drehpfeile in ASCII-Skizzen
+\newunicodechar{↻}{{\dvsansfb\symbol{"21BB}}}% (JetBrains Mono hat sie nicht)
+\newunicodechar{↶}{{\dvsansfb\symbol{"21B6}}}
+\newunicodechar{↷}{{\dvsansfb\symbol{"21B7}}}
+\newunicodechar{⇄}{{\dvsansfb\symbol{"21C4}}}% Wechselwirkung Fahrer/Fahrzeug/Umwelt
+\newunicodechar{★}{{\dvsansfb\symbol{"2605}}}% Bewertungssterne in Vergleichstabellen
+\newunicodechar{☆}{{\dvsansfb\symbol{"2606}}}% (Pagella hat beide nicht)
+\newunicodechar{⛔}{{\dvsansfb\color{amrred}\symbol{"2298}}}% kein Font mit U+26D4 vorhanden -> ⊘
+\newunicodechar{₁}{\textsubscript{1}}% Indizes in Formeln (U₁, n₁, A₁ …)
+\newunicodechar{₂}{\textsubscript{2}}% CO₂ auch in Oswald-Überschriften
+\newunicodechar{ₙ}{\textsubscript{n}}% laufender Index (Uₙ)
+
+% ---------- Akademische Mathe-Schrift (für Berechnungen) ----------
+% unicode-math + TeX Gyre Pagella Math (OpenType, Palatino-Stil) — harmoniert
+% mit dem Pagella-Fließtext. Formeln $…$ / \[…\] erscheinen so in akademischer
+% Mathe-Schrift statt im blassen Computer-Modern-Default. pandoc lädt amsmath/
+% amssymb im Template; unicode-math (unser -H) kommt danach und übernimmt die
+% Symbole (etwaige „redefined"-Infos im Log sind harmlos). Font lokal aus fonts/.
+\usepackage{unicode-math}
+\usepackage{mathtools}
+\setmathfont{texgyrepagella-math.otf}[Path=\AmrPath fonts/]
+% Abgesetzte Formeln (§19): Endet die Zeile davor kurz („Gaußsche Summenformel:“),
+% nimmt TeX \abovedisplayshortskip (0pt) und die Formel klebt an der Zeile. Hier
+% gilt immer der volle Abstand, darüber und darunter gleich. \normalsize setzt die
+% Werte neu, deshalb der Zusatz dort.
+\makeatletter
+\g@addto@macro\normalsize{%
+  \abovedisplayshortskip=\abovedisplayskip
+  \belowdisplayshortskip=\belowdisplayskip}
+\makeatother
+
+% ---------- Einheiten: siunitx (nach unicode-math laden!) ----------
+% Messwerte werden in den Notizen als \qty{12}{\volt} / \qtyrange{0,5}{1}{\volt}
+% geschrieben, Einheiten allein als \unit{\ohm}. Vorteil gegenüber „12 V" im
+% Fließtext: Zahl und Einheit werden nie getrennt umbrochen, der Abstand ist
+% einheitlich (schmales Leerzeichen) und die Einheit steht garantiert aufrecht.
+% Eingabe mit deutschem Dezimalkomma (0,5); Ausgabe ebenso.
+\usepackage{siunitx}
+\sisetup{
+  locale = DE,                      % deutsche Konvention (Dezimalkomma, „bis")
+  input-decimal-markers = {,.},      % Quelle darf 0,5 ODER 0.5 schreiben
+  output-decimal-marker = {,},
+  group-separator = {\,},            % 1 500 V statt 1500 V
+  group-minimum-digits = 4,
+  group-digits = integer,            % NUR Vorkommastellen gruppieren
+                                     % (sonst wird 0,0175 zu „0,017 5")
+  per-mode = symbol,                 % Ω·mm²/m, V/Div  (statt Bruch)
+  range-units = single,              % „0,5–1 V" statt „0,5 V bis 1 V"
+  range-phrase = {–},                % Halbgeviert wie in den Notizen
+  detect-all                         % Einheiten übernehmen Schrift der Umgebung
+                                     % (sonst falsche Schrift in fett/kursiv)
+}
+% Einheiten aus der Kfz-/Bus-Praxis, die siunitx nicht kennt.
+% ACHTUNG: \div ist der Mathe-Operator ÷ — Oszi-„Div" darf NICHT so heißen.
+\DeclareSIUnit{\bit}{Bit}
+\DeclareSIUnit{\byte}{Byte}
+% Binäre Vielfache (IEC 80000-13) als ein Zeichen: \qty{8,0}{\mebibyte} = 8,0 MiB.
+% \mebi\byte ergäbe „MiByte“. Dezimale Vielfache bleiben \kilo\byte usw.
+\DeclareSIUnit{\kibibyte}{KiB}
+\DeclareSIUnit{\mebibyte}{MiB}
+\DeclareSIUnit{\gibibyte}{GiB}
+\DeclareSIUnit{\baud}{Baud}
+\DeclareSIUnit{\oszidiv}{Div}
+\DeclareSIUnit{\amperehour}{Ah}      % \ampere\hour ergäbe „A h" (falsch getrennt)
+
+% ---------- Task-List-Checkboxen (pandoc: „- [ ]" / „- [x]") ----------
+% pandoc rendert sie als Mathe-Symbole \square / \boxtimes (im Mathe-Font, wirkt
+% fremd). Wir setzen beide als Vektor-Glyphen aus DejaVu Sans: offen ein leeres
+% Kästchen ☐ (U+2610), erledigt nur ein Häkchen ✓ (U+2713) in amrgreen, ohne
+% Kästchen (seit 07.12.2026; vorher Kästchen mit Haken in #FF3B5C, dann der Haken
+% in Logo-Rot; Rot steht seit E3 nur für Tags und Gefahr). Das
+% unsichtbare Kästchen (\phantom) hält die Breite, damit der Text hinter
+% offenen und erledigten Punkten in einer Flucht steht.
+% \AtBeginDocument: erst nach unicode-math/amssymb; \ifdefined schützt
+% Dokumente ohne Checkboxen; \mbox schaltet aus dem Mathemodus.
+\AtBeginDocument{%
+  \ifdefined\square\def\square{\mbox{\dvsansfb\symbol{"2610}}}\fi
+  \ifdefined\boxtimes\def\boxtimes{\mbox{\ooalign{%
+    \hfil\phantom{\dvsansfb\symbol{"2610}}\hfil\cr
+    \hfil{\dvsansfb\color{amrgreen}\symbol{"2713}}\hfil\cr}}}\fi}
+
+% ---------- Grundsatz: Zeilenabstand & Absätze ----------
+\usepackage{setspace}
+\setstretch{1.3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+% Umbruch: mehr Toleranz + Notausdehnung, damit lange Komposita
+% (z. B. „Nieren-/Krebserkrankung") nicht in den Rand ragen.
+\tolerance=2000
+\emergencystretch=3em
+
+% ---------- Überschriften (Oswald + Akzentfarben) ----------
+\usepackage{titlesec}
+% \nobreak muss hinter \color stehen: Der Farbwechsel ist im vertikalen Modus ein
+% Whatsit, und \titlerule beginnt mit einer Glue, die dahinter eine erlaubte
+% Umbruchstelle wäre. Passt ein Merkkasten nicht mehr unter die Überschrift,
+% erzwingt tcolorbox einen Umbruch, und die Linie risse dort vom Titel ab. So
+% wandert die Überschrift samt Linie mit dem Kasten auf die nächste Seite.
+\titleformat{\section}
+  {\oswald\bfseries\LARGE\color{amrcyan}}{\thesection}{0.6em}{}
+  [\vspace{1pt}{\color{amrline}\nobreak\titlerule[1pt]}]
+\titleformat{\subsection}
+  {\oswald\bfseries\Large\color{amrtxt}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\oswald\large\color{amrmut}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{20pt}{8pt}
+\titlespacing*{\subsection}{0pt}{14pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% ---------- Listen ----------
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt, parsep=0pt, leftmargin=1.5em}
+\setlist[itemize,1]{label=\textcolor{amrcyan}{\small\textbullet}}
+\setlist[itemize,2]{label=\textcolor{amrmut}{\small--}}
+\setlist[itemize,3]{label=\textcolor{amrline}{\tiny\(\blacksquare\)}}
+% Nummern fett in amrcyan. Nicht über label=: pandoc schreibt in jede Liste ein
+% eigenes \def\labelenumi{…} und überschreibt damit das Label. font= wirkt auf
+% das fertige Label, egal woher es kommt.
+\setlist[enumerate]{font=\bfseries\color{amrcyan}}
+
+% ---------- Tabellen ----------
+% Aufbau wie in technikbericht.cls: dunkler Kopfbalken mit weißer, fetter Schrift,
+% kein Rahmen, abwechselnd getönte Zeilen, feine Linie als Abschluss. Eine
+% Tabelle sitzt bündig an der linken Satzkante wie die Merkkästen.
+% booktabs/longtable/etoolbox explizit laden: pandoc bindet sie nur ein,
+% wenn das Dokument selbst Tabellen bzw. einen Untertitel enthält.
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{etoolbox}
+\usepackage{colortbl}
+\arrayrulecolor{amrline}
+\renewcommand{\arraystretch}{1.3}
+\AtBeginEnvironment{longtable}{\small\rmfamily}
+\setlength{\heavyrulewidth}{1.1pt}
+\setlength{\lightrulewidth}{0.6pt}
+\setlength{\tabcolsep}{7pt}
+
+% Weiße Kopfschrift: colortbl färbt nur die Fläche, die Schriftfarbe muss in die
+% Zelle selbst. pandoc schreibt keine Spaltenbefehle für die Kopfzeile, deshalb
+% läuft \amrZelle am Anfang jeder Zelle und ist außerhalb der Kopfzeile leer.
+% Das schließt auch den Kopf von Hand gesetzter longtables ein: Dunkle Schrift
+% auf dem Balken kann nicht entstehen, auch nicht ohne tabellenkopf.lua.
+% \leavevmode muss vor \color stehen: p-Zellen beginnen im vertikalen Modus, und
+% ein Farbwechsel als erstes Element der \vtop setzt deren Höhe auf 0. Der
+% Balken wüchse dann um eine Zeile, der Text säße unten.
+% Mehrzeilige Köpfe: pandoc setzt sie als minipage[b], deren erste Zeile keinen
+% Strut hat und oben am Balken anstößt. \minrowclearance (colortbl) gibt die Luft
+% zurück. Das \everypar{} nimmt den Strut der p-Zelle heraus, der sonst mitzählt
+% und einzeilige Köpfe um denselben Betrag zu hoch machte.
+\let\amrZelle\relax
+\newcommand{\amrKopfZelle}{\everypar{}\leavevmode\color{white}\bfseries}
+\newcommand{\amrZeilenende}{%
+  \noalign{\global\let\amrZelle\relax\global\minrowclearance=0pt }}
+\makeatletter
+\preto\insert@column{\amrZelle}
+\preto\insert@pcolumn{\amrZelle}
+% longtable kennt keinen Listeneinzug, die Tabelle säße sonst am Seitenrand.
+\newcommand{\amrTabelleLinksbuendig}{\LTleft=\@totalleftmargin\relax}
+\makeatother
+
+% Beschriftung linksbündig über der Tabelle, klein und zurückgenommen wie der
+% \Kleindruck des Berichts. Unter pandoc ist caption nur mit Tabellen geladen.
+\usepackage{caption}
+% Querformat-Seiten für SVG-Abbildungen (Filter querformat.lua): pdflscape
+% dreht die Seite auch im PDF-Betrachter; \captionof stammt aus caption.
+\usepackage{pdflscape}
+% Tabellen und Abbildungen gleich: klein, amrmut, linksbündig, Label fett;
+% Tabellen darüber (pandoc), Abbildungen darunter (querformat.lua). Bis
+% 07.12.2026 hatten Abbildungen Normalgröße, schwarz und zentriert.
+\captionsetup[table]{singlelinecheck=false, justification=raggedright,
+  font={small,color=amrmut}, labelfont=bf}
+\captionsetup[figure]{singlelinecheck=false, justification=raggedright,
+  font={small,color=amrmut}, labelfont=bf}
+
+% ---------- Streifen und Kopfbalken der longtable ----------
+% pandoc lädt xcolor ohne [table]; da wir colortbl danach laden, ist \rowcolors
+% dennoch verfügbar. Die Umgebung wird umschlossen, damit jede Tabelle frisch
+% beginnt. Der \small\rmfamily-Hook von oben bleibt dabei erhalten.
+%   \toprule      leitet den Kopfbalken ein, zeichnet aber keine Linie.
+%   \midrule      setzt den Zeilenzähler zurück: Die erste Rumpfzeile ist weiß
+%                 wie im Bericht, auch mit Beschriftung oder mehrfachem Kopf.
+%   \bottomrule   zeichnet die Abschlusslinie. Bei pandoc steht sie VOR dem
+%                 Rumpf (\endlastfoot), deshalb setzt auch sie den Zähler zurück.
+% Der Wert 2 ist Absicht: longtable löst an jedem Abschnittswechsel zwei interne
+% \cr aus, die \rownum mitzählt. Die Parität bleibt so gerade.
+% Zeilenlinien wie im Bericht fehlen bewusst, die Streifen trennen die Zeilen
+% auch so. \hline erzeugt in longtable eine eigene Zeile samt \cr, und der Hook
+% von \rowcolors läuft auch bei den internen \cr; beides ließe sich nur über
+% Interna von longtable auseinanderhalten.
+%
+% Rand: pandoc schreibt @{} an beide Tabellenseiten. Der Text säße dann an der
+% Kante des Farbbands, und das Band ragte um \tabcolsep aus dem Satzspiegel.
+% Deshalb fällt @{} am Rand weg, und \linewidth schrumpft um die gewonnene Breite,
+% die pandoc in seinen p-Spalten nicht eingerechnet hat. So ist die Tabelle genau
+% so breit wie ein Merkkasten. @{} zwischen zwei Spalten bleibt stehen.
+% (Makronamen ohne @, da dieser Header im Dokument-Preamble landet, wo @ kein
+% Buchstabe ist — sonst „Missing \begin{document}".)
+\definecolor{amrzebra}{HTML}{EDF4F6}   % sehr helles Cyan für gerade Zeilen
+\let\amrOldLongtable\longtable
+\let\amrEndOldLongtable\endlongtable
+\ExplSyntaxOn
+\tl_new:N \l__amr_spalten_tl
+\cs_new_protected:Npn \__amr_longtable:nn #1#2 { \amrOldLongtable [#1] {#2} }
+\cs_generate_variant:Nn \__amr_longtable:nn { nV }
+\cs_new_protected:Npn \amrLongtableStart #1#2
+  {
+    \tl_set:Nn \l__amr_spalten_tl {#2}
+    \regex_replace_once:nnNT { \A @ \cB. \cE. } { } \l__amr_spalten_tl
+      { \advance \linewidth by - \tabcolsep }
+    \regex_replace_once:nnNT { @ \cB. \cE. \Z } { } \l__amr_spalten_tl
+      { \advance \linewidth by - \tabcolsep }
+    \__amr_longtable:nV {#1} \l__amr_spalten_tl
+  }
+\ExplSyntaxOff
+\renewenvironment{longtable}[2][]{%
+  \def\toprule{\noalign{\global\let\amrZelle\amrKopfZelle
+    \global\minrowclearance=6pt }\rowcolor{amrnavy}}%
+  \def\midrule{\noalign{\global\rownum=2 }}%
+  \def\bottomrule{\hline\noalign{\global\rownum=2 }}%
+  \amrTabelleLinksbuendig
+  \rowcolors[\amrZeilenende]{2}{amrzebra}{white}%
+  \amrLongtableStart{#1}{#2}}{\amrEndOldLongtable}
+
+% ---------- Merkkästen ----------
+% Aufbau wie der Hinweis-Kasten in technikbericht.cls: Farbfläche ohne Rahmen,
+% links eine Akzentlinie, Titel dunkel und fett. Innenmaße wie dort, bp ist der
+% PDF-Punkt; der Außenabstand ist wegen des größeren Zeilenabstands etwas größer.
+% Die Fläche ist die Akzentfarbe zu 7 %; bei amrcyan ergibt das fast
+% genau das „Pale" des Berichts, die übrigen Farben folgen derselben Regel.
+% Anders als im Bericht ist der Kasten umbrechbar: Notizen haben lange Callouts
+% mit Listen und Code, ein unbrechbarer Kasten liefe über die Seite hinaus.
+% lines before break hält Titel und erste Zeilen zusammen. parbox=false behält
+% \parskip und den Blocksatz des Fließtextes, nicht die Einstellungen von \parbox.
+% \sloppy: Lange Dateinamen in Monospace lassen sich nicht trennen. Eine lockere
+% Zeile fällt weniger auf als Text, der über den Rand der Farbfläche läuft.
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\tcbset{amrkasten/.style={
+  enhanced, breakable, parbox=false, lines before break=3, before upper=\sloppy,
+  sharp corners, frame hidden, boxrule=0pt,
+  colback=#1!7!white, coltext=amrtxt,
+  borderline west={3bp}{0pt}{#1,line cap=round},
+  boxsep=0pt, left=13bp, right=13bp, top=10bp, bottom=11bp,
+  before skip=10pt, after skip=10pt}}
+
+% Zitate (Markdown „> …") bekommen denselben Kasten ohne Titel. quote wird ersetzt
+% statt umhüllt, sonst bliebe der Listeneinzug von quote im Kasten stehen.
+\renewenvironment{quote}
+  {\begin{tcolorbox}[amrkasten=amrcyan]}
+  {\end{tcolorbox}}
+
+% ---------- Wikilink-Referenzen ([[...]] via callouts.lua) ----------
+% Interne Vault-Verweise: farbig als Referenz kenntlich, nicht klickbar
+\newcommand{\wikiref}[1]{\textcolor{amrcyan}{#1}}
+
+% ---------- Callout-Boxen (Obsidian [!note] etc., via callouts.lua) ----------
+% #1 = Akzentfarbe, #2 = Titel. Der Titel steht im Kasten statt in den Optionen
+% von tcolorbox, so kann pgfkeys über Sonderzeichen in Titeln nicht stolpern.
+% Titel und Antwortanfang bleiben auf einer Seite: \interlinepenalty hält einen
+% mehrzeiligen Titel zusammen, \@afterheading wirkt wie hinter einer Überschrift.
+% \nobreak allein reicht nicht, vor einer Liste setzt LaTeX eine eigene Strafe.
+\makeatletter
+\newenvironment{callout}[2]{%
+  \begin{tcolorbox}[amrkasten=#1]%
+  {\oswald\bfseries\color{amrnavy}\interlinepenalty=\@M #2\par}%
+  \nobreak\@afterheading\ignorespaces}%
+{\end{tcolorbox}}
+\makeatother
+
+% ---------- Codeblöcke: eingesenkte Panelfläche ----------
+% mdframed bleibt für die Codeblöcke geladen.
+\usepackage{mdframed}
+\surroundwithmdframed[
+  linewidth=0.6pt, linecolor=amrline,
+  backgroundcolor=amrpanel,
+  innerleftmargin=8pt, innerrightmargin=6pt,
+  innertopmargin=5pt, innerbottommargin=5pt,
+  skipabove=8pt, skipbelow=8pt]{verbatim}
+% tcolorbox lädt verbatim.sty. Dort steckt \@noligs in \verbatim@font statt wie
+% im Kernel dahinter. Ohne die beiden letzten Befehle wird „--" zur Ligatur von
+% JetBrains Mono und lässt sich aus dem PDF nur noch als „^-" herauskopieren.
+\makeatletter
+\def\verbatim@font{\ttfamily\footnotesize\color{amrtxt}\hyphenchar\font\m@ne\@noligs}
+\makeatother
+
+% Syntax-gehighlightete Codeblöcke (```lang → pandoc Highlighting/Shaded, auf
+% fancyvrb-Verbatim aufsetzend) brechen lange Zeilen standardmäßig NICHT um und
+% laufen dann über den rechten Rand. fvextra erweitert fancyvrb um breaklines;
+% wir definieren die Highlighting-Umgebung neu. Unser -H-Header wird nach pandocs
+% eigener \DefineVerbatimEnvironment{Highlighting} in die Präambel eingefügt, also
+% gewinnt diese Fassung. breakanywhere: bricht auch lange Tokens ohne Leerzeichen;
+% breaksymbolleft: dezenter Umbruch-Pfeil in Zeilenfarbe an der Fortsetzung.
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{%
+  commandchars=\\\{\}, fontsize=\footnotesize,
+  breaklines, breakanywhere,
+  breaksymbolleft={\textcolor{amrline}{\footnotesize$\hookrightarrow$}}}
+
+% Syntaxfarben (§8) stehen seit 07.12.2026 im Theme latex/amr-code.theme, das
+% das Makefile mit --syntax-highlighting übergibt: Kommentar amrmut kursiv,
+% Schlüsselwort und Präprozessor amrcyan fett, Zeichenkette amrcodegreen, Zahl
+% und Konstante amrcodeorange, alles andere amrtxt. Kein Rot im Code.
+% pandoc definiert Token-Makros und Shaded nur, wenn das Dokument gehighlighteten
+% Code enthält -> \providecommand/\ifdefined als Fallback, damit auch Dokumente
+% ohne pandoc-Highlighting kompilieren (z. B. nur ```markdown via mdcode.lua).
+% Die Fallbacks tragen dieselben Farben wie das Theme.
+% Shaded (die Hülle jedes gehighlighteten Blocks) wird zur Panelfläche wie bei
+% verbatim oben: amrpanel mit feiner amrline-Kante und Innenabstand, über
+% Seitenumbrüche teilbar (breakable). Bis 07.12.2026 war sie leer, der Code
+% stand auf Weiß.
+\tcbset{amrcode/.style={
+  enhanced, breakable, sharp corners,
+  colback=amrpanel, colframe=amrline, boxrule=0.6pt,
+  boxsep=0pt, left=8pt, right=6pt, top=5pt, bottom=5pt,
+  before skip=8pt, after skip=8pt}}
+\AtBeginDocument{%
+  \providecommand{\CommentTok}[1]{\textcolor{amrmut}{\textit{#1}}}%
+  \providecommand{\DocumentationTok}[1]{\textcolor{amrmut}{\textit{#1}}}%
+  \providecommand{\CommentVarTok}[1]{\textcolor{amrmut}{\textit{#1}}}%
+  \providecommand{\NormalTok}[1]{#1}%
+  \ifdefined\Shaded\else\newenvironment{Shaded}{}{}\fi
+  \renewenvironment{Shaded}{\begin{tcolorbox}[amrcode]}{\end{tcolorbox}}}
+
+% ---------- Links & Öffnungs-Ansicht ----------
+% pandoc >= 3.10 fügt diesen Header VOR dem Laden von hyperref ein; daher
+% den Aufruf bis \begin{document} verzögern (dann ist hyperref sicher geladen
+% und unsere Farben überschreiben pandocs Default).
+% pdfstartview=Fit -> beim Öffnen ganze Seite ans Fenster angepasst (formatfüllend
+%   groß). Alternativen: FitH = Seitenbreite füllen, FitV = Seitenhöhe.
+%   (Das Einklappen des Lesezeichen-Panels erledigt pdfpagemode=UseNone ganz oben.)
+% Hinweis: Adobe Acrobats „Alle Tools"-Seitenschiene ist eine App-Einstellung,
+% keine Dokumenteigenschaft — sie lässt sich per PDF nicht steuern (einmal per
+% × schließen; Acrobat merkt sich das). PageMode + StartView wirken viewerweit.
+\AtBeginDocument{\hypersetup{colorlinks=true, linkcolor=amrcyan, urlcolor=amrcyan, citecolor=amrcyan,
+  pdfstartview=Fit}}
+
+% ---------- Kopf-/Fußzeile ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{{\color{amrline}\hrule width\headwidth height\headrulewidth}}
+% fancyhdr setzt links und rechts unabhängig voneinander: Lange Titel und
+% Abschnitte überlagern sich sonst. Passen beide nicht zusammen, entfällt der
+% Dokumenttitel (der Abschnitt hilft beim Blättern mehr); ein allein zu langer
+% Abschnitt wird auf die Zeile skaliert. \resizebox kommt aus graphicx (unten).
+\newsavebox{\AmrKopfL}
+\newsavebox{\AmrKopfR}
+\makeatletter
+\newcommand{\AmrKopfMessen}{%
+  \sbox{\AmrKopfL}{\oswald\small\color{amrmut}\@title}%
+  \sbox{\AmrKopfR}{\oswald\small\color{amrmut}\nouppercase{\rightmark}}}
+\fancyhead[L]{\AmrKopfMessen
+  \ifdim\dimexpr\wd\AmrKopfL+\wd\AmrKopfR+1.5em\relax>\headwidth
+  \else\usebox{\AmrKopfL}\fi}
+\fancyhead[R]{\AmrKopfMessen
+  \ifdim\wd\AmrKopfR>\headwidth\resizebox{\headwidth}{!}{\usebox{\AmrKopfR}}%
+  \else\usebox{\AmrKopfR}\fi}
+\makeatother
+\fancyfoot[C]{{\oswald\small\color{amrmut}\thepage}}
+% Rechts steht der Abschnitt der obersten Gliederungsebene (\section). fancyhdr
+% legt für article \section nach links (\markboth, hier ungenutzt) und
+% \subsection nach rechts (\markright): Rechts stand bis 07.12.2026 nur der
+% letzte Unterabschnitt, und jede \section leerte die Marke. Jetzt schreibt
+% \section die rechte Marke, \subsection keine. \AtBeginDocument, weil
+% \pagestyle{fancy} beide Makros beim Aufruf neu setzt.
+% Querformatseiten (pdflscape, querformat.lua): lscape dreht die Seite schon in
+% \@makecol, der Kernel sucht die Marken aber erst danach in \@outputbox; in
+% der gedrehten Box findet er sie nicht mehr. Rechts stand dort der Abschnitt
+% der Seite davor (bis 07.12.2026). Deshalb merkt sich \sectionmark den Titel in
+% \AmrAbschnitt, und \LS@rot setzt ihn nach dem Drehen als Marke oben auf die
+% Seite.
+\gdef\AmrAbschnitt{}
+\AtBeginDocument{%
+  \renewcommand{\sectionmark}[1]{\markright{#1}\gdef\AmrAbschnitt{#1}}%
+  \renewcommand{\subsectionmark}[1]{}}
+\makeatletter
+\ifdefined\LS@rot
+  \def\LS@rot{\setbox\@outputbox\vbox{%
+    \ifx\AmrAbschnitt\empty\else\markright{\AmrAbschnitt}\fi
+    \hbox{\rotatebox{90}{\box\@outputbox}}}}
+\fi
+\makeatother
+
+% ---------- Inhaltsverzeichnis: kompakt ----------
+% Die Standardklasse setzt 1em Abstand vor jeden Abschnittseintrag, dazu kämen
+% Zeilenabstand 1,3 und \parskip des Fließtexts. Im Verzeichnis gelten
+% Zeilenabstand 1,0, kein \parskip und 0,3em vor Abschnittseinträgen.
+% \patchcmd ändert nur, wenn die Klasse den Abstand so setzt (article);
+% sonst bleibt deren Verzeichnis unverändert.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\l@section}{\addvspace{1.0em \@plus\p@}}{\addvspace{0.3em}}{}{}
+\makeatother
+\AtBeginDocument{%
+  \let\AmrVerzeichnisAlt\tableofcontents
+  \renewcommand{\tableofcontents}{{\setstretch{1.0}\setlength{\parskip}{0pt}%
+    \AmrVerzeichnisAlt}}}
+
+% ---------- Titel ----------
+% Kompakter Kopf (seit 07.12.2026): Titel 23pt statt 26pt, Untertitel \large,
+% Trennlinie 2pt statt 3pt als \hrule (ohne eigene Zeilenhöhe), engere
+% Abstände. Die Zeile „Autor · Datum“ entfällt, wenn beides fehlt.
+% Optionales Titelbild: \AmrTitleImage per Dokument setzen (\def in
+% header-includes). Leer => keine Abbildung (andere Dokumente unberührt).
+\usepackage{graphicx}
+\providecommand{\AmrTitleImage}{}
+\newcommand{\subtitle}[1]{\gdef\amrsubtitle{#1}}
+\gdef\amrsubtitle{}
+% Tags aus dem Frontmatter (via \def\AmrTags{a,b,c} in header-includes gesetzt).
+% Leer => Tag-Zeile entfaellt. Darstellung als #tags im warmen Akzent,
+% ohne Hintergrundflaeche.
+\providecommand{\AmrTags}{}
+\newcommand{\amrtagchip}[1]{%
+  \mbox{{\oswald\footnotesize\color{amrwarm}\##1}}%
+  \hspace{4pt}\allowbreak}
+% \@for expandiert das Listen-Macro und trennt an den Kommas -> ein Chip je Tag.
+\makeatletter
+\newcommand{\amrtagline}{\@for\amr@tag:=\AmrTags\do{\amrtagchip{\amr@tag}}}
+\makeatother
+% KI-Zeile im Titelblock (§18): kisymbol.lua nimmt den Absatz „**KI:** … ·
+% **Version:** …“ aus dem Text und hängt \AmrKISetzen{Modelltext}{Version} vor
+% das Datum (-M date). \maketitle führt das Datum einmal unsichtbar aus, dann sind
+% beide Teile gesetzt. \AmrKIBlock setzt sie unter die Datumszeile, \small in
+% amrmut, mit dem KI-Symbol davor; passt alles in eine Zeile, steht „·“
+% dazwischen, sonst „Version: …“ ohne Trennpunkt in einer eigenen Zeile,
+% bündig mit dem Text hinter dem Symbol.
+\gdef\AmrKIText{}\gdef\AmrKIVersion{}
+\newcommand{\AmrKISetzen}[2]{\gdef\AmrKIText{#1}\gdef\AmrKIVersion{#2}}
+\newsavebox{\AmrKIBox}
+\newsavebox{\AmrKISymbolBox}
+\newcommand{\AmrKIBlock}{{\vspace{2pt}\small\color{amrmut}%
+  \sbox{\AmrKISymbolBox}{\kisymbol\ }%
+  \sbox{\AmrKIBox}{\usebox{\AmrKISymbolBox}\AmrKIText
+    \ifx\AmrKIVersion\empty\else\ \textperiodcentered\ \AmrKIVersion\fi}%
+  \ifdim\wd\AmrKIBox>\linewidth
+    \hangindent=\wd\AmrKISymbolBox\hangafter=1
+    \usebox{\AmrKISymbolBox}\AmrKIText\par
+    \ifx\AmrKIVersion\empty\else
+      \hspace*{\wd\AmrKISymbolBox}\AmrKIVersion\par\fi
+  \else\usebox{\AmrKIBox}\par\fi}}
+% Lage des Kopfs auf Seite 1: \AmrKopfOben ist der Abstand von der Papierkante
+% bis zum Beginn des Titelblocks, unabhängig vom Seitenrand (die Rechnung in
+% \maketitle zieht den Rand ab). Bei 14pt liegen die Versalien der ersten
+% Titelzeile 30..48pt unter der Papierkante. Bis 07.12.2026 begann der Kopf am
+% Satzspiegel (30 mm).
+% \AmrTitelLogo hängt das Rund-Logo links vor die erste Titelzeile, so wie das
+% KI-Symbol vor seiner Zeile steht: Breite \AmrLogoBreite, Abstand
+% \AmrLogoAbstand zum Titel, senkrecht mittig zu den Versalien (\fontcharht
+% misst das „H“ der Titelschrift). Höhe und Tiefe sind auf 0pt gesetzt, die
+% Zeilenabstände des Kopfs ändern sich dadurch nicht. Der Titel selbst bleibt
+% bündig mit dem Fließtext.
+\newcommand{\AmrTitelLogo}{\llap{\raisebox
+  {\dimexpr(\fontcharht\font`H-\AmrLogoBreite)/2\relax}[0pt][0pt]
+  {\includegraphics[width=\AmrLogoBreite]{\AmrPath logo-jan-rund-klein.pdf}}%
+  \hspace{\AmrLogoAbstand}}}
+\newlength{\AmrKopfOben}\setlength{\AmrKopfOben}{14pt}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{empty}%
+  \vspace*{\dimexpr\AmrKopfOben-1in-\voffset-\topmargin-\headheight-\headsep\relax}%
+  \begin{flushleft}
+  {\oswald\bfseries\fontsize{23}{26}\selectfont\color{amrdark}%
+   \leavevmode\AmrTitelLogo\@title\par}
+  \ifx\amrsubtitle\empty\else
+    {\vspace{-1pt}\oswald\large\color{amrmut}\amrsubtitle\par}\fi
+  \ifx\AmrTags\empty\else
+    {\vspace{1pt}\raggedright\amrtagline\par}\fi
+  \vspace{3pt}{\color{amrcyan}\hrule height 2pt}\par
+  % \@date enthält ggf. \AmrKISetzen: einmal unsichtbar ausführen und messen.
+  % Breite 0 = kein Datum (nur die KI-Zeile oder gar nichts).
+  \sbox{\AmrKIBox}{\@date}%
+  \ifx\@author\@empty
+    \ifdim\wd\AmrKIBox>0pt{\vspace{3pt}\oswald\normalsize\color{amrmut}\@date\par}\fi
+  \else
+    {\vspace{3pt}\oswald\normalsize\color{amrmut}\@author
+      \ifdim\wd\AmrKIBox>0pt\ \textperiodcentered\ \@date\fi\par}%
+  \fi
+  \ifx\AmrKIText\empty\else\AmrKIBlock\fi
+  \end{flushleft}
+  \ifx\AmrTitleImage\empty\else
+    \vspace{1em}%
+    \begin{center}\includegraphics[width=\linewidth]{\AmrTitleImage}\end{center}%
+  \fi
+  \vspace{0.6em}}
+\makeatother
+
+% ---------- KI-Kennzeichnung: Kopfzeile mit Symbol ----------
+% \kisymbol setzt einen dunklen Kreis mit „KI“.
+% \kizeile{...} setzt die ganze Kopfzeile eine Stufe kleiner (\small) mit dem
+% Symbol davor. kisymbol.lua erzeugt sie aus dem Absatz
+% „**KI:** Modell, … · **Version:** Datum“ (§18). TikZ ist über tcolorbox
+% (skins) schon geladen. baseline=(ki.base): „KI“ steht auf der Grundlinie
+% der Zeile, der Kreis ragt gleich weit nach oben und unten.
+% Kein Seitenumbruch in der Zeile (\interlinepenalty) und keiner dahinter
+% (\nobreak): Sonst bliebe sie mit der Überschrift allein am Seitenende stehen
+% oder risse mittendrin ab.
+% Größe: Schrift im Kreis \scriptsize, Rand 1pt (bis 07.12.2026 \footnotesize
+% und 1.2pt, Zeile in Normalgröße).
+\newcommand{\kisymbol}{%
+  \tikz[baseline=(ki.base)]\node[circle, fill=amrdark, text=white,
+    inner sep=1pt, font=\oswald\bfseries\scriptsize] (ki) {KI};}
+\newcommand{\kizeile}[1]{{\small\interlinepenalty=10000 \kisymbol{} #1\par}\nobreak}
+
+% ---------- Branding Seite 1: Rund-Logo am Titel, GitHub-QR in der Ecke ----------
+% Logo (§15): hängt links vor der ersten Titelzeile (\AmrTitelLogo beim Titel),
+% 30pt = 10,6 mm breit, etwa das 1,6-fache der Versalhöhe des Titels; so groß
+% ist auch das KI-Symbol im Verhältnis zu seiner Zeile. Seit Logo v04 zeigt es
+% Piktogramme, die in dieser Größe erkennbar bleiben. Bis 07.12.2026 stand es
+% mit 56pt, dann 42pt in der Ecke oben links. Seit Logo v05 ist es die
+% Kleinform ohne Code-Streifen als Vektor-PDF (logo-jan-rund-klein.pdf aus
+% skripte/export.sh); vorher logo-jan-rund-512.png, dessen Code-Streifen in
+% 10,6 mm nur Textur war.
+% QR-Code unten rechts, nur auf Seite 1 (Stern-Variante von
+% \AddToShipoutPictureFG). Ohne sichtbare URL, aber klickbar
+% (https://github.com/unger-robotics). Fallback: baut ein eigenständiges
+% Dokument ohne hyperref, wird \href zum reinen Bild.
+% Seit 07.12.2026 (§15) ein Vektor-PDF (skripte/qr_github.py): Inhalt
+% HTTPS://GITHUB.COM/UNGER-ROBOTICS in Großbuchstaben, alphanumerisch
+% Version 2 mit 25 × 25 Modulen bei Fehlerkorrektur M (vorher PNG, Version 3,
+% 29 × 29 Module à 0,34 mm). Kante weiter 10 mm, also \AmrQRModul = 0,40 mm.
+% Das Bild enthält die Ruhezone von 4 Modulen, ist also 33 Module breit.
+% \AmrBrandRand ist der Abstand der Bildkante vom Papierrand: Die Module
+% beginnen wie bisher 7,7 mm vom rechten und unteren Rand, innerhalb des
+% Druckbereichs (Drucker lassen 3–5 mm frei). Schwarz lassen: Ein grauer Code
+% wird auf Laserdruckern gerastert und scannt schlechter.
+% Kollidiert nicht mit dem Satz: Satzspiegel ab 30 mm (geometry:margin=3cm),
+% Seite 1 ohne Fußzeile.
+\usepackage{eso-pic}
+\newcommand{\AmrBrandURL}{https://github.com/unger-robotics}
+\newcommand{\AmrQRModul}{0.4mm}
+\newcommand{\AmrQRBreite}{\dimexpr\AmrQRModul*33\relax}
+\newcommand{\AmrBrandRand}{\dimexpr7.7mm-\AmrQRModul*4\relax}
+\newcommand{\AmrLogoBreite}{30pt}
+\newcommand{\AmrLogoAbstand}{9pt}
+\AtBeginDocument{\providecommand{\href}[2]{#2}}
+\AddToShipoutPictureFG*{%
+  \put(\LenToUnit{\dimexpr\paperwidth-\AmrBrandRand-\AmrQRBreite\relax},%
+       \LenToUnit{\AmrBrandRand}){%
+    \href{\AmrBrandURL}{\includegraphics[width=\AmrQRBreite]{\AmrPath qr-github-unger-robotics.pdf}}}%
+}
+
+% ---------- Zusammenhalt: Platz vor einem Block prüfen ----------
+% \AmrBrauchtPlatz{<Länge>} setzt codeblock.lua vor Codeblöcke (samt Überschrift
+% und Einleitungssatz davor). Ist auf der Seite weniger Platz als <Länge>, beginnt
+% der Block auf der nächsten Seite. Nachbau von needspace ohne zusätzliches
+% Paket und ohne @-Makros (§4): \penalty-100 stößt den Seitenumbruch-
+% Algorithmus an, damit \pagetotal aktuell ist; \vfil vermeidet gestreckte
+% Absätze auf der verlassenen Seite.
+% \AmrBildBox: querformat.lua misst darin SVG-Grafiken im Text vorab.
+\newdimen\AmrRestplatz
+\newsavebox{\AmrBildBox}
+% \AmrCodeZeile: Zeilenabstand einer Codezeile (\footnotesize mit dem Zeilen-
+% abstand 1,3), für die Platzforderung von codeblock.lua (§14).
+\newdimen\AmrCodeZeile
+\AtBeginDocument{{\footnotesize\global\AmrCodeZeile=\baselineskip}}
+% Literaturverzeichnis (feinsatz.lua, §19): hängender Einzug 1,5 em.
+\newenvironment{AmrLiteratur}
+  {\par\everypar{\hangindent=1.5em\hangafter=1\relax}}
+  {\par}
+\newcommand{\AmrBrauchtPlatz}[1]{\par\penalty-100\relax
+  \AmrRestplatz=\pagegoal \advance\AmrRestplatz by -\pagetotal
+  \ifdim\dimexpr#1\relax>\AmrRestplatz
+    \ifdim\AmrRestplatz>0pt \vfil\penalty-10000\relax\fi
+  \fi}

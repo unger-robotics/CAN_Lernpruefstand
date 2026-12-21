@@ -1,0 +1,1794 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% CAN-Laborheft, 21.12.2026 · Im Projektverzeichnis mit make laborheft bauen.
+% Satzgrundlage ist latex/amr-notes-style.tex aus schreiben_md_pdf, c13cc3e.
+% Ausfüllbares A4-Raster mit festen Feldpositionen und eigenen TikZ-Zeichnungen.
+% Feldnamen und Zuordnungen stehen auch in protokolle/Feldzuordnung.csv.
+%
+% Aufbau der Quelle
+%   1  Formatvorlagen und Makros
+%   2  TikZ-Zeichnungen, einzeln nach Versuch benannt
+%   3  Die 20 Seiten in Leserichtung ab \begin{document}
+% Zum Bearbeiten eines Versuchs z. B. nach \Versuch{V07} suchen.
+% Für die zugehörige Kurve nach \BildBitratenwechsel suchen.
+% Alle Seitenmaße sind in bp (1/72 Zoll). Ursprung links oben, y wächst nach unten.
+% Festes A4-Seitenraster. Bei längeren Ergänzungen den Platzbedarf prüfen.
+
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0pt,noheadfoot]{geometry}
+\usepackage{xcolor,graphicx,fontspec,amsmath,amssymb,xfp}
+\input{latex/amr-notes-style.tex}
+\def\AmrTitleImage{}\def\AmrTags{can,oszilloskop}
+\setstretch{1}
+\title{CAN-Laborheft}
+\author{}\date{}
+\usepackage[unicode,pdfstartview=Fit,hidelinks,bookmarksopen=true,linktoc=all]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={CAN-Lernprüfstand | 12 Oszilloskopversuche},
+  pdfsubject={SPI, CAN 2.0B, CAN FD und I²C am XIAO ESP32-S3},
+  pdfauthor={CAN-Lernprüfstand · Messlabor},
+  pdflang={de-DE},pdfdisplaydoctitle=true
+}
+% Die Schriftdateien stehen unter latex/fonts/. Oswald für die Überschriften,
+% DejaVu Sans für die Kurven und Messfelder, Pagella für die Arbeitsaufträge.
+% Auf eine mathematische Glyphe ausweichen, falls die gewählte Schrift sie nicht enthält.
+\newcommand{\OhmZeichen}{\iffontchar\font"03A9 Ω\else\ensuremath{\Omega}\fi}
+\newcommand{\DeltaZeichen}{\iffontchar\font"0394 Δ\else\ensuremath{\Delta}\fi}
+\newcommand{\Ungefaehr}{\iffontchar\font"2248 ≈\else\ensuremath{\approx}\fi}
+\newcommand{\PfeilRechts}{\ensuremath{\rightarrow}}
+\newcommand{\MinusZeichen}{\iffontchar\font"2212 −\else\ensuremath{-}\fi}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\fboxsep}{0pt}
+\setlength{\fboxrule}{0pt}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\raggedbottom
+
+% 1. Formatvorlagen
+\colorlet{marine}{amrnavy}
+\colorlet{tinte}{amrtxt}
+\colorlet{blau}{amrcyan}
+\colorlet{petrol}{amrcyan}
+\definecolor{hellblau}{HTML}{DFF0FA}
+\definecolor{mint}{HTML}{DAF3EE}
+\definecolor{rosa}{HTML}{FDE5E6}
+\colorlet{rot}{amrred}
+\colorlet{hintergrund}{amrpanel}
+\colorlet{graublau}{amrmut}
+\colorlet{linie}{amrline}
+\definecolor{zeile}{HTML}{E9F4F8}
+\definecolor{ocker}{HTML}{83500D}
+\definecolor{creme}{HTML}{FFF1D8}
+\definecolor{raster}{HTML}{C6DAE7}
+\definecolor{platine}{HTML}{E0F2EF}
+\definecolor{bohrung}{HTML}{87ADB7}
+\definecolor{modul}{HTML}{C6E5F4}
+\definecolor{feld}{HTML}{F4F9FC}
+\definecolor{feldrand}{HTML}{97B7CD}
+\newcommand{\Projektstand}{99915b2}
+\newcommand{\Seitenzahl}{20}
+\newcommand{\HeftDatum}{21.12.2026}
+\newcommand{\Schrift}[1]{\sffamily\fontsize{\fpeval{.906*(#1)}bp}{\fpeval{1.25*(#1)}bp}\selectfont}
+\newcommand{\Textschrift}[1]{\rmfamily\fontsize{\fpeval{.942*(#1)}bp}{\fpeval{1.27*(#1)}bp}\selectfont}
+
+\newsavebox{\SatzBox}
+\newsavebox{\TextKasten}
+\newcommand{\BisBreite}[2]{%
+  \sbox{\SatzBox}{#2}%
+  \ifdim\wd\SatzBox>#1bp \resizebox{#1bp}{!}{\usebox{\SatzBox}}%
+  \else\usebox{\SatzBox}\fi}
+% Grundlinie, Schriftgrad, Farbe und Text. Das erste Argument setzt den Anker.
+\newcommand{\Zeile}[6][base west]{%
+  \node[anchor=#1,text=#5] at (#2,#3) {{\Schrift{#4}#6}};}
+\newcommand{\Fett}[6][base west]{%
+  \Zeile[#1]{#2}{#3}{#4}{#5}{\bfseries #6}}
+\newcommand{\Flaeche}[6]{%
+  \fill[#6,rounded corners=#5bp] (#1,#2) rectangle ++(#3,#4);}
+% Variable Absätze mit automatischem Umbruch. Letztes Maß ist die verfügbare Höhe.
+\newcommand{\Absatz}[7]{%
+  \node[anchor=north west] at (#1,{#2-0.0795*#4}) {%
+   \sbox{\TextKasten}{\parbox[t]{#3bp}{\Textschrift{#4}\raggedright
+    \color{#5}\strut #7\strut\par}}%
+  \ifdim\dimexpr\ht\TextKasten+\dp\TextKasten\relax>#6bp
+      \resizebox*{!}{#6bp}{\usebox{\TextKasten}}%
+    \else\usebox{\TextKasten}\fi};}
+\newcommand{\Zwischentitel}[2]{%
+  \Flaeche{34}{#1+1}{3.8}{13}{1.3}{petrol}
+  \Fett{45}{#1+12.3}{13.5}{marine}{\oswald #2}}
+\newcommand{\Hinweis}[6]{%
+  \Flaeche{34}{#1}{527.28}{#2}{5}{#3}
+  \Absatz{44}{#1+8}{507.28}{#5}{#4}{\fpeval{#2-14}}{#6}}
+\newcommand{\ZumNachweis}[1]{%
+  \ifnum\value{page}=20 #1\else\hyperlink{page.20}{#1}\fi}
+\newcommand{\Fusszeile}[1]{%
+  \draw[linie,line width=.6bp] (34,804)--(\ifnum\value{page}=1 522\else 561.28\fi,804);
+  \Zeile{34}{820}{8.35}{graublau}{\ZumNachweis{%
+    \BisBreite{374}{\Projektstand\enspace / \enspace #1}}}
+  \Fett[base east]{\ifnum\value{page}=1 472\else 513.28\fi}{820}{8.4}{blau}{\hyperlink{page.1}{Übersicht}}
+  \Fett[base east]{\ifnum\value{page}=1 519\else 561.28\fi}{820}{9.2}{marine}{%
+    \ifnum\value{page}<10 0\fi\thepage\ /\ \Seitenzahl}}
+\newenvironment{Blatt}[2]{%
+  \thispagestyle{empty}\noindent
+  \pdfbookmark[0]{#2}{kapitel-\thepage}%
+  \begin{tikzpicture}[overlay,x=1bp,y=-1bp,inner sep=0pt,outer sep=0pt,
+                       line join=round,line cap=round]
+  \Flaeche{0}{0}{595.28}{5}{0}{marine}
+  \Flaeche{0}{0}{96}{5}{0}{rot}
+  \Fett{34}{29}{10.1}{blau}{\oswald CAN-LERNPRÜFSTAND\quad /\quad MESSLABOR}
+  \Fett[base east]{561.28}{29}{9}{petrol}{\MakeUppercase{#1}}
+  \draw[linie,line width=.65bp] (34,39)--(561.28,39);
+}{%
+  \end{tikzpicture}\par\newpage}
+\newcommand{\Seitentitel}[2]{%
+  \Fett{34}{74}{26.7}{amrdark}{\oswald\BisBreite{527.28}{#1}}
+  \Fett{34}{98}{12.4}{blau}{\BisBreite{527.28}{#2}}}
+\newcommand{\Versuch}[3]{%
+  \def\VersuchNr{#1}%
+  \Flaeche{34}{52}{48}{29}{5}{marine}
+  \Fett[base]{58}{71.94}{16}{white}{#1}
+  \Fett{93}{74}{24.4}{amrdark}{\oswald\BisBreite{468.28}{#2}}
+  \Fett{34}{98}{12.4}{blau}{\BisBreite{527.28}{#3}}}
+% Die PDF-Felder bleiben auch bei einem Ausdruck als Linien sichtbar.
+\newcommand{\Eingabe}[6][]{%
+  \filldraw[fill=feld,draw=feldrand,line width=.55bp] (#3,#4) rectangle ++(#5,#6);
+  \node[anchor=north west] at (#3,#4) {%
+    \TextField[name=#2,width=#5bp,height=#6bp,charsize=9.6bp,
+      borderwidth=0.6,bordercolor={0.592 0.718 0.804},
+      backgroundcolor={0.957 0.976 0.988},color={0.035 0.149 0.302},
+      align=0,#1]{}};}
+\newcommand{\Messfeld}[7][]{%
+  \Fett{#3}{#4+8}{9.3}{blau}{\BisBreite{#5}{#7}}
+  \Eingabe[#1]{#2}{#3}{#4+13}{#5}{#6}}
+\newcommand{\DreiFelder}[6]{%
+  \Messfeld{#1\_1}{34}{#2}{169.76}{#3}{#4}
+  \Messfeld{#1\_2}{212.76}{#2}{169.76}{#3}{#5}
+  \Messfeld{#1\_3}{391.52}{#2}{169.76}{#3}{#6}}
+\newcommand{\Messwerte}[3]{%
+  \draw[linie,line width=.7bp] (34,712)--(561.28,712);
+  \DreiFelder{\VersuchNr}{719}{21}{#1}{#2}{#3}
+  \Messfeld{\VersuchNr\_Urteil\_1}{34}{761}{527.28}{20}{%
+    Befund\enspace /\enspace Bildnummer\enspace /\enspace nächster Prüfschritt}}
+\newcommand{\Karte}[6]{%
+  \Flaeche{#1}{113}{171.09}{80}{5}{#2}
+  \Fett{#1+8}{129}{10.65}{#3}{#4}
+  \Absatz{#1+8}{136}{156.09}{#5}{tinte}{54}{#6}}
+\newcommand{\Messaufbau}[4][10.05]{%
+  \Karte{34}{hellblau}{blau}{Messpunkte}{#1}{#2}
+  \Karte{212.09}{mint}{petrol}{Auslösung}{#1}{#3}
+  \Karte{390.18}{hellblau}{blau}{Einstellung}{#1}{#4}}
+\newcommand{\Signalbild}[2]{%
+  \filldraw[fill=hintergrund,draw=linie,rounded corners=5bp,line width=.5bp]
+    (34,202) rectangle ++(527.28,148);
+  \Fett{43}{218}{10.65}{blau}{\BisBreite{442.28}{#1}}
+  \Fett[base east]{551.28}{218}{8.4}{graublau}{SCHEMA}
+  \begin{scope}[shift={(42,225)},scale=.511276,transform shape]
+    #2
+  \end{scope}}
+
+% Die Zahl vor dem Text reserviert Zeilen im festen Seitenraster.
+% Bei längeren Änderungen kann man sie erhöhen und den Abstand verringern.
+\newcommand{\Durchfuehrung}[1][5]{%
+  \def\Abstand{#1}\def\TextY{383}
+  \Zwischentitel{362}{Durchführung}}
+\newcommand{\Schritt}[3]{%
+  \fill[rot] (41.5,{\TextY+5.25}) circle[radius=7.2bp];
+  \Fett[base]{41.5}{\TextY+8.5}{9.1}{white}{#1}
+  \Absatz{56}{\TextY}{505.28}{11.2}{tinte}{\fpeval{14.392*#2+.8}}{#3}
+  \edef\TextY{\fpeval{\TextY+14.392*#2+5+.45*\Abstand}}}
+\newcommand{\Befundblock}[4]{%
+  \edef\TextY{\fpeval{\TextY+2+\Abstand}}%
+  \Fett{34}{\TextY+9.296}{11.8}{#1}{#2}
+  \Absatz{34}{\TextY+15.456}{527.28}{11.2}{tinte}{\fpeval{14.392*#3+.8}}{#4}
+  \edef\TextY{\fpeval{\TextY+15.456+14.392*#3+3}}}
+\newcommand{\Erwartung}[2]{\Befundblock{blau}{Erwartetes Signal}{#1}{#2}}
+\newcommand{\Auswertung}[2]{\Befundblock{petrol}{Auswertung}{#1}{#2}}
+\newcommand{\Fehlersuche}[2]{\Befundblock{ocker}{Wenn der Befund abweicht}{#1}{#2}}
+
+% Texte der Vorbereitungs- und Auswertungsseiten
+\newcommand{\Abschnitt}[7]{%
+  \Fett{#1}{#2+0.87*#4}{\fpeval{#4+.6}}{petrol}{#6}
+  \Absatz{#1}{#2+#4*1.28+1}{#3}{#4}{tinte}{#5}{#7}}
+\newcommand{\Befehle}[3]{%
+  \Flaeche{34}{#1}{527.28}{#2}{5}{marine}
+  \def\BefehlY{\fpeval{#1+17}}#3}
+\newcommand{\Befehl}[1]{%
+  \Zeile{45}{\BefehlY}{9.8}{white}{\ttfamily #1}
+  \edef\BefehlY{\fpeval{\BefehlY+16}}}
+
+% Tabellen. Spaltenbreite pro Zelle in bp. Eine Reihe mit Index 0 ist die Kopfzeile.
+\newcommand{\Tabelle}[4]{%
+  \def\TabY{#1}\def\TabH{#2}\def\TabFont{#3}#4}
+\newcommand{\Reihe}[2]{%
+  \def\TabX{34}\def\TabStart{1}\def\TabKopf{#1}%
+  \ifnum#1=0 \def\Zeilenfarbe{marine}%
+  \else\ifodd#1 \def\Zeilenfarbe{zeile}\else\def\Zeilenfarbe{hintergrund}\fi\fi
+  \Flaeche{34}{\TabY}{527.28}{\TabH-.6}{1.6}{\Zeilenfarbe}
+  #2\edef\TabY{\fpeval{\TabY+\TabH}}}
+\newcommand{\Zelle}[2]{%
+  \ifnum\TabKopf=0 \def\TabText{white}\def\TabStil{\bfseries}%
+  \else\ifnum\TabStart=1 \def\TabText{blau}\def\TabStil{\bfseries}%
+  \else\def\TabText{tinte}\def\TabStil{}\fi\fi
+  \Zeile{\TabX+7}{\TabY+\TabH*.5+\TabFont*.34}{\TabFont}{\TabText}{%
+    \TabStil\BisBreite{\fpeval{#1-12}}{#2}}
+  \edef\TabX{\fpeval{\TabX+#1}}\def\TabStart{0}}
+
+% Klickbare Sprungflächen, Übersicht und Quellen
+\newcommand{\Lernweg}[6]{%
+  \ifodd#1 \def\Hinter{hintergrund}\def\NumBG{hellblau}\def\NumFG{blau}%
+  \else\def\Hinter{zeile}\def\NumBG{mint}\def\NumFG{petrol}\fi
+  \Flaeche{34}{#2}{527.28}{43}{4}{\Hinter}
+  \Flaeche{41}{#2+6}{53}{31}{5}{\NumBG}
+  \node[anchor=base west] at (41,#2+25) {%
+    \hyperlink{page.#6}{\makebox[509.28bp][s]{%
+      \makebox[53bp]{\color{\NumFG}\Schrift{10.5}\bfseries #3}%
+      \hfill{\color{blau}\Schrift{10.4}\bfseries S. #6}}}};
+  \Fett{105}{#2+17}{12.7}{marine}{\oswald #4}
+  \Zeile{105}{#2+33}{10.2}{tinte}{#5}}
+\newcommand{\Knopf}[4]{%
+  \Flaeche{#1}{#2}{101.456}{23}{5}{marine}
+  \Fett[base]{#1+50.728}{#2+14.83}{9.8}{white}{\hyperlink{page.#4}{#3}}}
+\newcommand{\Quelle}[5]{%
+  \ifodd#1 \Flaeche{34}{#2}{527.28}{17}{2}{hintergrund}\fi
+  \node[anchor=base west] at (40,#2+12.1) {%
+    \href{#5}{\makebox[514.28bp][s]{%
+      \makebox[35bp][l]{\color{petrol}\Schrift{9.65}\bfseries #3}%
+      {\color{tinte}\Schrift{10.05}\BisBreite{427.28}{#4}}%
+      \hfill{\color{blau}\Schrift{9.25}\bfseries Öffnen}}}};}
+
+% 2. Zeichnungen. Alle Größen gelten im jeweiligen lokalen Koordinatensystem.
+% Das Vorzeichen der y-Achse ist bereits in der Umgebung Blatt berücksichtigt.
+% Die Linien der Zeitdiagramme sind Vektoren. Die Beschriftungen sind Text.
+
+
+% Draufsicht der Knotenplatine V0.2
+\newcommand{\BildKnoten}{%
+  \path[fill=platine,draw=petrol,line width=1.392bp,rounded corners=8.12bp] (38,5) rectangle ++(268,577);
+  \fill[bohrung] (61,31) circle[radius=11bp];
+  \fill[white] (61,31) circle[radius=6bp];
+  \fill[bohrung] (61,558) circle[radius=11bp];
+  \fill[white] (61,558) circle[radius=6bp];
+  \fill[bohrung] (282,31) circle[radius=11bp];
+  \fill[white] (282,31) circle[radius=6bp];
+  \fill[bohrung] (282,558) circle[radius=11bp];
+  \fill[white] (282,558) circle[radius=6bp];
+  \path[fill=marine,rounded corners=2.9bp] (86,24) rectangle ++(172,54);
+  \Fett[base]{172}{19.5}{13}{marine}{J5}
+  \fill[creme] (228,41) circle[radius=9bp];
+  \Fett[base]{228}{46}{13}{marine}{1}
+  \fill[hellblau] (228,62) circle[radius=9bp];
+  \Fett[base]{228}{67}{13}{marine}{2}
+  \fill[hellblau] (200,41) circle[radius=9bp];
+  \Fett[base]{200}{46}{13}{marine}{3}
+  \fill[hellblau] (200,62) circle[radius=9bp];
+  \Fett[base]{200}{67}{13}{marine}{4}
+  \fill[hellblau] (172,41) circle[radius=9bp];
+  \Fett[base]{172}{46}{13}{marine}{5}
+  \fill[hellblau] (172,62) circle[radius=9bp];
+  \Fett[base]{172}{67}{13}{marine}{6}
+  \fill[hellblau] (144,41) circle[radius=9bp];
+  \Fett[base]{144}{46}{13}{marine}{7}
+  \fill[hellblau] (144,62) circle[radius=9bp];
+  \Fett[base]{144}{67}{13}{marine}{8}
+  \fill[hellblau] (116,41) circle[radius=9bp];
+  \Fett[base]{116}{46}{13}{marine}{9}
+  \fill[hellblau] (116,62) circle[radius=9bp];
+  \Fett[base]{116}{67}{13}{marine}{10}
+  \Fett[base]{173}{98}{14}{tinte}{Pin 1 rechts oben}
+  \draw[marine,line width=0.754bp] (104,109) -- (104,165);
+  \path[fill=creme,draw=ocker,line width=0.58bp,rounded corners=1.16bp] (97,117) rectangle ++(14,39);
+  \draw[marine,line width=0.754bp] (129,109) -- (129,165);
+  \path[fill=creme,draw=ocker,line width=0.58bp,rounded corners=1.16bp] (122,117) rectangle ++(14,39);
+  \draw[marine,line width=0.754bp] (154,109) -- (154,165);
+  \path[fill=creme,draw=ocker,line width=0.58bp,rounded corners=1.16bp] (147,117) rectangle ++(14,39);
+  \draw[marine,line width=0.754bp] (179,109) -- (179,165);
+  \path[fill=creme,draw=ocker,line width=0.58bp,rounded corners=1.16bp] (172,117) rectangle ++(14,39);
+  \draw[marine,line width=0.754bp] (204,109) -- (204,165);
+  \path[fill=creme,draw=ocker,line width=0.58bp,rounded corners=1.16bp] (197,117) rectangle ++(14,39);
+  \draw[marine,line width=0.754bp] (229,109) -- (229,165);
+  \path[fill=creme,draw=ocker,line width=0.58bp,rounded corners=1.16bp] (222,117) rectangle ++(14,39);
+  \Fett[base]{165}{180}{14}{marine}{R3 bis R8 · 330 \OhmZeichen{}}
+  \path[fill=marine,rounded corners=1.74bp] (44,188) rectangle ++(19,100);
+  \Fett[base]{59}{180}{16}{marine}{J4}
+  \fill[creme] (54,198) circle[radius=5.7bp];
+  \Fett{69}{202.5}{13.4}{tinte}{1\enspace GND}
+  \fill[creme] (54,213.9) circle[radius=5.7bp];
+  \Fett{69}{218.4}{13.4}{tinte}{2\enspace SCK}
+  \fill[creme] (54,229.8) circle[radius=5.7bp];
+  \Fett{69}{234.3}{13.4}{tinte}{3\enspace MOSI}
+  \fill[creme] (54,245.7) circle[radius=5.7bp];
+  \Fett{69}{250.2}{13.4}{tinte}{4\enspace MISO}
+  \fill[creme] (54,261.6) circle[radius=5.7bp];
+  \Fett{69}{266.1}{13.4}{tinte}{5\enspace nCS}
+  \fill[creme] (54,277.5) circle[radius=5.7bp];
+  \Fett{69}{282}{13.4}{tinte}{6\enspace INT}
+  \path[fill=white,draw=blau,line width=0.928bp,rounded corners=3.48bp] (138,190) rectangle ++(157,86);
+  \path[fill=hellblau,draw=marine,line width=0.928bp,rounded corners=2.32bp] (276,209) rectangle ++(36,48);
+  \fill[petrol] (153,198) circle[radius=3.8bp];
+  \fill[petrol] (153,268) circle[radius=3.8bp];
+  \fill[petrol] (173,198) circle[radius=3.8bp];
+  \fill[petrol] (173,268) circle[radius=3.8bp];
+  \fill[petrol] (193,198) circle[radius=3.8bp];
+  \fill[petrol] (193,268) circle[radius=3.8bp];
+  \fill[petrol] (213,198) circle[radius=3.8bp];
+  \fill[petrol] (213,268) circle[radius=3.8bp];
+  \fill[petrol] (233,198) circle[radius=3.8bp];
+  \fill[petrol] (233,268) circle[radius=3.8bp];
+  \fill[petrol] (253,198) circle[radius=3.8bp];
+  \fill[petrol] (253,268) circle[radius=3.8bp];
+  \fill[petrol] (273,198) circle[radius=3.8bp];
+  \fill[petrol] (273,268) circle[radius=3.8bp];
+  \Fett[base]{206}{232}{18}{marine}{J1 · XIAO}
+  \Fett[base]{206}{253}{15}{blau}{ESP32-S3}
+  \Fett[base]{293}{238}{13}{marine}{USB}
+  \path[fill=modul,draw=blau,line width=0.986bp,rounded corners=4.64bp] (42,306) rectangle ++(253,130);
+  \path[fill=white,draw=petrol,line width=1.16bp,rounded corners=2.32bp] (25,339) rectangle ++(52,66);
+  \Fett[base]{51}{378}{21}{petrol}{K3}
+  \Fett[base]{181}{356}{19}{marine}{J2 · CAN-Modul}
+  \Fett[base]{181}{385}{16}{blau}{MCP2518FD}
+  \fill[marine] (133,318) circle[radius=4.7bp];
+  \fill[marine] (153,318) circle[radius=4.7bp];
+  \fill[marine] (173,318) circle[radius=4.7bp];
+  \fill[marine] (193,318) circle[radius=4.7bp];
+  \fill[marine] (213,318) circle[radius=4.7bp];
+  \fill[marine] (233,318) circle[radius=4.7bp];
+  \fill[marine] (133,424) circle[radius=4.7bp];
+  \fill[marine] (153,424) circle[radius=4.7bp];
+  \fill[marine] (173,424) circle[radius=4.7bp];
+  \fill[marine] (193,424) circle[radius=4.7bp];
+  \fill[marine] (213,424) circle[radius=4.7bp];
+  \fill[marine] (233,424) circle[radius=4.7bp];
+  \Fett[base]{87}{324}{13.5}{tinte}{K2 · VCC}
+  \Fett[base]{190}{409}{13}{tinte}{K1}
+  \fill[rot] (133,318) circle[radius=5.1bp];
+  \path[fill=white,draw=petrol,line width=0.928bp,rounded corners=2.32bp] (42,447) rectangle ++(52,51);
+  \Fett[base]{68}{468}{16}{marine}{J3}
+  \Fett[base]{68}{486}{12}{marine}{GND}
+  \fill[marine] (122,461) circle[radius=15bp];
+  \fill[white] (122,461) circle[radius=8bp];
+  \Fett[base]{122}{498}{16}{marine}{TP1}
+  \path[fill=creme,draw=ocker,line width=0.928bp,rounded corners=2.32bp] (238,453) rectangle ++(61,62);
+  \Fett[base]{269}{480}{18}{marine}{J6}
+  \Fett[base]{269}{499}{14}{ocker}{frei}
+  \path[fill=white,draw=rot,line width=0.928bp,rounded corners=2.32bp] (177,461) rectangle ++(24,51);
+  \fill[marine] (189,472) circle[radius=5.8bp];
+  \fill[marine] (189,500) circle[radius=5.8bp];
+  \Fett[base]{189}{453}{15}{rot}{JP4}
+  \path[fill=blau,rounded corners=2.32bp] (83,515) rectangle ++(25,42);
+  \Fett[base]{94}{575}{14}{marine}{JP3}
+  \fill[marine] (135,539) circle[radius=17bp];
+  \fill[hellblau] (135,539) circle[radius=11bp];
+  \Fett[base]{136}{574}{14}{marine}{S1}
+  \path[fill=blau,rounded corners=2.32bp] (165,550) rectangle ++(43,20);
+  \Fett[base]{185}{540}{14}{marine}{JP2}
+  \fill[rot] (230,562) circle[radius=11bp];
+  \Fett[base]{231}{540}{13}{marine}{LED}
+}
+
+% V01 – Zwei Endknoten mit je einem Abschluss
+\newcommand{\BildAbschluss}{%
+  \path[fill=mint,rounded corners=3.579bp] (39,12) rectangle ++(204,49);
+  \Fett[base]{141}{43}{22}{marine}{Knoten A}
+  \draw[marine,line width=1.534bp] (141,61) -- (141,194);
+  \path[fill=white,draw=marine,line width=1.227bp,rounded corners=0.511bp] (130,108) rectangle ++(22,57);
+  \fill[blau] (141,88) circle[radius=5bp];
+  \fill[petrol] (141,187) circle[radius=5bp];
+  \Fett[base]{203}{144}{20}{marine}{120 \OhmZeichen{}}
+  \path[fill=mint,rounded corners=3.579bp] (756,12) rectangle ++(204,49);
+  \Fett[base]{858}{43}{22}{marine}{Knoten B}
+  \draw[marine,line width=1.534bp] (858,61) -- (858,194);
+  \path[fill=white,draw=marine,line width=1.227bp,rounded corners=0.511bp] (847,108) rectangle ++(22,57);
+  \fill[blau] (858,88) circle[radius=5bp];
+  \fill[petrol] (858,187) circle[radius=5bp];
+  \Fett[base]{796}{144}{20}{marine}{120 \OhmZeichen{}}
+  \draw[blau,line width=2.045bp] (141,88) -- (858,88);
+  \draw[petrol,line width=2.045bp] (141,187) -- (858,187);
+  \Fett[base]{327}{78}{18}{blau}{K3 · CAN\_H}
+  \Fett[base]{327}{178}{18}{petrol}{K3 · CAN\_L}
+  \draw[marine,line width=1.278bp] (497,88) -- (497,187);
+  \fill[blau] (497,88) circle[radius=4bp];
+  \fill[petrol] (497,187) circle[radius=4bp];
+  \path[fill=marine,rounded corners=4.09bp] (425,107) rectangle ++(144,61);
+  \path[fill=mint,rounded corners=2.556bp] (432,114) rectangle ++(130,47);
+  \Fett[base]{497}{146}{28}{marine}{\Ungefaehr{} 60 \OhmZeichen{}}
+  \Fett[base]{499}{33}{20}{rot}{Beide Versorgungen getrennt}
+  \Fett[base]{499}{219}{18}{tinte}{Dritte Ader für den Massebezug zwischen J3-A und J3-B}
+}
+
+% V02 – Versorgung nach dem Einschalten · Beispiel unter Last
+\newcommand{\BildVersorgung}{%
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (147,15) -- (147,193);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (228.3,15) -- (228.3,193);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (309.6,15) -- (309.6,193);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (390.9,15) -- (390.9,193);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (472.2,15) -- (472.2,193);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (553.5,15) -- (553.5,193);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (634.8,15) -- (634.8,193);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (716.1,15) -- (716.1,193);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (797.4,15) -- (797.4,193);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (878.7,15) -- (878.7,193);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (960,15) -- (960,193);
+  \draw[linie,line width=0.614bp,dash pattern=on 2.556bp off 2.556bp] (147,44) -- (960,44);
+  \Fett{33}{50}{18}{blau}{5,0 V}
+  \draw[linie,line width=0.614bp,dash pattern=on 2.556bp off 2.556bp] (147,94) -- (960,94);
+  \Fett{33}{100}{18}{petrol}{3,3 V}
+  \draw[linie,line width=0.614bp,dash pattern=on 2.556bp off 2.556bp] (147,176) -- (960,176);
+  \Fett{33}{182}{18}{graublau}{0 V}
+  \draw[rot,line width=0.92bp,dash pattern=on 2.556bp off 2.556bp] (147,58) -- (960,58);
+  \Fett{33}{69}{16}{rot}{4,5 V}
+  \draw[blau,line width=1.943bp] (147,44) -- (420,44) -- (430,52) -- (470,52) -- (493,45) -- (526,44)
+    -- (960,44);
+  \draw[petrol,line width=1.943bp] (147,94) -- (420,94) -- (433,97) -- (488,97) -- (510,94) -- (960,94);
+  \Fett[base]{461}{27}{18}{marine}{Lastwechsel}
+  \Fett[base]{220}{35}{17}{blau}{VCC}
+  \Fett{654}{82}{17}{rot}{Projektgrenze am Modul}
+  \Fett{650}{121}{17}{petrol}{3V3 am Erweiterungsstecker}
+  \Fett[base]{500}{217}{18}{tinte}{Einbruch beispielhaft dargestellt. Entscheidend ist das gemessene Minimum.}
+}
+
+% V03 – Modus 0 · gleicher Bitumfang bei zwei Zeitmaßstäben
+\newcommand{\BildSpiTakt}{%
+  \Fett{12}{55}{20}{blau}{Start · 800 kHz}
+  \Zeile{12}{82}{18}{tinte}{T = 1,25 µs}
+  \draw[blau,line width=1.534bp] (220,82) -- (257,82) -- (257,47) -- (294,47) -- (294,82) -- (331,82)
+    -- (331,47) -- (368,47) -- (368,82) -- (405,82) -- (405,47) -- (442,47) -- (442,82) -- (479,82)
+    -- (479,47) -- (516,47) -- (516,82) -- (553,82) -- (553,47) -- (590,47) -- (590,82) -- (627,82)
+    -- (627,47) -- (664,47) -- (664,82) -- (701,82) -- (701,47) -- (738,47) -- (738,82) -- (775,82)
+    -- (775,47) -- (812,47) -- (812,82) -- (849,82) -- (849,47) -- (886,47) -- (886,82) -- (923,82)
+    -- (923,47) -- (960,47);
+  \draw[rot,line width=0.92bp] (257,38) -- (849,38);
+  \draw[rot,line width=0.92bp] (257,33) -- (257,43);
+  \draw[rot,line width=0.92bp] (849,33) -- (849,43);
+  \Fett[base]{553}{31}{18}{rot}{8 Takte = 10 µs}
+  \fill[rot] (257,64) circle[radius=4bp];
+  \fill[rot] (849,64) circle[radius=4bp];
+  \Fett{12}{147}{20}{petrol}{Betrieb · 16 MHz}
+  \Zeile{12}{174}{18}{tinte}{T = 62,5 ns}
+  \draw[petrol,line width=1.534bp] (220,174) -- (257,174) -- (257,139) -- (294,139) -- (294,174) -- (331,174)
+    -- (331,139) -- (368,139) -- (368,174) -- (405,174) -- (405,139) -- (442,139) -- (442,174) -- (479,174)
+    -- (479,139) -- (516,139) -- (516,174) -- (553,174) -- (553,139) -- (590,139) -- (590,174) -- (627,174)
+    -- (627,139) -- (664,139) -- (664,174) -- (701,174) -- (701,139) -- (738,139) -- (738,174) -- (775,174)
+    -- (775,139) -- (812,139) -- (812,174) -- (849,174) -- (849,139) -- (886,139) -- (886,174) -- (923,174)
+    -- (923,139) -- (960,139);
+  \draw[rot,line width=0.92bp] (257,130) -- (849,130);
+  \draw[rot,line width=0.92bp] (257,125) -- (257,135);
+  \draw[rot,line width=0.92bp] (849,125) -- (849,135);
+  \Fett[base]{553}{123}{18}{rot}{8 Takte = 500 ns}
+  \fill[rot] (257,156) circle[radius=4bp];
+  \fill[rot] (849,156) circle[radius=4bp];
+  \Fett[base]{500}{219}{18}{tinte}{Zwei Zoomstufen. Die roten Punkte markieren steigende Flanken.}
+}
+
+% V04 – Schreiben des 64-Byte-Sendeobjekts · Ausschnitt und Struktur
+\newcommand{\BildSpiZugriff}{%
+  \Fett{21}{46}{20}{tinte}{nCS}
+  \Fett{21}{98}{20}{blau}{SCK}
+  \Fett{21}{150}{20}{petrol}{MOSI}
+  \draw[tinte,line width=1.738bp] (137,51) -- (953,51);
+  \Fett{280}{36}{18}{graublau}{Bereits ausgewählt · acht Nutzbits im Schreibzugriff}
+  \draw[linie,line width=0.767bp,dash pattern=on 2.556bp off 2.556bp] (201.5,61) -- (201.5,158);
+  \Fett[base]{201.5}{181}{17}{marine}{0}
+  \draw[linie,line width=0.767bp,dash pattern=on 2.556bp off 2.556bp] (298.5,61) -- (298.5,158);
+  \Fett[base]{298.5}{181}{17}{marine}{1}
+  \draw[linie,line width=0.767bp,dash pattern=on 2.556bp off 2.556bp] (395.5,61) -- (395.5,158);
+  \Fett[base]{395.5}{181}{17}{marine}{0}
+  \draw[linie,line width=0.767bp,dash pattern=on 2.556bp off 2.556bp] (492.5,61) -- (492.5,158);
+  \Fett[base]{492.5}{181}{17}{marine}{1}
+  \draw[linie,line width=0.767bp,dash pattern=on 2.556bp off 2.556bp] (589.5,61) -- (589.5,158);
+  \Fett[base]{589.5}{181}{17}{marine}{0}
+  \draw[linie,line width=0.767bp,dash pattern=on 2.556bp off 2.556bp] (686.5,61) -- (686.5,158);
+  \Fett[base]{686.5}{181}{17}{marine}{1}
+  \draw[linie,line width=0.767bp,dash pattern=on 2.556bp off 2.556bp] (783.5,61) -- (783.5,158);
+  \Fett[base]{783.5}{181}{17}{marine}{0}
+  \draw[linie,line width=0.767bp,dash pattern=on 2.556bp off 2.556bp] (880.5,61) -- (880.5,158);
+  \Fett[base]{880.5}{181}{17}{marine}{1}
+  \draw[blau,line width=1.534bp] (153,103) -- (201.5,103) -- (201.5,67) -- (250,67) -- (250,103)
+    -- (298.5,103) -- (298.5,67) -- (347,67) -- (347,103) -- (395.5,103) -- (395.5,67) -- (444,67)
+    -- (444,103) -- (492.5,103) -- (492.5,67) -- (541,67) -- (541,103) -- (589.5,103) -- (589.5,67)
+    -- (638,67) -- (638,103) -- (686.5,103) -- (686.5,67) -- (735,67) -- (735,103) -- (783.5,103)
+    -- (783.5,67) -- (832,67) -- (832,103) -- (880.5,103) -- (880.5,67) -- (929,67);
+  \draw[petrol,line width=1.534bp] (153,155) -- (250,155) -- (250,120) -- (347,120) -- (347,155) -- (444,155)
+    -- (444,120) -- (541,120) -- (541,155) -- (638,155) -- (638,120) -- (735,120) -- (735,155) -- (832,155)
+    -- (832,120) -- (929,120);
+  \fill[rot] (201.5,155) circle[radius=4bp];
+  \fill[rot] (298.5,120) circle[radius=4bp];
+  \fill[rot] (395.5,155) circle[radius=4bp];
+  \fill[rot] (492.5,120) circle[radius=4bp];
+  \fill[rot] (589.5,155) circle[radius=4bp];
+  \fill[rot] (686.5,120) circle[radius=4bp];
+  \fill[rot] (783.5,155) circle[radius=4bp];
+  \fill[rot] (880.5,120) circle[radius=4bp];
+  \path[fill=hellblau,rounded corners=2.556bp] (11,193) rectangle ++(235,34);
+  \Fett[base]{128.5}{216.12}{18}{marine}{Befehl + Adresse · 2 B}
+  \path[fill=mint,rounded corners=2.556bp] (253,193) rectangle ++(219,34);
+  \Fett[base]{362.5}{216.12}{18}{marine}{ID · AA 07 00 00}
+  \path[fill=hellblau,rounded corners=2.556bp] (479,193) rectangle ++(204,34);
+  \Fett[base]{581}{216.12}{18}{marine}{Steuerwort · 4 B}
+  \path[fill=mint,rounded corners=2.556bp] (690,193) rectangle ++(294,34);
+  \Fett[base]{837}{216.12}{18}{marine}{Daten · 8 oder 64 × 55}
+}
+
+% V05 – Dominante 0 und rezessive 1 auf dem High-Speed-Bus
+\newcommand{\BildBuspegel}{%
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (174,29) -- (174,206);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (272,29) -- (272,206);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (370,29) -- (370,206);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (468,29) -- (468,206);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (566,29) -- (566,206);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (664,29) -- (664,206);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (762,29) -- (762,206);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (860,29) -- (860,206);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (958,29) -- (958,206);
+  \Fett[base]{223}{24}{17}{tinte}{1 · rez.}
+  \Fett[base]{321}{24}{17}{tinte}{1 · rez.}
+  \Fett[base]{419}{24}{17}{tinte}{0 · dom.}
+  \Fett[base]{517}{24}{17}{tinte}{1 · rez.}
+  \Fett[base]{615}{24}{17}{tinte}{0 · dom.}
+  \Fett[base]{713}{24}{17}{tinte}{0 · dom.}
+  \Fett[base]{811}{24}{17}{tinte}{1 · rez.}
+  \Fett[base]{909}{24}{17}{tinte}{1 · rez.}
+  \Fett{13}{55}{18}{blau}{H · 3,5 V}
+  \draw[linie,line width=0.614bp,dash pattern=on 2.556bp off 2.556bp] (174,49) -- (958,49);
+  \Fett{13}{90}{18}{tinte}{beide · 2,5 V}
+  \draw[linie,line width=0.614bp,dash pattern=on 2.556bp off 2.556bp] (174,84) -- (958,84);
+  \Fett{13}{125}{18}{petrol}{L · 1,5 V}
+  \draw[linie,line width=0.614bp,dash pattern=on 2.556bp off 2.556bp] (174,119) -- (958,119);
+  \Fett{13}{171}{18}{rot}{H \MinusZeichen{} L · 2 V}
+  \draw[linie,line width=0.614bp,dash pattern=on 2.556bp off 2.556bp] (174,165) -- (958,165);
+  \Fett{13}{207}{18}{tinte}{0 V}
+  \draw[linie,line width=0.614bp,dash pattern=on 2.556bp off 2.556bp] (174,201) -- (958,201);
+  \draw[blau,line width=2.045bp] (174,84) -- (370,84) -- (370,49) -- (468,49) -- (468,84) -- (566,84)
+    -- (566,49) -- (762,49) -- (762,84) -- (958,84);
+  \draw[petrol,line width=1.636bp] (174,84) -- (370,84) -- (370,119) -- (468,119) -- (468,84) -- (566,84)
+    -- (566,119) -- (762,119) -- (762,84) -- (958,84);
+  \draw[rot,line width=1.738bp] (174,201) -- (370,201) -- (370,165) -- (468,165) -- (468,201) -- (566,201)
+    -- (566,165) -- (762,165) -- (762,201) -- (958,201);
+  \draw[blau,line width=1.636bp,dash pattern=on 2.556bp off 2.556bp] (174,84) -- (370,84);
+  \draw[blau,line width=1.636bp,dash pattern=on 2.556bp off 2.556bp] (468,84) -- (566,84);
+  \draw[blau,line width=1.636bp,dash pattern=on 2.556bp off 2.556bp] (762,84) -- (958,84);
+}
+
+% V06 – 0x55 im Datenfeld und die Bestätigung am Rahmenende
+\newcommand{\BildBestaetigung}{%
+  \Fett{15}{35}{19}{blau}{0x55 · Datenfeld}
+  \draw[rot,line width=0.92bp] (252,32) -- (852,32);
+  \draw[rot,line width=0.92bp] (252,27) -- (252,37);
+  \draw[rot,line width=0.92bp] (852,27) -- (852,37);
+  \Fett[base]{552}{24}{18}{rot}{8 Bit bei 1 Mbit/s = 8 µs}
+  \draw[blau,line width=1.534bp] (226,86) -- (252,86) -- (252,53);
+  \draw[blau,line width=1.534bp] (252,53) -- (327,53) -- (327,86) -- (402,86) -- (402,53) -- (477,53)
+    -- (477,86) -- (552,86) -- (552,53) -- (627,53) -- (627,86) -- (702,86) -- (702,53) -- (777,53)
+    -- (777,86) -- (852,86) -- (852,53) -- (927,53);
+  \Fett[base]{289.5}{111}{18}{marine}{0}
+  \Fett[base]{364.5}{111}{18}{marine}{1}
+  \Fett[base]{439.5}{111}{18}{marine}{0}
+  \Fett[base]{514.5}{111}{18}{marine}{1}
+  \Fett[base]{589.5}{111}{18}{marine}{0}
+  \Fett[base]{664.5}{111}{18}{marine}{1}
+  \Fett[base]{739.5}{111}{18}{marine}{0}
+  \Fett[base]{814.5}{111}{18}{marine}{1}
+  \Fett{16}{71}{18}{blau}{H \MinusZeichen{} L}
+  \path[fill=hellblau,rounded corners=2.556bp] (27,129) rectangle ++(65,33);
+  \Fett[base]{59.5}{151.28}{14.825}{marine}{CRC-Tr.}
+  \path[fill=mint,rounded corners=2.556bp] (96,129) rectangle ++(65,33);
+  \Fett[base]{128.5}{151.28}{17}{marine}{ACK}
+  \path[fill=hellblau,rounded corners=2.556bp] (165,129) rectangle ++(65,33);
+  \Fett[base]{197.5}{151.28}{14.825}{marine}{ACK-Tr.}
+  \path[fill=hellblau,rounded corners=2.556bp] (234,129) rectangle ++(479,33);
+  \Fett[base]{473.5}{151.28}{17}{marine}{Rahmenende · 7 Bit}
+  \path[fill=mint,rounded corners=2.556bp] (717,129) rectangle ++(203,33);
+  \Fett[base]{818.5}{151.28}{17}{marine}{Pause · 3 Bit}
+  \draw[petrol,line width=1.534bp] (27,209) -- (96,209) -- (96,176) -- (165,176) -- (165,209) -- (924,209);
+  \draw[petrol,line width=1.534bp] (924,209) -- (924,176);
+  \draw[petrol,line width=1.534bp] (924,176) -- (982,176);
+  \Fett[base]{487}{194}{17}{tinte}{rezessiv · ACK selbst ist dominant}
+  \Fett[base]{952}{152}{16}{blau}{SOF}
+}
+
+% V07 – Ein gemeinsamer Zeitmaßstab für Kennung und Nutzdaten
+\newcommand{\BildBitratenwechsel}{%
+  \Fett{15}{57}{20}{blau}{Kennung}
+  \Zeile{15}{83}{18}{tinte}{1 Mbit/s}
+  \Fett{15}{163}{20}{petrol}{0x55}
+  \Zeile{15}{189}{18}{tinte}{5 Mbit/s}
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (173,37) -- (173,201);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (333,37) -- (333,201);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (493,37) -- (493,201);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (653,37) -- (653,201);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (813,37) -- (813,201);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (973,37) -- (973,201);
+  \draw[rot,line width=0.92bp] (173,33) -- (813,33);
+  \draw[rot,line width=0.92bp] (173,28) -- (173,38);
+  \draw[rot,line width=0.92bp] (813,28) -- (813,38);
+  \Fett[base]{493}{25}{19}{rot}{4 Bit = 4 µs}
+  \draw[blau,line width=1.534bp] (155,83) -- (173,83) -- (173,44);
+  \draw[blau,line width=1.534bp] (173,44) -- (333,44) -- (333,83) -- (493,83) -- (493,44) -- (653,44)
+    -- (653,83) -- (813,83) -- (813,44) -- (973,44);
+  \Fett[base]{253}{105}{17}{marine}{0}
+  \Fett[base]{413}{105}{17}{marine}{1}
+  \Fett[base]{573}{105}{17}{marine}{0}
+  \Fett[base]{733}{105}{17}{marine}{1}
+  \Fett[base]{893}{105}{17}{marine}{0}
+  \draw[rot,line width=0.92bp] (173,139) -- (493,139);
+  \draw[rot,line width=0.92bp] (173,134) -- (173,144);
+  \draw[rot,line width=0.92bp] (493,134) -- (493,144);
+  \Fett[base]{333}{130}{18}{rot}{10 Bit = 2 µs}
+  \draw[petrol,line width=1.534bp] (155,193) -- (173,193) -- (173,153);
+  \draw[petrol,line width=1.534bp] (173,153) -- (205,153) -- (205,193) -- (237,193) -- (237,153) -- (269,153)
+    -- (269,193) -- (301,193) -- (301,153) -- (333,153) -- (333,193) -- (365,193) -- (365,153) -- (397,153)
+    -- (397,193) -- (429,193) -- (429,153) -- (461,153) -- (461,193) -- (493,193) -- (493,153) -- (525,153)
+    -- (525,193) -- (557,193) -- (557,153) -- (589,153) -- (589,193) -- (621,193) -- (621,153) -- (653,153)
+    -- (653,193) -- (685,193) -- (685,153) -- (717,153) -- (717,193) -- (749,193) -- (749,153) -- (781,153)
+    -- (781,193) -- (813,193) -- (813,153) -- (845,153) -- (845,193) -- (877,193) -- (877,153) -- (909,153)
+    -- (909,193) -- (941,193) -- (941,153) -- (973,153);
+  \Fett[base]{751}{131}{18}{petrol}{1 Bit = 200 ns}
+  \Fett[base]{574}{219}{17}{tinte}{Ausschnitte innerhalb zweier Phasen · H \MinusZeichen{} L steigt bei einer logischen 0.}
+}
+
+% V08 – Acht Rahmenstarts ergeben sieben Abstände · gleiche Zeitachse
+\newcommand{\BildRahmenabstand}{%
+  \Fett{12}{64}{20}{blau}{z · 64 Byte}
+  \Zeile{12}{91}{18}{tinte}{139,0 µs}
+  \draw[linie,line width=0.614bp] (159,83) -- (974,83);
+  \draw[blau,line width=1.534bp] (159,53) -- (159,84);
+  \fill[blau] (159,53) circle[radius=4bp];
+  \Fett[base]{159}{104}{15}{tinte}{1}
+  \draw[blau,line width=1.534bp] (271.59,53) -- (271.59,84);
+  \fill[blau] (271.59,53) circle[radius=4bp];
+  \Fett[base]{271.59}{104}{15}{tinte}{2}
+  \draw[blau,line width=1.534bp] (384.18,53) -- (384.18,84);
+  \fill[blau] (384.18,53) circle[radius=4bp];
+  \Fett[base]{384.18}{104}{15}{tinte}{3}
+  \draw[blau,line width=1.534bp] (496.77,53) -- (496.77,84);
+  \fill[blau] (496.77,53) circle[radius=4bp];
+  \Fett[base]{496.77}{104}{15}{tinte}{4}
+  \draw[blau,line width=1.534bp] (609.36,53) -- (609.36,84);
+  \fill[blau] (609.36,53) circle[radius=4bp];
+  \Fett[base]{609.36}{104}{15}{tinte}{5}
+  \draw[blau,line width=1.534bp] (721.95,53) -- (721.95,84);
+  \fill[blau] (721.95,53) circle[radius=4bp];
+  \Fett[base]{721.95}{104}{15}{tinte}{6}
+  \draw[blau,line width=1.534bp] (834.54,53) -- (834.54,84);
+  \fill[blau] (834.54,53) circle[radius=4bp];
+  \Fett[base]{834.54}{104}{15}{tinte}{7}
+  \draw[blau,line width=1.534bp] (947.13,53) -- (947.13,84);
+  \fill[blau] (947.13,53) circle[radius=4bp];
+  \Fett[base]{947.13}{104}{15}{tinte}{8}
+  \draw[rot,line width=0.92bp] (159,37) -- (947.13,37);
+  \draw[rot,line width=0.92bp] (159,32) -- (159,42);
+  \draw[rot,line width=0.92bp] (947.13,32) -- (947.13,42);
+  \Fett[base]{553.065}{29}{18}{rot}{7 × 139,0 µs = 973,0 µs}
+  \Fett{12}{156}{20}{petrol}{k · 8 Byte}
+  \Zeile{12}{183}{18}{tinte}{48,4 µs}
+  \draw[linie,line width=0.614bp] (159,175) -- (974,175);
+  \draw[petrol,line width=1.534bp] (159,145) -- (159,176);
+  \fill[petrol] (159,145) circle[radius=4bp];
+  \Fett[base]{159}{196}{15}{tinte}{1}
+  \draw[petrol,line width=1.534bp] (198.204,145) -- (198.204,176);
+  \fill[petrol] (198.204,145) circle[radius=4bp];
+  \Fett[base]{198.204}{196}{15}{tinte}{2}
+  \draw[petrol,line width=1.534bp] (237.408,145) -- (237.408,176);
+  \fill[petrol] (237.408,145) circle[radius=4bp];
+  \Fett[base]{237.408}{196}{15}{tinte}{3}
+  \draw[petrol,line width=1.534bp] (276.612,145) -- (276.612,176);
+  \fill[petrol] (276.612,145) circle[radius=4bp];
+  \Fett[base]{276.612}{196}{15}{tinte}{4}
+  \draw[petrol,line width=1.534bp] (315.816,145) -- (315.816,176);
+  \fill[petrol] (315.816,145) circle[radius=4bp];
+  \Fett[base]{315.816}{196}{15}{tinte}{5}
+  \draw[petrol,line width=1.534bp] (355.02,145) -- (355.02,176);
+  \fill[petrol] (355.02,145) circle[radius=4bp];
+  \Fett[base]{355.02}{196}{15}{tinte}{6}
+  \draw[petrol,line width=1.534bp] (394.224,145) -- (394.224,176);
+  \fill[petrol] (394.224,145) circle[radius=4bp];
+  \Fett[base]{394.224}{196}{15}{tinte}{7}
+  \draw[petrol,line width=1.534bp] (433.428,145) -- (433.428,176);
+  \fill[petrol] (433.428,145) circle[radius=4bp];
+  \Fett[base]{433.428}{196}{15}{tinte}{8}
+  \draw[rot,line width=0.92bp] (159,129) -- (433.428,129);
+  \draw[rot,line width=0.92bp] (159,124) -- (159,134);
+  \draw[rot,line width=0.92bp] (433.428,124) -- (433.428,134);
+  \Fett[base]{296.214}{121}{18}{rot}{7 × 48,4 µs = 338,8 µs}
+  \Fett[base]{625}{218}{17}{tinte}{Jede Marke steht für einen Rahmenstart (SOF).}
+}
+
+% V09 – Rohkontakt, Entprellung und erste aktive PWM-Phase
+\newcommand{\BildTaster}{%
+  \Fett{12}{50}{20}{blau}{A · D1}
+  \Fett{12}{169}{20}{petrol}{B · D0}
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (171,20) -- (171,197);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (301,20) -- (301,197);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (431,20) -- (431,197);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (561,20) -- (561,197);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (691,20) -- (691,197);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (821,20) -- (821,197);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (951,20) -- (951,197);
+  \draw[blau,line width=1.789bp] (171,26) -- (238,26) -- (238,64) -- (249,64) -- (249,26) -- (260,26)
+    -- (260,64) -- (274,64) -- (274,26) -- (287,26) -- (287,64) -- (951,64);
+  \draw[rot,line width=0.92bp] (287,88) -- (807,88);
+  \draw[rot,line width=0.92bp] (287,83) -- (287,93);
+  \draw[rot,line width=0.92bp] (807,83) -- (807,93);
+  \Fett[base]{547}{111}{19}{rot}{20 ms stabil}
+  \draw[graublau,line width=0.614bp,dash pattern=on 2.556bp off 2.556bp] (287,10) -- (287,194);
+  \draw[graublau,line width=0.614bp,dash pattern=on 2.556bp off 2.556bp] (807,10) -- (807,194);
+  \draw[graublau,line width=0.614bp,dash pattern=on 2.556bp off 2.556bp] (844,10) -- (844,194);
+  \draw[petrol,line width=1.534bp] (171,141) -- (844,141);
+  \draw[petrol,line width=1.534bp] (844,141) -- (844,180);
+  \draw[petrol,line width=1.534bp] (844,180) -- (857,180) -- (857,141) -- (870,141) -- (870,180) -- (883,180)
+    -- (883,141) -- (896,141) -- (896,180) -- (909,180) -- (909,141) -- (922,141) -- (922,180) -- (935,180)
+    -- (935,141) -- (948,141);
+  \Fett{328}{49}{18}{blau}{Kontakt geschlossen}
+  \Fett{405}{168}{18}{petrol}{LED aus · D0 HIGH}
+  \Fett[base]{899}{127}{17}{petrol}{PWM}
+  \Fett[base]{529}{217}{17}{tinte}{Beispiel mit Prellen · die erste LOW-Phase markiert die Ansteuerung.}
+}
+
+% V10 – INA226 bei 0x40 · das erste Adressbyte und der neunte Takt
+\newcommand{\BildAdresse}{%
+  \Fett{13}{90}{19}{blau}{SCL}
+  \Fett{13}{164}{19}{petrol}{SDA}
+  \path[fill=mint,rounded corners=3.068bp] (830,20) rectangle ++(82,163);
+  \draw[blau,line width=1.534bp] (90,62) -- (174,62) -- (174,102);
+  \Fett[base]{215}{39}{19}{marine}{1}
+  \draw[linie,line width=0.716bp,dash pattern=on 2.556bp off 2.556bp] (215,49) -- (215,180);
+  \Fett[base]{297}{39}{19}{marine}{0}
+  \draw[linie,line width=0.716bp,dash pattern=on 2.556bp off 2.556bp] (297,49) -- (297,180);
+  \Fett[base]{379}{39}{19}{marine}{0}
+  \draw[linie,line width=0.716bp,dash pattern=on 2.556bp off 2.556bp] (379,49) -- (379,180);
+  \Fett[base]{461}{39}{19}{marine}{0}
+  \draw[linie,line width=0.716bp,dash pattern=on 2.556bp off 2.556bp] (461,49) -- (461,180);
+  \Fett[base]{543}{39}{19}{marine}{0}
+  \draw[linie,line width=0.716bp,dash pattern=on 2.556bp off 2.556bp] (543,49) -- (543,180);
+  \Fett[base]{625}{39}{19}{marine}{0}
+  \draw[linie,line width=0.716bp,dash pattern=on 2.556bp off 2.556bp] (625,49) -- (625,180);
+  \Fett[base]{707}{39}{19}{marine}{0}
+  \draw[linie,line width=0.716bp,dash pattern=on 2.556bp off 2.556bp] (707,49) -- (707,180);
+  \Fett[base]{789}{39}{19}{marine}{0}
+  \draw[linie,line width=0.716bp,dash pattern=on 2.556bp off 2.556bp] (789,49) -- (789,180);
+  \Fett[base]{871}{39}{19}{marine}{ACK}
+  \draw[linie,line width=0.716bp,dash pattern=on 2.556bp off 2.556bp] (871,49) -- (871,180);
+  \draw[blau,line width=1.534bp] (174,102) -- (194.5,102) -- (194.5,62) -- (235.5,62) -- (235.5,102)
+    -- (256,102);
+  \draw[blau,line width=1.534bp] (256,102) -- (276.5,102) -- (276.5,62) -- (317.5,62) -- (317.5,102)
+    -- (338,102);
+  \draw[blau,line width=1.534bp] (338,102) -- (358.5,102) -- (358.5,62) -- (399.5,62) -- (399.5,102)
+    -- (420,102);
+  \draw[blau,line width=1.534bp] (420,102) -- (440.5,102) -- (440.5,62) -- (481.5,62) -- (481.5,102)
+    -- (502,102);
+  \draw[blau,line width=1.534bp] (502,102) -- (522.5,102) -- (522.5,62) -- (563.5,62) -- (563.5,102)
+    -- (584,102);
+  \draw[blau,line width=1.534bp] (584,102) -- (604.5,102) -- (604.5,62) -- (645.5,62) -- (645.5,102)
+    -- (666,102);
+  \draw[blau,line width=1.534bp] (666,102) -- (686.5,102) -- (686.5,62) -- (727.5,62) -- (727.5,102)
+    -- (748,102);
+  \draw[blau,line width=1.534bp] (748,102) -- (768.5,102) -- (768.5,62) -- (809.5,62) -- (809.5,102)
+    -- (830,102);
+  \draw[blau,line width=1.534bp] (830,102) -- (850.5,102) -- (850.5,62) -- (891.5,62) -- (891.5,102)
+    -- (912,102);
+  \draw[blau,line width=1.534bp] (912,102) -- (974,102);
+  \draw[petrol,line width=1.789bp] (90,136) -- (130,136) -- (130,176) -- (183.84,176) -- (183.84,136)
+    -- (256,136) -- (256,176) -- (974,176);
+  \fill[rot] (130,156) circle[radius=4.5bp];
+  \Fett[base]{115}{125}{17}{rot}{Start}
+  \draw[blau,line width=0.92bp] (174,195) -- (748,195);
+  \draw[blau,line width=0.92bp] (174,190) -- (174,200);
+  \draw[blau,line width=0.92bp] (748,190) -- (748,200);
+  \Fett[base]{461}{218}{17}{blau}{7 Bit · Adresse 0x40}
+  \Fett[base]{789}{218}{17}{tinte}{W = 0}
+  \Fett[base]{871}{218}{17}{petrol}{9. Takt}
+}
+
+% V11 – Anstieg von 30 % auf 70 % · beispielhafte RC-Kurve
+\newcommand{\BildAnstieg}{%
+  \Fett{12}{37}{18}{tinte}{3,30 V}
+  \draw[linie,line width=0.665bp,dash pattern=on 2.556bp off 2.556bp] (157,31) -- (964,31);
+  \Fett{12}{83.8}{18}{petrol}{2,31 V · 70 \%}
+  \draw[linie,line width=0.665bp,dash pattern=on 2.556bp off 2.556bp] (157,77.8) -- (964,77.8);
+  \Fett{12}{146.2}{18}{blau}{0,99 V · 30 \%}
+  \draw[linie,line width=0.665bp,dash pattern=on 2.556bp off 2.556bp] (157,140.2) -- (964,140.2);
+  \Fett{12}{193}{18}{tinte}{0 V}
+  \draw[linie,line width=0.665bp,dash pattern=on 2.556bp off 2.556bp] (157,187) -- (964,187);
+  \draw[petrol,line width=2.045bp] (146,187) -- (168,187) -- (180,178.415) -- (192,170.303) -- (204,162.637)
+    -- (216,155.392) -- (228,148.547) -- (240,142.078) -- (252,135.965) -- (264,130.189) -- (276,124.73)
+    -- (288,119.572) -- (300,114.698) -- (312,110.092) -- (324,105.739) -- (336,101.626) -- (348,97.74)
+    -- (360,94.067) -- (372,90.596) -- (384,87.317) -- (396,84.217) -- (408,81.289) -- (420,78.521)
+    -- (432,75.906) -- (444,73.435) -- (456,71.1) -- (468,68.893) -- (480,66.808) -- (492,64.837)
+    -- (504,62.975) -- (516,61.215) -- (528,59.552) -- (540,57.981) -- (552,56.496) -- (564,55.093)
+    -- (576,53.767) -- (588,52.514) -- (600,51.33) -- (612,50.212) -- (624,49.154) -- (636,48.155)
+    -- (648,47.211) -- (660,46.319) -- (672,45.476) -- (684,44.679) -- (696,43.927) -- (708,43.215)
+    -- (720,42.543) -- (732,41.908) -- (744,41.308) -- (756,40.74) -- (768,40.204) -- (780,39.698)
+    -- (792,39.219) -- (804,38.767) -- (816,38.339) -- (828,37.935) -- (840,37.554) -- (852,37.193)
+    -- (864,36.852) -- (876,36.53) -- (888,36.226) -- (900,35.938) -- (912,35.667) -- (924,35.41)
+    -- (936,35.167) -- (948,34.938) -- (957,34.774);
+  \draw[rot,line width=0.767bp,dash pattern=on 2.556bp off 2.556bp] (243.615,140.2) -- (243.615,199);
+  \fill[rot] (243.615,140.2) circle[radius=4.5bp];
+  \draw[rot,line width=0.767bp,dash pattern=on 2.556bp off 2.556bp] (423.242,77.8) -- (423.242,199);
+  \fill[rot] (423.242,77.8) circle[radius=4.5bp];
+  \draw[rot,line width=0.92bp] (243.615,198) -- (423.242,198);
+  \draw[rot,line width=0.92bp] (243.615,193) -- (243.615,203);
+  \draw[rot,line width=0.92bp] (423.242,193) -- (423.242,203);
+  \Fett[base]{333.429}{220}{18}{rot}{Anstiegszeit}
+  \path[fill=hellblau,rounded corners=2.556bp] (570,90) rectangle ++(383,46);
+  \Fett[base]{761.5}{119.46}{19}{blau}{100 kHz\enspace ·\enspace höchstens 1 000 ns}
+  \path[fill=mint,rounded corners=2.556bp] (570,146) rectangle ++(383,46);
+  \Fett[base]{761.5}{175.46}{19}{petrol}{400 kHz\enspace ·\enspace höchstens 300 ns}
+}
+
+% V12 – Registerlesung und geplantes Datenfeld · Beispiel für 12,00 V
+\newcommand{\BildRegister}{%
+  \Fett{14}{32}{21}{blau}{I²C · Register 0x02}
+  \Fett{370}{32}{20}{tinte}{Rohwert}
+  \Fett{667}{32}{20}{petrol}{0x300 · DBC-Entwurf}
+  \path[fill=hellblau,rounded corners=2.556bp] (16,53) rectangle ++(117,51);
+  \Fett[base]{74.5}{87}{25}{blau}{25}
+  \path[fill=hellblau,rounded corners=2.556bp] (139,53) rectangle ++(117,51);
+  \Fett[base]{197.5}{87}{25}{blau}{80}
+  \Fett[base]{300}{90}{30}{blau}{\PfeilRechts{}}
+  \path[fill=zeile,rounded corners=2.556bp] (342,53) rectangle ++(255,51);
+  \Fett[base]{469.5}{85.98}{22}{marine}{9 600 × 1,25 mV}
+  \Fett[base]{633}{90}{30}{blau}{\PfeilRechts{}}
+  \path[fill=hintergrund,rounded corners=2.556bp] (681,53) rectangle ++(66,51);
+  \Fett[base]{714}{86.66}{24}{graublau}{–}
+  \Fett[base]{714}{130}{17}{tinte}{B0}
+  \path[fill=hintergrund,rounded corners=2.556bp] (755,53) rectangle ++(66,51);
+  \Fett[base]{788}{86.66}{24}{graublau}{–}
+  \Fett[base]{788}{130}{17}{tinte}{B1}
+  \path[fill=mint,rounded corners=2.556bp] (829,53) rectangle ++(66,51);
+  \Fett[base]{862}{86.66}{24}{petrol}{E0}
+  \Fett[base]{862}{130}{17}{tinte}{B2}
+  \path[fill=mint,rounded corners=2.556bp] (903,53) rectangle ++(66,51);
+  \Fett[base]{936}{86.66}{24}{petrol}{2E}
+  \Fett[base]{936}{130}{17}{tinte}{B3}
+  \Fett[base]{136}{135}{17}{tinte}{höheres Byte zuerst}
+  \Fett[base]{465}{135}{19}{marine}{12 000 mV = 0x2EE0}
+  \path[fill=mint,rounded corners=2.556bp] (15,161) rectangle ++(962,53);
+  \Fett[base]{496}{194.3}{20}{marine}{Byte 0 und 1 sind dem Strom vorbehalten. Byte 2 und 3 enthalten die Spannung.}
+}
+
+% V06b – Datenrahmen mit derselben Basiskennung · erster Ausschnitt
+\newcommand{\BildKennungen}{%
+  \draw[rot,line width=0.92bp,dash pattern=on 2.556bp off 2.556bp] (705,20) -- (705,201);
+  \path[fill=hellblau,rounded corners=2.556bp] (189,3) rectangle ++(41,30);
+  \Fett[base]{209.5}{23.44}{15.567}{blau}{SOF}
+  \path[fill=hellblau,rounded corners=2.556bp] (232,3) rectangle ++(471,30);
+  \Fett[base]{467.5}{24.12}{18}{blau}{Basiskennung 0x7AA · 11 Bit}
+  \path[fill=rosa,rounded corners=2.556bp] (705,3) rectangle ++(84,30);
+  \Fett[base]{747}{23.44}{16}{rot}{Vergleich}
+  \path[fill=hellblau,rounded corners=2.556bp] (791,3) rectangle ++(84,30);
+  \Fett[base]{833}{23.44}{16}{blau}{weiter}
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (189,37) -- (189,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (232,37) -- (232,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (275,37) -- (275,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (318,37) -- (318,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (361,37) -- (361,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (404,37) -- (404,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (447,37) -- (447,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (490,37) -- (490,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (533,37) -- (533,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (576,37) -- (576,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (619,37) -- (619,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (662,37) -- (662,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (705,37) -- (705,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (748,37) -- (748,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (791,37) -- (791,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (834,37) -- (834,202);
+  \draw[raster,line width=0.511bp,dash pattern=on 2.556bp off 2.556bp] (877,37) -- (877,202);
+  \Fett{12}{77}{20}{blau}{11 Bit · 0x7AA}
+  \Fett{12}{102}{17}{tinte}{RTR / IDE = 0 / 0}
+  \path[fill=hellblau,rounded corners=1.534bp] (707,53) rectangle ++(82,63);
+  \Fett[base]{210.5}{66}{17}{tinte}{0}
+  \Fett[base]{253.5}{66}{17}{tinte}{1}
+  \Fett[base]{296.5}{66}{17}{tinte}{1}
+  \Fett[base]{339.5}{66}{17}{tinte}{1}
+  \Fett[base]{382.5}{66}{17}{tinte}{1}
+  \Fett[base]{425.5}{66}{17}{tinte}{0}
+  \Fett[base]{468.5}{66}{17}{tinte}{1}
+  \Fett[base]{511.5}{66}{17}{tinte}{0}
+  \Fett[base]{554.5}{66}{17}{tinte}{1}
+  \Fett[base]{597.5}{66}{17}{tinte}{0}
+  \Fett[base]{640.5}{66}{17}{tinte}{1}
+  \Fett[base]{683.5}{66}{17}{tinte}{0}
+  \Fett[base]{726.5}{66}{17}{rot}{0}
+  \Fett[base]{769.5}{66}{17}{rot}{0}
+  \Fett[base]{812.5}{66}{17}{tinte}{0}
+  \Fett[base]{855.5}{66}{17}{tinte}{1}
+  \draw[blau,line width=1.534bp] (169,108) -- (189,108) -- (189,76);
+  \draw[blau,line width=1.534bp] (189,76) -- (232,76) -- (232,108) -- (404,108) -- (404,76) -- (447,76)
+    -- (447,108) -- (490,108) -- (490,76) -- (533,76) -- (533,108) -- (576,108) -- (576,76) -- (619,76)
+    -- (619,108) -- (662,108) -- (662,76) -- (834,76) -- (834,108) -- (877,108);
+  \fill[rot] (726.5,76) circle[radius=4bp];
+  \fill[rot] (769.5,76) circle[radius=4bp];
+  \Fett{898}{89}{17}{blau}{H \MinusZeichen{} L}
+  \Fett{12}{161}{20}{petrol}{29 Bit · Modell}
+  \Fett{12}{186}{17}{tinte}{SRR / IDE = 1 / 1}
+  \path[fill=mint,rounded corners=1.534bp] (707,137) rectangle ++(82,63);
+  \Fett[base]{210.5}{150}{17}{tinte}{0}
+  \Fett[base]{253.5}{150}{17}{tinte}{1}
+  \Fett[base]{296.5}{150}{17}{tinte}{1}
+  \Fett[base]{339.5}{150}{17}{tinte}{1}
+  \Fett[base]{382.5}{150}{17}{tinte}{1}
+  \Fett[base]{425.5}{150}{17}{tinte}{0}
+  \Fett[base]{468.5}{150}{17}{tinte}{1}
+  \Fett[base]{511.5}{150}{17}{tinte}{0}
+  \Fett[base]{554.5}{150}{17}{tinte}{1}
+  \Fett[base]{597.5}{150}{17}{tinte}{0}
+  \Fett[base]{640.5}{150}{17}{tinte}{1}
+  \Fett[base]{683.5}{150}{17}{tinte}{0}
+  \Fett[base]{726.5}{150}{17}{rot}{1}
+  \Fett[base]{769.5}{150}{17}{rot}{1}
+  \Fett[base]{812.5}{150}{17}{tinte}{0}
+  \Fett[base]{855.5}{150}{17}{tinte}{0}
+  \draw[petrol,line width=1.534bp] (169,192) -- (189,192) -- (189,160);
+  \draw[petrol,line width=1.534bp] (189,160) -- (232,160) -- (232,192) -- (404,192) -- (404,160) -- (447,160)
+    -- (447,192) -- (490,192) -- (490,160) -- (533,160) -- (533,192) -- (576,192) -- (576,160) -- (619,160)
+    -- (619,192) -- (662,192) -- (662,160) -- (705,160) -- (705,192) -- (791,192) -- (791,160) -- (877,160);
+  \fill[rot] (726.5,192) circle[radius=4bp];
+  \fill[rot] (769.5,192) circle[radius=4bp];
+  \Fett{898}{173}{17}{petrol}{H \MinusZeichen{} L}
+  \Fett[base]{527}{224}{18}{tinte}{Zeit ab SOF bei 1 Mbit/s · Ablesepunkte bei 12,5 µs und 13,5 µs}
+}
+
+% 3. Heftseiten in Leserichtung
+\begin{document}
+\hypersetup{pdfborder={0 0 0}}
+\begin{Form}
+
+% -----------------------------------------------------------------------
+% Seite 01   |   Messen am CAN-Lernprüfstand
+\begin{Blatt}{Oszilloskop\enspace /\enspace 12 Versuche}{Messen am CAN-Lernprüfstand}
+  \node[anchor=west] at (34,65) {\includegraphics[width=\AmrLogoBreite]{latex/logo-jan-rund-klein.pdf}};
+  \Fett{73}{74}{27.2}{amrdark}{\oswald Messen am CAN-Lernprüfstand}
+  \Fett{34}{101}{12.5}{petrol}{\oswald SPI\enspace •\enspace CAN 2.0B\enspace •\enspace CAN FD\enspace •\enspace I²C}
+  \Zeile[base east]{561.28}{101}{9.6}{graublau}{\kisymbol{} OpenAI GPT-6\enspace ·\enspace Version 2026-12-21}
+  \Absatz{34}{119}{527.276}{13.1}{marine}{34.417}{%
+    \bfseries Wie gelangt ein Befehl vom XIAO über den CAN-Controller zum zweiten Knoten? Welche Signale
+    zeigen, ob ein Fehler vor oder hinter dem Controller entsteht?}
+  \Absatz{34}{162.667}{527.276}{10.8}{tinte}{42.384}{%
+    Die Grundlage bilden der Zwei-Knoten-Versuch mit XIAO ESP32-S3 und DEBO CAN MCP2518FD sowie der
+    Schaltplan V0.2. Laut Projektstand vom 18.12.2026 waren die Platinen geliefert und noch unbestückt.
+    Den tatsächlichen Aufbau vor dem Messen prüfen.}
+  \Zwischentitel{216.301}{Vom ersten Messpunkt zur Auswertung}
+  \Lernweg{1}{236.301}{V01–02}{Versorgung und Abschluss}
+    {Sind Bus, Masse und Spannungen in Ordnung?}{4}
+  \Lernweg{2}{282.301}{V03–04}{SPI am Controller}
+    {Erreicht der Schreibbefehl den MCP2518FD?}{6}
+  \Lernweg{3}{328.301}{V05–06}{CAN 2.0B im Standardformat}
+    {Stimmen die Pegel, die Bitzeit und das ACK?}{8}
+  \Lernweg{4}{374.301}{V07–08}{CAN FD mit Bitratenwechsel}
+    {Dauert ein Datenbit nur ein Fünftel der Bitzeit im Kopf?}{10}
+  \Lernweg{5}{420.301}{V09}{Taster und Partner-LED}
+    {Was trägt die Entprellung zur Reaktionszeit bei?}{12}
+  \Lernweg{6}{466.301}{V10–12}{I²C am Einzelmodul}
+    {Wie wird aus zwei Sensorbytes ein CAN-Wert?}{13}
+  \Knopf{34}{515.301}{2\enspace Messpunkte}{2}
+  \Knopf{140.455}{515.301}{3\enspace Einstellungen}{3}
+  \Knopf{246.91}{515.301}{17\enspace 11 / 29 Bit}{17}
+  \Knopf{353.365}{515.301}{18\enspace Auswertung}{18}
+  \Knopf{459.82}{515.301}{19\enspace Protokoll}{19}
+  \Abschnitt{34}{551.301}{527.276}{10.4}{27.478}{Prüfling auswählen}{%
+    Für V01–V09 zwei gleichartig aufgebaute Knoten A und B mit passender Firmware verwenden. Das
+    Steckbrett genügt. Für die Platine V0.2 gilt zuerst die Abnahme auf Seite 2.}
+  \Abschnitt{34}{598.341}{527.276}{10.4}{27.478}{Messung planen}{%
+    Fluke 175, Siglent SDS1104X-E, zwei bis vier kompensierte 10×-Tastköpfe, kurze Massefedern und zwei
+    serielle Monitore bereitlegen. Weitere Bauteile erst für V10–V12 anschließen.}
+  \Abschnitt{34}{645.381}{527.276}{10.4}{27.478}{Befunde trennen}{%
+    Alle Kurven sind Erwartungsbilder. Die historischen Werte stammen aus T-L11 und T-L12. Neue Messwerte
+    bleiben leer. Je Zustand drei Läufe sichern, für V09 zehn Schaltvorgänge.}
+  \Hinweis{693.421}{42.728}{creme}{ocker}{10.4}{%
+    Nur am USB-versorgten Tischaufbau messen. Akku, Ladegerät, Fahrzeug, Motor und externe Versorgung
+    bleiben getrennt. Leitungen und Jumper nur spannungsfrei umstecken.}
+  \Fett{34}{786}{9.6}{blau}{\href{https://github.com/unger-robotics/CAN_Lernpruefstand/tree/99915b2e5e8250b8a20ea34ee9397cf2bd62e019}{%
+    GitHub\enspace /\enspace unger-robotics/CAN\_Lernpruefstand\enspace ·\enspace Stand \Projektstand{} öffnen}}
+  \Fett[base east]{519}{786}{9.4}{graublau}{A4\enspace /\enspace V0.2}
+  \Fusszeile{P1–P5 · P8–P9 · P15 · H1–H3\enspace Quellen auf Seite 20}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 02   |   Messpunkte und Jumper
+\begin{Blatt}{Vorbereitung\enspace /\enspace V0.2 und Steckbrett}{Messpunkte und Jumper}
+  \Seitentitel{Messpunkte und Jumper}{Wo liegen Masse, Signale und Versorgung am realen Aufbau?}
+  \Flaeche{34}{116}{208}{379}{6}{hintergrund}
+  \begin{scope}[shift={(38,125)},scale=.58,transform shape]
+    \BildKnoten
+  \end{scope}
+  \Fett[base]{138}{481}{9.4}{graublau}{Draufsicht · USB rechts · schematisch}
+  \Abschnitt{255}{117}{306.276}{10.1}{39.685}{Unbestückte Modulplätze}{%
+    Alle Quellen trennen. XIAO und CAN-Modul abziehen. Netze gegen P2 prüfen. Keine Kurzschlüsse zwischen
+    \qty{5}{\volt}, 3V3 und GND oder von J6/1 nach GND. Polung von LED1 prüfen.}
+  \Abschnitt{255}{175.863}{306.276}{10.1}{39.685}{Schutzdiode und JP4}{%
+    Nur für den Diodentest JP4 stecken. D1 muss von J6/1 nach J2/1 leiten und umgekehrt sperren. JP4
+    entfernen und die Trennung von D1-Kathode und \qty{5}{\volt} prüfen.}
+  \Abschnitt{255}{234.727}{306.276}{10.1}{39.685}{J5 und die 330-\OhmZeichen{}-Widerstände}{%
+    Jeweils von D0, D1, D4, D5, D6, D7 nach J5/1 bis /6 in dieser Folge etwa \qty{330}{\ohm} messen. /7
+    und /8 bleiben frei. /9 führt GND, /10 führt \qty{3,3}{\volt}.}
+  \Abschnitt{255}{293.59}{306.276}{10.1}{39.685}{LED und Taster}{%
+    JP2 trennt D0 von LED1, JP3 trennt D1 von S1. Offen und gesteckt prüfen. Für A/B beide stecken und J5
+    frei lassen. J3 verbindet die Masse der Knoten.}
+  \Abschnitt{255}{352.454}{306.276}{10.1}{39.685}{Versorgung über USB}{%
+    JP4 bleibt offen. J6 bleibt frei. Niemals \qty{12}{\volt} an J6 anlegen. XIAO und CAN-Modul erst nach Prüfung der
+    Orientierung und bei gezogenem USB einstecken.}
+  \Abschnitt{255}{411.317}{306.276}{10.1}{39.685}{SPI-Leitungen freihalten}{%
+    Bei einem XIAO Sense die Erweiterung mit SD-Slot vorher abnehmen. Sie teilt sich die Leitungen D8 bis
+    D10 mit dem CAN-Modul.}
+  \Zwischentitel{507}{Signale von J4, K3 und den beiden Jumpern}
+  \Tabelle{527}{21}{9.9}{%
+    \Reihe{0}{%
+      \Zelle{92.801}{V0.2} \Zelle{151.328}{Funktion} \Zelle{90.691}{XIAO / Netz}
+      \Zelle{192.456}{Ziel oder Gegenpunkt}}
+    \Reihe{1}{%
+      \Zelle{92.801}{J4/1} \Zelle{151.328}{GND · Masse} \Zelle{90.691}{GND} \Zelle{192.456}{TP1, J3 und K2/2}}
+    \Reihe{2}{%
+      \Zelle{92.801}{J4/2} \Zelle{151.328}{SCK · Takt} \Zelle{90.691}{D8} \Zelle{192.456}{K2/3 am MCP2518FD}}
+    \Reihe{3}{%
+      \Zelle{92.801}{J4/3} \Zelle{151.328}{MOSI · zum Controller} \Zelle{90.691}{D10} \Zelle{192.456}{K2/5 · SDI}}
+    \Reihe{4}{%
+      \Zelle{92.801}{J4/4} \Zelle{151.328}{MISO · vom Controller} \Zelle{90.691}{D9} \Zelle{192.456}{K2/4 · SDO}}
+    \Reihe{5}{%
+      \Zelle{92.801}{J4/5} \Zelle{151.328}{nCS · Auswahl bei LOW} \Zelle{90.691}{D3} \Zelle{192.456}{K2/6 · NCS}}
+    \Reihe{6}{%
+      \Zelle{92.801}{J4/6} \Zelle{151.328}{INT · Ereignis bei LOW} \Zelle{90.691}{D2} \Zelle{192.456}{K1/5 · INT}}
+    \Reihe{7}{%
+      \Zelle{92.801}{K3} \Zelle{151.328}{CAN\_H und CAN\_L} \Zelle{90.691}{Buspaar}
+      \Zelle{192.456}{K3 am zweiten Modul}}
+    \Reihe{8}{%
+      \Zelle{92.801}{JP3/2 und JP2/2} \Zelle{151.328}{Taster und LED} \Zelle{90.691}{D1 und D0}
+      \Zelle{192.456}{Beide aktiv LOW}}
+  }
+  \Hinweis{726}{56.092}{hellblau}{tinte}{10.4}{%
+    Am Steckbrett gelten die Signalnamen der Tabelle. S1 zieht D1 gegen GND, mit 10 k\OhmZeichen{} nach
+    \qty{3,3}{\volt}. Die rote LED liegt mit 3,9 k\OhmZeichen{} zwischen \qty{3,3}{\volt} und D0. Die Klemmenbezeichnung am
+    Modul vor jedem Anschluss ablesen.}
+  \Fusszeile{P1–P4 · P18\enspace /\enspace Die Datei 00-Messpunkte.svg zeigt die vergrößerte Ansicht.}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 03   |   Oszilloskop und Firmware
+\begin{Blatt}{Vorbereitung\enspace /\enspace SDS1104X-E}{Oszilloskop und Firmware}
+  \Seitentitel{Oszilloskop und Firmware}{Wie wird eine wiederholbare Aufnahme vorbereitet?}
+  \Abschnitt{34}{116}{527.276}{10.45}{41.035}{Masse vor dem Signal}{%
+    Die Kanalmassen des Tischoszilloskops liegen gemeinsam am Schutzleiter. Erst die gemeinsame Masse der
+    Knoten prüfen. Alle Masseklemmen an denselben GND-Punkt, z. B. TP1. Keine Klemme an CAN\_H, CAN\_L,
+    VCC, Shunt oder Akku. Niemals den Schutzleiter trennen.}
+  \Abschnitt{34}{176.661}{527.276}{10.45}{41.035}{Tastköpfe abgleichen}{%
+    Beide Tastköpfe am Kalibrieranschluss kompensieren. 10× am Tastkopf und im Kanalmenü einstellen.
+    DC-Kopplung, 1 M\OhmZeichen{}, zunächst \qty{1}{\volt\per\oszidiv}, volle Bandbreite. Beide Spitzen auf dasselbe Signal
+    legen. CH1 \MinusZeichen{} CH2 soll bis auf kleine Flankenreste nahe null liegen.}
+  \Abschnitt{34}{237.322}{527.276}{10.45}{41.035}{Aufzeichnung und Zoom}{%
+    Mit 10–20 \% Vorlauf aufnehmen. Ein Rahmenstart (SOF) folgt auf eine Sendepause. Eine beliebige Flanke
+    reicht zur Identifikation nicht aus. Die Aufnahme stoppen, in der Übersicht den Rahmen suchen und dann
+    hineinzoomen. Ein längeres Zeitfenster erfordert genügend Speichertiefe.}
+  \Abschnitt{34}{297.982}{527.276}{10.45}{41.035}{Abtastrate ablesen}{%
+    Richtwerte für diesen Versuch sind mindestens 250 MSa/s bei SPI, möglichst 500 MSa/s, und 100 MSa/s
+    bei CAN FD. So ergeben sich bei \qty{16}{\mega\hertz} etwa 16 bzw. 31 Punkte je Takt und bei \qty{5}{\mega\bit\per\second} etwa 20 je Bit.
+    Bei Bedarf weniger Kanäle oder eine kürzere Aufnahme wählen.}
+  \Zwischentitel{363.643}{Serielle Monitore öffnen\enspace ·\enspace 115 200 bit/s}
+  \Befehle{383.643}{60}{%
+    \Befehl{make -C firmware ports}
+    \Befehl{make -C firmware monitor ENV=knoten\_a\_fd PORT=/dev/cu.usbmodem101}
+    \Befehl{make -C firmware monitor ENV=knoten\_b\_fd PORT=/dev/cu.usbmodem1101}
+  }
+  \Absatz{34}{450.643}{527.276}{10.3}{tinte}{40.456}{%
+    Aus dem Projektverzeichnis ausführen. Die beiden Beispielports durch die ermittelten Ports ersetzen
+    und jeden Monitor in einem eigenen Terminal öffnen. Der Port kann einen Reset auslösen. Keine
+    Firmwareänderung nötig, wenn beide FD-Varianten bereits installiert sind.}
+  \Tabelle{499.35}{22.5}{10}{%
+    \Reihe{0}{%
+      \Zelle{184.546}{Firmware auf A und B} \Zelle{196.147}{Format und Bitrate} \Zelle{146.583}{Messungen}}
+    \Reihe{1}{%
+      \Zelle{184.546}{knoten\_a / knoten\_b} \Zelle{196.147}{Classic fest bei \qty{500}{\kilo\bit\per\second}}
+      \Zelle{146.583}{Kein d, z, k oder m}}
+    \Reihe{2}{%
+      \Zelle{184.546}{knoten\_a\_fd / knoten\_b\_fd} \Zelle{196.147}{Start in FD mit 1 / \qty{5}{\mega\bit\per\second}}
+      \Zelle{146.583}{V03–V09 vollständig}}
+    \Reihe{3}{%
+      \Zelle{184.546}{FD-Varianten nach d auf beiden} \Zelle{196.147}{Classic mit \qty{1}{\mega\bit\per\second}}
+      \Zelle{146.583}{V05–V06 mit Sendezug}}
+  }
+  \Abschnitt{34}{599.35}{527.276}{10.35}{40.649}{Status vor jedem Lauf}{%
+    h zeigt die Hilfe. c zeigt Format, Modus und Fehlerzähler, p die Partnerdaten. Auf beiden Seiten
+    Normalbetrieb, begin 0x00000000, „Partner lebt“, nach dem Einschwingen TEC = REC = 0 und rx\_fremd = 0
+    prüfen. TEC zählt Sende-, REC Empfangsfehler.}
+  \Abschnitt{34}{659.497}{527.276}{10.35}{40.649}{Nur passende Paare}{%
+    In den FD-Varianten wechselt d das Format je Knoten. Kurzzeitig können Fehler auftreten. Zuerst c
+    kontrollieren. Falls nötig beide kurz nacheinander umstellen. Die Umschaltung setzt Zähler zurück. Bei
+    anhaltenden Fehlern stoppen und beide passend neu starten. Lasttest f und Schleifenmodus x auslassen.}
+  \Abschnitt{34}{719.644}{527.276}{10.35}{27.349}{Messfolge}{%
+    z sendet acht Rahmen mit maximaler Länge, k acht mit je acht Byte. m zeigt die letzten 64 Einträge.
+    Die Oszilloskopaufnahme zusammen mit Sender, Format und Konsolenausgabe sichern.}
+  \Fusszeile{P4–P5 · P9 · P15 · P20 · H1–H2\enspace /\enspace Die vorgeschlagenen Abtastraten sind Arbeitswerte.}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 04   |   V01   |   Abschluss und Masse prüfen
+\begin{Blatt}{Vorbereitung}{V01 Abschluss und Masse prüfen}
+  \Versuch{V01}{Abschluss und Masse prüfen}{Sind beide Busenden abgeschlossen und die Bezugspotenziale verbunden?}
+  \Messaufbau
+    {Fluke 175 an K3 · CAN\_H gegen CAN\_L. Durchgang zwischen J3 von A und J3 von B.}
+    {Keine Spannung. USB, J6 und externe Baugruppen abziehen.}
+    {Multimeter auf \OhmZeichen{}. Prüfspitzen kurzschließen und Leitungswert notieren.}
+  \Signalbild{Zwei Endknoten mit je einem Abschluss}{\BildAbschluss}
+  \Durchfuehrung
+  \Schritt{1}{2}{%
+    Bei einer frisch gelöteten V0.2 zuerst die Prüfung auf Seite 2 durchführen. Am fertigen Aufbau
+    Spannungsfreiheit mit dem Voltmeter prüfen. Erst dann auf Widerstand umstellen.}
+  \Schritt{2}{2}{%
+    Beide Module einzeln, getrennt vom Bus, zwischen H und L prüfen. Je ein 120-\OhmZeichen{}-Abschluss
+    gehört an jedes Ende. Die Lötbrücke JP1 sitzt auf dem CAN-Modul.}
+  \Schritt{3}{2}{%
+    H mit H, L mit L und GND mit GND verbinden. Erneut H gegen L messen. Vom Anzeigewert den zuvor
+    bestimmten Leitungswiderstand abziehen.}
+  \Befundblock{blau}{Erwarteter Messwert}{2}{%
+    Zwei parallel geschaltete Widerstände von je \qty{120}{\ohm} ergeben \qty{60}{\ohm}. T-L11
+    dokumentiert \qty{60,3}{\ohm} Anzeige und \qty{59,8}{\ohm} nach Leitungskorrektur. Das sind
+    frühere Werte vom Steckbrett.}
+  \Auswertung{2}{%
+    Die Einzelwerte liegen nahe \qty{120}{\ohm}. Am verbundenen Bus sind es etwa \qty{60}{\ohm}. Erst
+    bei durchgängiger Masse und korrektem Abschluss einschalten.}
+  \Fehlersuche{2}{%
+    Rund \qty{120}{\ohm} am Gesamtbus spricht für nur einen Abschluss, etwa \qty{40}{\ohm} für drei.
+    Bei nahezu \qty{0}{\ohm} Verdrahtung und Kurzschluss prüfen. Bei offenem Kreis beide Enden einzeln
+    prüfen.}
+  \Messwerte{Leitungen / \OhmZeichen{}}{A und B einzeln / \OhmZeichen{}}{Bus korrigiert / \OhmZeichen{}}
+  \Fusszeile{P1 · P2 · P8 · H3 · H4\enspace /\enspace V01 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 05   |   V02   |   Versorgung im Betrieb
+\begin{Blatt}{Vorbereitung}{V02 Versorgung im Betrieb}
+  \Versuch{V02}{Versorgung im Betrieb}{Bleiben am CAN-Modul auch während des Sendens mindestens 4,5 V erhalten?}
+  \Messaufbau
+    {CH1 an J2/1 (K2/1, VCC), CH2 an J5/10 (3V3). Masse an TP1.}
+    {Zuerst Auto. Danach CH1 fallend bei \qty{4,5}{\volt}, Normal oder Single.}
+    {DC · \qty{1}{\volt\per\oszidiv} · \qty{1}{\milli\second\per\oszidiv}. Im Zoom \qty{20}{\micro\second\per\oszidiv}. Minimum messen.}
+  \Signalbild{Versorgung nach dem Einschalten · Beispiel unter Last}{\BildVersorgung}
+  \Durchfuehrung
+  \Schritt{1}{2}{%
+    USB-Betrieb an beiden Knoten. JP4 offen, J6 frei. Für den Zwei-Knoten-Versuch JP2 und JP3 stecken, J5
+    ohne Zusatzplatine lassen. Vor dem Einschalten die Messspitzen sicher befestigen.}
+  \Schritt{2}{2}{%
+    An beiden Knoten den Start und die 3,3-V-Schiene prüfen. Beim zweiten Durchgang die Versorgung während
+    des Busverkehrs beobachten. Falls WLAN eingerichtet ist, das Dashboard öffnen.}
+  \Schritt{3}{2}{%
+    Minima auf A und B getrennt erfassen. Den Einschaltvorgang aus der Bewertung des stationären Betriebs
+    ausklammern. Zusätzlich drei Aufnahmen unter Busverkehr sichern.}
+  \Erwartung{2}{%
+    CH1 liegt in der Nähe von \qty{5}{\volt}, CH2 bei etwa \qty{3,3}{\volt}. Kleine Einbrüche sind möglich. Ein Multimeter kann
+    kurze Einbrüche verdecken. Die Kurve zeigt ein Beispiel ohne gemessene Einbruchhöhe.}
+  \Auswertung{2}{%
+    An J2/1 im laufenden Versuch mindestens \qty{4,5}{\volt}. Die 3,3-V-Schiene ist stabil. Kein Neustart. Ein
+    ausbleibender Unterspannungstrigger allein beweist die Reserve nicht.}
+  \Fehlersuche{2}{%
+    Bei Unterschreitung die Last abtrennen. USB-Kabel, Buchse, Kontakte und GND prüfen. JP4 bei USB immer
+    offen lassen. Die \qty{4,5}{\volt} sind die Projektgrenze am Modul.}
+  \Messwerte{VCC min A / V}{VCC min B / V}{3V3 / V}
+  \Fusszeile{P1 · P2 · P3 · H1\enspace /\enspace V02 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 06   |   V03   |   Den SPI-Takt erkennen
+\begin{Blatt}{SPI}{V03 Den SPI-Takt erkennen}
+  \Versuch{V03}{Den SPI-Takt erkennen}{Wie unterscheidet sich die Initialisierung vom normalen Datenaustausch?}
+  \Messaufbau
+    {CH1 J4/5 nCS · CH2 J4/2 SCK. CH3 J4/3 MOSI · CH4 J4/4 MISO.}
+    {CH1 fallend bei \qty{1,6}{\volt}. Single vor dem Reset, für den Betrieb Normal.}
+    {DC · \qty{1}{\volt\per\oszidiv}. Start \qty{5}{\micro\second\per\oszidiv}, Betrieb \qty{500}{\nano\second\per\oszidiv}, Zoom \qty{50}{\nano\second\per\oszidiv}.}
+  \Signalbild{Modus 0 · gleicher Bitumfang bei zwei Zeitmaßstäben}{\BildSpiTakt}
+  \Durchfuehrung
+  \Schritt{1}{2}{%
+    An A im FD-Build nCS und SCK anschließen. Den Trigger scharfstellen, A zurücksetzen und den ersten
+    Zugriff mit 16 Takten suchen. B kann beim Start kurz den Partner vermissen.}
+  \Schritt{2}{2}{%
+    Den Status nach dem Start mit c auf A und B prüfen. Im laufenden Betrieb erneut SCK bei niedrigem nCS
+    aufnehmen. Der Takt ruht in Modus 0 auf 0.}
+  \Schritt{3}{2}{%
+    Im Inneren eines Taktpakets Cursor auf zwei steigende Flanken mit acht vollständigen Perioden Abstand
+    setzen. Periodendauer T = \DeltaZeichen{}t / 8, Frequenz f = 1 / T.}
+  \Erwartung{3}{%
+    An J4 sind etwa \qty{0}{\volt} und \qty{3,3}{\volt} zu erwarten. Der FD-Treiber fordert beim Start \qty{800}{\kilo\hertz} an. Das ergibt
+    \qty{1,25}{\micro\second} pro Takt und \qty{20}{\micro\second} für 16 Takte. Danach folgen \qty{16}{\mega\hertz} mit \qty{62,5}{\nano\second} pro Takt. Acht Perioden
+    dauern \qty{500}{\nano\second}.}
+  \Auswertung{2}{%
+    Bei aktivem nCS sind Taktpakete erkennbar. An der steigenden SCK-Flanke liegen stabile Daten an. Den
+    ersten RESET mit 0x0000 nur werten, wenn er tatsächlich erfasst ist.}
+  \Fehlersuche{2}{%
+    Fehlt der langsame Abschnitt, vor dem Reset neu scharfstellen. Bei zu kleiner Abtastrate Kanäle
+    reduzieren und die Zeitbasis verkürzen. Keine Pausen zwischen Zugriffen mitmessen.}
+  \Messwerte{T beim Start / µs}{8 Takte / ns}{SCK Betrieb / MHz}
+  \Fusszeile{P2 · P4 · P6 · H8\enspace /\enspace V03 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 07   |   V04   |   Das Sendeobjekt auf MOSI
+\begin{Blatt}{SPI}{V04 Das Sendeobjekt auf MOSI}
+  \Versuch{V04}{Das Sendeobjekt auf MOSI}{Woran ist ein Schreibzugriff für den Testzug von Knoten A zu erkennen?}
+  \Messaufbau
+    {CH1 J4/5 nCS · CH2 J4/2 SCK · CH3 J4/3 MOSI · CH4 J4/4 MISO.}
+    {CH1 fallend \qty{1,6}{\volt}. Für lange Zugriffe alternativ LOW-Puls über \qty{30}{\micro\second}.}
+    {DC · \qty{1}{\volt\per\oszidiv} · \qty{10}{\micro\second\per\oszidiv}. Zoom \qty{100}{\nano\second\per\oszidiv}. SPI-Modus 0, MSB zuerst.}
+  \Signalbild{Schreiben des 64-Byte-Sendeobjekts · Ausschnitt und Struktur}{\BildSpiZugriff}
+  \Durchfuehrung
+  \Schritt{1}{2}{%
+    In beiden FD-Builds Normalbetrieb und Format FD prüfen. An A zuerst z eingeben. Den Schreibzugriff
+    durch die Folge der Kennungsbytes und das lange Muster 0x55 erkennen.}
+  \Schritt{2}{3}{%
+    Ab der fallenden nCS-Flanke lesen. Das höchstwertige Bit (MSB) kommt zuerst. Je acht steigende
+    Taktflanken ergeben ein Byte. Zwei Bytes bilden Schreibbefehl und Speicheradresse. Dann folgen Kennung
+    und Steuerwort.}
+  \Schritt{3}{2}{%
+    Nach beendeter Zugauswertung k eingeben. Den kürzeren Zugriff mit gleicher ID vergleichen. Den
+    angezeigten Mittelwert der CAN-Rahmenabstände für V08 aufheben.}
+  \Erwartung{3}{%
+    Schreibcode 0010, dann 12 Adressbits. Zählung ab Byte 0. Ab Byte 2 folgen für A die Bytes AA 07 00 00,
+    für B AB 07 00 00. Ab Byte 10 steht 0x55. Die Adresse variiert. Steuerwort und Sequenznummer können
+    wechseln.}
+  \Auswertung{2}{%
+    Bei \qty{16}{\mega\hertz} benötigen 74 Byte genau 592 Takte bzw. \qty{37}{\micro\second} reine Taktzeit. Bei 18 Byte sind es 144 Takte
+    bzw. \qty{9}{\micro\second}. Pausen können das nCS-Fenster verlängern.}
+  \Fehlersuche{2}{%
+    MISO ist bei Schreibzugriffen kein verlässliches Nutzdatensignal. Für Rückdaten einen Lesebefehl 0011
+    suchen. Optional CH4 auf J4/6 INT legen. LOW meldet ein Ereignis, die Firmware fragt den Pegel ab.}
+  \Messwerte{Anfang der ID-Bytes}{nCS lang / µs}{nCS kurz / µs}
+  \Fusszeile{P2 · P6 · P7 · P19 · H8\enspace /\enspace V04 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 08   |   V05   |   Buspegel und Lebenszeichen
+\begin{Blatt}{CAN 2.0B}{V05 Buspegel und Lebenszeichen}
+  \Versuch{V05}{Buspegel und Lebenszeichen}{Zeigen beide Adern denselben Rahmen mit entgegengesetztem Spannungshub?}
+  \Messaufbau
+    {CH1 K3 CAN\_H · CH2 K3 CAN\_L. Beide Massen an TP1. MATH = CH1 \MinusZeichen{} CH2.}
+    {CH1 steigend bei etwa \qty{3,0}{\volt}. Optional CAN-ID 0x120, Standardformat.}
+    {DC · je \qty{1}{\volt\per\oszidiv} · \qty{50}{\micro\second\per\oszidiv}. Zoom \qty{2}{\micro\second\per\oszidiv}. Für den Heartbeat \qty{20}{\milli\second\per\oszidiv}.}
+  \Signalbild{Dominante 0 und rezessive 1 auf dem High-Speed-Bus}{\BildBuspegel}
+  \Durchfuehrung
+  \Schritt{1}{3}{%
+    Auf beiden mit c das Format prüfen. Zeigen beide FD, d auf A und sofort danach auf B eingeben. Mit c
+    Classic und OPMOD 6 bestätigen. Die reinen Classic-Varianten laufen fest mit \qty{500}{\kilo\bit\per\second} und ohne d.}
+  \Schritt{2}{2}{%
+    Nach stabilem Partnerstatus die Pegel abseits der Flanken ablesen. Beide Kanäle gleich skalieren. Die
+    Differenzkurve bilden und deren Ruhelage kontrollieren.}
+  \Schritt{3}{2}{%
+    Den Classic-Dekoder nach Möglichkeit auf CAN\_H, 11 Bit und die tatsächliche Bitrate stellen. In zwei
+    aufeinanderfolgenden Rahmen derselben ID das Lebenszeichen vergleichen.}
+  \Erwartung{2}{%
+    Typisch liegen beide Adern rezessiv nahe \qty{2,5}{\volt}. Dominant steigt H auf etwa \qty{3,5}{\volt}, L fällt auf etwa \qty{1,5}{\volt}. H \MinusZeichen{} L ergibt etwa 0 bzw. \qty{2}{\volt}. A sendet 0x120, B 0x121, regulär je \qty{100}{\milli\second} mit acht
+    Byte.}
+  \Auswertung{2}{%
+    Der Differenzhub ist bei dominanter 0 positiv. Beide Heartbeats kommen wiederholt an, der Alive-Zähler
+    in Byte 0 läuft weiter. TEC und REC bleiben nach dem Einschwingen bei 0.}
+  \Fehlersuche{2}{%
+    Vertauschte Kanäle ergeben ein negatives Differenzsignal. Bei Dekodierfehlern zuerst \qty{500}{\kilo\bit\per\second} gegen
+    \qty{1}{\mega\bit\per\second}, die Eingangspolarität und die Schwelle prüfen. Den Lasttest f ausgeschaltet lassen.}
+  \Messwerte{H dominant / V}{L dominant / V}{\DeltaZeichen{}t Heartbeat / ms}
+  \Fusszeile{P4 · P5 · P8 · P10 · H5 · H6\enspace /\enspace V05 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 09   |   V06   |   Bitzeit und ACK im Classic-Rahmen
+\begin{Blatt}{CAN 2.0B}{V06 Bitzeit und ACK im Classic-Rahmen}
+  \Versuch{V06}{Bitzeit und ACK im Classic-Rahmen}{Wie lassen sich Nutzbits, Empfangsbestätigung und Rahmenabstand unterscheiden?}
+  \Messaufbau
+    {CH1 K3 CAN\_H · CH2 K3 CAN\_L · TP1 GND. MATH = CH1 \MinusZeichen{} CH2.}
+    {Classic-ID 0x7AA oder CH1 steigend bei \qty{3}{\volt}. Normalbetrieb, beide Knoten Classic.}
+    {\qty{1}{\volt\per\oszidiv} · \qty{100}{\micro\second\per\oszidiv} für den Zug. \qty{20}{\micro\second\per\oszidiv} pro Rahmen, \qty{1}{\micro\second\per\oszidiv} im Detail.}
+  \Signalbild{0x55 im Datenfeld und die Bestätigung am Rahmenende}{\BildBestaetigung}
+  \Durchfuehrung
+  \Schritt{1}{2}{%
+    Für die definierte Messung beide FD-Builds im Format Classic mit \qty{1}{\mega\bit\per\second} verwenden. An A z auslösen.
+    Acht identische Rahmen von 0x7AA in Folge suchen. Bei B als Sender gilt 0x7AB.}
+  \Schritt{2}{2}{%
+    Im Datenfeld acht gleich lange Bitzellen zwischen zwei gleichgerichteten Flanken messen. Am Rahmenende
+    das ACK zwischen den beiden rezessiven Begrenzungsbits suchen.}
+  \Schritt{3}{2}{%
+    Den ersten und achten Rahmenstart derselben Kette markieren. Sieben Abstände auswerten. Im separaten
+    500-kbit/s-Build nur die Bitzeit am laufenden Verkehr bestimmen, da z dort fehlt.}
+  \Erwartung{3}{%
+    0x55 ergibt abwechselnd 0 und 1. Bei \qty{1}{\mega\bit\per\second} dauert ein Bit \qty{1}{\micro\second} und die volle Signalperiode \qty{2}{\micro\second}. Im
+    separaten Classic-Build dauert ein Bit \qty{2}{\micro\second}. Der Empfänger bestätigt den Rahmen mit einer dominanten 0
+    im ACK-Feld.}
+  \Auswertung{2}{%
+    Für den definierten Classic-Zug ergibt sich rechnerisch \qty{111}{\micro\second} von Start zu Start einschließlich der
+    Pause. Sieben Abstände ergeben \qty{777}{\micro\second}. Bei T-L12 wurden für A \qty{778}{\micro\second} erfasst.}
+  \Fehlersuche{3}{%
+    Ein ACK bestätigt den Empfang auf Busebene. Es belegt keine LED-Reaktion. Liegen weitere IDs zwischen
+    zwei Zugrahmen, die Messung wiederholen. Keine Bitrate aus beliebigen langen Pegeln ableiten.}
+  \Messwerte{8 Bit / µs}{ACK 0 oder 1}{7 Abstände / µs}
+  \Fusszeile{P4 · P7 · P9 · P14 · H6\enspace /\enspace V06 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 10   |   V07   |   Den Bitratenwechsel messen
+\begin{Blatt}{CAN FD}{V07 Den Bitratenwechsel messen}
+  \Versuch{V07}{Den Bitratenwechsel messen}{Wo liegen 1 µs und 200 ns innerhalb desselben Rahmens?}
+  \Messaufbau
+    {CH1 CAN\_H · CH2 CAN\_L · TP1 GND. MATH = CH1 \MinusZeichen{} CH2. Zuerst nur zwei Kanäle.}
+    {CH1 steigend bei \qty{3}{\volt}. Normal mit History. Acht lange 0x55-Folgen suchen.}
+    {\qty{1}{\volt\per\oszidiv} · \qty{200}{\micro\second\per\oszidiv} für den Zug. \qty{20}{\micro\second\per\oszidiv} pro Rahmen, Zoom \qty{200}{\nano\second\per\oszidiv}.}
+  \Signalbild{Ein gemeinsamer Zeitmaßstab für Kennung und Nutzdaten}{\BildBitratenwechsel}
+  \Durchfuehrung
+  \Schritt{1}{2}{%
+    Falls beide auf Classic stehen, d auf beiden kurz nacheinander eingeben. c muss auf A und B Format FD,
+    OPMOD 0 und Daten 5000000 bit/s zeigen. Bei TEC oder REC größer 0 erst stabilisieren.}
+  \Schritt{2}{2}{%
+    Den laufenden Trigger nutzen, an A z auslösen und die zusammenhängende Achterfolge im Speicher suchen.
+    Die Kennung 0x7AA mit m abgleichen und das 0x55-Muster am Oszilloskop suchen.}
+  \Schritt{3}{3}{%
+    In der alternierenden zweiten Hälfte der Kennung vier Bitzeiten markieren. Im mittleren Bereich der
+    Nutzdaten zehn Bitzeiten markieren. Danach am Rahmenende die Breite des dominanten ACK messen.
+    Umschaltbits auslassen.}
+  \Erwartung{2}{%
+    Die Kennung läuft mit \qty{1}{\mega\bit\per\second}. Vier Bitzeiten dauern \qty{4}{\micro\second}. Die Datenphase läuft mit \qty{5}{\mega\bit\per\second}. Zehn
+    Bitzeiten dauern \qty{2}{\micro\second}. 512 reine Nutzbits belegen \qty{102,4}{\micro\second}. Das ACK dauert wieder etwa \qty{1}{\micro\second}.}
+  \Auswertung{2}{%
+    \DeltaZeichen{}t Kopf / 4 liegt nahe \qty{1}{\micro\second}, \DeltaZeichen{}t Daten / 10 nahe \qty{200}{\nano\second}. Beim 0x55-Muster
+    ist der Abstand gleicher Flanken \qty{400}{\nano\second}. Die Bitrate ist das Fünffache der nominalen Rate.}
+  \Fehlersuche{3}{%
+    Bei \qty{400}{\nano\second} prüfen, ob eine ganze Periode gezählt wurde. BRS schaltet die Rate um, am CRC-Trennbit wechselt sie zurück. Im dritten Feld das Verhältnis eintragen. Das ACK erhält ein eigenes Feld auf Seite 18.}
+  \Messwerte{4 Kopfbit / µs}{10 Datenbit / µs}{Verhältnis der Raten}
+  \Fusszeile{P4 · P5 · P9 § 6.10 · P14 · H7\enspace /\enspace V07 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 11   |   V08   |   Kurzen und langen Zug vergleichen
+\begin{Blatt}{CAN FD}{V08 Kurzen und langen Zug vergleichen}
+  \Versuch{V08}{Kurzen und langen Zug vergleichen}{Stimmen die Abstände auf dem Bus mit den Zeitstempeln des Controllers überein?}
+  \Messaufbau
+    {CH1 CAN\_H · CH2 CAN\_L. Beide Massen an TP1. Messort für beide Längen beibehalten.}
+    {CH1 steigend bei \qty{3}{\volt} wie in V07. FD auf A und B. Auf A z, Auswertung abwarten, dann k.}
+    {\qty{1}{\volt\per\oszidiv} · lang \qty{200}{\micro\second\per\oszidiv}, kurz \qty{50}{\micro\second\per\oszidiv}. Cursor vom 1. zum 8. Rahmenstart.}
+  \Signalbild{Acht Rahmenstarts ergeben sieben Abstände · gleiche Zeitachse}{\BildRahmenabstand}
+  \Durchfuehrung
+  \Schritt{1}{2}{%
+    Zuerst den langen Zug z mit 64 Byte erfassen. Direkt nach dem Auslösen auf B m eingeben, möglichst
+    binnen \qty{0,4}{\second}. Die Ausgabe von A sichern. Danach mit k und acht Byte wiederholen.}
+  \Schritt{2}{2}{%
+    Nur eine ungestörte Kette auswerten. Erwartet sind acht eingereihte Rahmen, acht Sendestempel, sieben
+    Abstände und keine fremden Rahmen oder Sequenzlücken. Je Länge drei Läufe aufnehmen.}
+  \Schritt{3}{2}{%
+    Pro Sender und Lauf z und k paaren. Beide Summen von Start 1 bis 8 auf Seite 18 eintragen. Jeweils durch 7 teilen. L und K in µs eintragen, tD und tN in ns. Dann A und B tauschen.}
+  \Erwartung{2}{%
+    Lang sind es 29 nominale und 550 schnelle Bitzeiten, kurz 29 und 97. Damit folgen \qty{139,0}{\micro\second} bzw. \qty{48,4}{\micro\second} pro Abstand. Über sieben Abstände ergeben sich \qty{973,0}{\micro\second} und \qty{338,8}{\micro\second}.}
+  \Auswertung{2}{%
+    In µs gilt tD = (L \MinusZeichen{} K) / 453 und tN = (K \MinusZeichen{} 97 × tD) / 29. Erst danach mit 1\,000 multiplizieren. Soll im dritten Feld in ns (tD / tN) = 200 / 1\,000. Mit V07 vergleichen.}
+  \Fehlersuche{3}{%
+    Die Zeitstempel haben \qty{1}{\micro\second} Auflösung. In T-L12 lagen die Zeitstempelwerte etwas höher. Eine
+    Nachsynchronisation am ACK ist eine Hypothese. Bei Abweichung die Fallunterscheidung auf Seite 18
+    verwenden.}
+  \Messwerte{L lang / µs}{K kurz / µs}{tD und tN / ns}
+  \Fusszeile{P4 · P7 · P9 § 6 und B1 · P14\enspace /\enspace V08 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 12   |   V09   |   Vom Tastendruck zur Partner-LED
+\begin{Blatt}{Funktionskette}{V09 Vom Tastendruck zur Partner-LED}
+  \Versuch{V09}{Vom Tastendruck zur Partner-LED}{Welche Zeit vergeht vom realen Kontakt bis zur ersten elektrischen LED-Ansteuerung?}
+  \Messaufbau
+    {CH1 A an JP3/2 (D1). CH2 B an JP2/2 (D0). CH3 optional CAN\_H an K3. Gemeinsame Masse.}
+    {CH1 fallend bei \qty{1,6}{\volt}, Single. Vorher B-LED aus, 50 \% Helligkeit und \qty{1}{\kilo\hertz}.}
+    {\qty{1}{\volt\per\oszidiv} · \qty{5}{\milli\second\per\oszidiv} · 20 \% Vorlauf. Zoom an D0 mit \qty{200}{\micro\second\per\oszidiv}.}
+  \Signalbild{Rohkontakt, Entprellung und erste aktive PWM-Phase}{\BildTaster}
+  \Durchfuehrung
+  \Schritt{1}{2}{%
+    Nur im Zwei-Knoten-Aufbau mit gesteckten JP2/JP3 und freiem J5 arbeiten. Beide Knoten im selben
+    Format. Gemeinsame Masse vorab prüfen. Alle Masseklemmen an denselben GND-Punkt.}
+  \Schritt{2}{3}{%
+    S1 auf A drücken und kurz halten. Die erste und die letzte Prellflanke bei A sowie die erste LOW-Phase
+    der LED auf B markieren. Meldungen beider Monitore sichern. Danach B-LED wieder ausschalten.}
+  \Schritt{3}{2}{%
+    Zehn Einschaltvorgänge messen. Zeit von der letzten stabilen Kontaktflanke bis zur ersten LOW-Flanke
+    der LED getrennt vom Softwarewert L1 notieren. Über p die Partnerdaten prüfen.}
+  \Erwartung{3}{%
+    D1 fällt auf LOW. Nach \qty{20}{\milli\second} stabilem Eingang verarbeitet A den Druck. A sendet den LED-Befehl 0x100.
+    B schaltet aktiv LOW und bestätigt mit 0x113. Bei \qty{1}{\kilo\hertz} und 50 \% dauert eine LOW-Phase etwa \qty{0,5}{\milli\second}.}
+  \Auswertung{2}{%
+    Ein Druck schaltet die Partner-LED genau einmal um. Die Messung enthält Entprellzeit und PWM-Phase. L1
+    schätzt die Zeit vom entprellten Druck bis zum LED-Softwareaufruf auf B.}
+  \Fehlersuche{2}{%
+    Die 10-ms-Grenze aus dem Projekt gilt für L1. Sie lässt sich nicht auf die Rohmessung anwenden. Bei
+    Doppelreaktion Prellen, Zähler und Firmware-Rollen prüfen. Bei Dauersignal Helligkeit und JP2 prüfen.}
+  \Messwerte{Prelldauer / ms}{stabil bis LOW / ms}{L1 laut p / µs}
+  \Fusszeile{P2 · P4 § 7 · P5 · P10\enspace /\enspace V09 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 13   |   I²C am Einzelmodul
+\begin{Blatt}{Vorbereitung\enspace /\enspace V10–V12}{I²C am Einzelmodul}
+  \Seitentitel{I²C am Einzelmodul}{Welches Modul ist angeschlossen und zu welcher Rolle gehört es?}
+  \Absatz{34}{115}{527.276}{10.9}{tinte}{42.77}{%
+    V10 und V11 sind wahlweise mit dem INA226 oder dem ADS1115 möglich. V12 benötigt den INA226 oder lässt
+    sich rechnerisch lösen. Die Zusatzplatinen aus E01 sind Entwürfe. Im A/B-Programm gibt es keinen
+    passenden I²C-Lesebefehl.}
+  \Tabelle{167.019}{25}{10.4}{%
+    \Reihe{0}{%
+      \Zelle{113.364}{Variante} \Zelle{126.546}{SDA · Daten} \Zelle{130.237}{SCL · Takt}
+      \Zelle{157.128}{7-Bit-Adresse}}
+    \Reihe{1}{%
+      \Zelle{113.364}{BMS · INA226} \Zelle{126.546}{D0 / GPIO1 · J5/1} \Zelle{130.237}{D1 / GPIO2 · J5/2}
+      \Zelle{157.128}{0x40 · A1/A0 an GND}}
+    \Reihe{2}{%
+      \Zelle{113.364}{Sensor · ADS1115} \Zelle{126.546}{D4 / GPIO5 · J5/3} \Zelle{130.237}{D5 / GPIO6 · J5/4}
+      \Zelle{157.128}{0x48 · ADDR an GND}}
+  }
+  \Abschnitt{34}{254.019}{527.276}{10.6}{41.613}{Eigener Prüfaufbau}{%
+    Nur einen freien XIAO ESP32-S3 und ein für \qty{3,3}{\volt} geeignetes Einzelmodul verwenden. A und B unverändert
+    lassen. Alternativ einen getrennten V0.2-Knoten ohne CAN-Modul nutzen. USB vor dem Stecken entfernen.
+    JP2, JP3 und JP4 offen, J6 frei.}
+  \Abschnitt{34}{316.45}{527.276}{10.6}{41.613}{Versorgung und Pull-ups}{%
+    J5/9 ist GND, J5/10 ist \qty{3,3}{\volt}. SDA und SCL benötigen je einen wirksamen Pull-up nach \qty{3,3}{\volt}. Bestückung
+    prüfen, beispielsweise je \qty{4,7}{\kilo\ohm}, falls noch keine vorhanden sind. Keine Pull-ups nach \qty{5}{\volt}. Messleitungen kurz halten. Unbenutzte Analogeingänge gemäß Modulplan behandeln.}
+  \Abschnitt{34}{378.881}{527.276}{10.6}{41.613}{Leitungen nicht vertauschen}{%
+    Am BMS sind J5/3 und /4 für UART reserviert. Auf V0.2 liegen R3/R4 bzw. R5/R6 mit je \qty{330}{\ohm}
+    im Signalweg. Ein direkter Steckbrettanschluss ohne diese Widerstände ist ein anderer Messaufbau.
+    Masse zuerst an TP1 bzw. XIAO-GND anschließen.}
+  \Zwischentitel{446.312}{Optionales Leseprogramm auf einem freien XIAO}
+  \Absatz{34}{466.312}{527.276}{10.45}{tinte}{41.035}{%
+    Im entpackten Ordner I2C-Probe mit PlatformIO ausführen. Für den ADS1115 in beiden Aufrufen
+    sensor\_ads1115 einsetzen. XYZ durch den tatsächlichen Port ersetzen. Der Upload überschreibt die
+    Firmware des gewählten Ziels. Nur auf einem dafür vorgesehenen freien XIAO ausführen.}
+  \Befehle{514.597}{76}{%
+    \Befehl{pio device list}
+    \Befehl{pio run -e bms\_ina226}
+    \Befehl{pio run -e bms\_ina226 -t upload --upload-port /dev/cu.usbmodemXYZ}
+    \Befehl{pio device monitor -p /dev/cu.usbmodemXYZ -b 115200}
+  }
+  \Tabelle{599.597}{21}{10.3}{%
+    \Reihe{0}{%
+      \Zelle{87}{Taste} \Zelle{440.275}{Wirkung im separaten I²C-Programm}}
+    \Reihe{1}{%
+      \Zelle{87}{h} \Zelle{440.275}{Baustein, GPIO-Nummern und Adresse anzeigen}}
+    \Reihe{2}{%
+      \Zelle{87}{1 oder 4} \Zelle{440.275}{Solltakt auf 100 bzw. \qty{400}{\kilo\hertz} setzen, noch kein Zugriff}}
+    \Reihe{3}{%
+      \Zelle{87}{i} \Zelle{440.275}{Einmal Registerzeiger setzen und zwei Byte lesen}}
+    \Reihe{4}{%
+      \Zelle{87}{v} \Zelle{440.275}{Nur beim INA226 die Busspannung aus Register 0x02 lesen}}
+  }
+  \Hinweis{715.597}{42.471}{creme}{ocker}{10.3}{%
+    Der Zusatzcode ist ein separater Versuch. Die Ablauflogik wurde auf dem Rechner mit simulierten
+    Schnittstellen getestet. Eine Übersetzung für den ESP32-S3 und ein Hardwaretest stehen aus.}
+  \Fusszeile{P1–P3 · P11 · P16–P17 · P20 · H9–H12\enspace /\enspace Ordner I2C-Probe im ZIP}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 14   |   V10   |   Adresse, Antwort und Lesedaten
+\begin{Blatt}{I²C · Einzelaufbau}{V10 Adresse, Antwort und Lesedaten}
+  \Versuch{V10}{Adresse, Antwort und Lesedaten}{Bestätigt der richtige Baustein seine Adresse und liefert er zwei lesbare Bytes?}
+  \Messaufbau
+    {CH1 SCL, CH2 SDA. INA226 an J5/2 und /1. Alternativ ADS1115 an J5/4 und /3. GND an TP1.}
+    {I²C-START oder CH2 fallend bei \qty{1,6}{\volt}. Single scharfstellen, dann i im Zusatzprogramm.}
+    {\qty{1}{\volt\per\oszidiv} · \qty{100}{\micro\second\per\oszidiv} bei \qty{100}{\kilo\hertz}. \qty{10}{\micro\second\per\oszidiv} für das Adressbyte. Beide Kanäle DC.}
+  \Signalbild{INA226 bei 0x40 · das erste Adressbyte und der neunte Takt}{\BildAdresse}
+  \Durchfuehrung
+  \Schritt{1}{2}{%
+    Erst den Einzelaufbau auf Seite 13 vorbereiten. Eine Variante auswählen. Mit h Rolle und Pins prüfen.
+    Mit 1 den 100-kHz-Takt wählen. Die Messung vor jedem i neu scharfstellen.}
+  \Schritt{2}{3}{%
+    In Ruhe liegen beide Leitungen bei etwa \qty{3,3}{\volt}. Zum Start fällt SDA bei hohem SCL. Acht Bits in der
+    Mitte der hohen Taktphasen lesen. Beim neunten Takt quittiert der Empfänger mit LOW. Danach
+    Registerzeiger und erneuten Start identifizieren.}
+  \Schritt{3}{2}{%
+    Beim INA226 liest i das feste Herstellerregister 0xFE, beim ADS1115 das Konfigurationsregister 0x01.
+    Die letzten zwei Bytes und die Bestätigung durch den XIAO prüfen.}
+  \Erwartung{3}{%
+    INA226 mit A1/A0 an GND antwortet auf 0x40. Schreibbyte 0x80, Zeiger 0xFE, Lesebyte 0x81, Rückgabe
+    0x54 0x49. ADS1115 mit ADDR an GND nutzt 0x48. Auf 0x90 0x01 und 0x91 folgt nach Reset typischerweise
+    0x85 0x83.}
+  \Auswertung{2}{%
+    Fünf Bytegruppen zu je neun Takten ergeben 45 Takte. Das erste gelesene Byte erhält ein ACK, das
+    zweite ein NACK vom XIAO. Danach steigt SDA bei hohem SCL zum Stopp.}
+  \Fehlersuche{3}{%
+    Bei NACK schon nach der Adresse die Rolle, die Adressbrücken, die tatsächlichen Pins und Pull-ups
+    prüfen. Das letzte NACK ist gewollt. Ein abweichendes ADS-Register kann eine frühere Konfiguration
+    anzeigen.}
+  \Messwerte{Adresse / hex}{Bytes / hex}{ACK und NACK}
+  \Fusszeile{P2 · P11 · P16 · P17 · H9–H12\enspace /\enspace V10 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 15   |   V11   |   Anstiegszeit bei 100 und 400 kHz
+\begin{Blatt}{I²C · Einzelaufbau}{V11 Anstiegszeit bei 100 und 400 kHz}
+  \Versuch{V11}{Anstiegszeit bei 100 und 400 kHz}{Erreichen SDA und SCL den hohen Pegel rechtzeitig?}
+  \Messaufbau
+    {CH1 SCL und CH2 SDA direkt auf der Modulseite. Bei V0.2 zusätzlich vor R3/R4 oder R5/R6 vergleichen.}
+    {Steigende Flanke bei ca. \qty{1,6}{\volt}. Mit 1 und i beginnen. Danach 4 und i am Einzelaufbau.}
+    {\qty{1}{\volt\per\oszidiv} · \qty{2}{\micro\second\per\oszidiv} bzw. \qty{500}{\nano\second\per\oszidiv}. Für den Anstieg 100–\qty{200}{\nano\second\per\oszidiv}. Keine Mittelung.}
+  \Signalbild{Anstieg von 30 \% auf 70 \% · beispielhafte RC-Kurve}{\BildAnstieg}
+  \Durchfuehrung
+  \Schritt{1}{2}{%
+    Die tatsächliche Logikspannung messen. Die beiden Schwellwerte bei 0,30 × VDD und 0,70 × VDD setzen.
+    Bei \qty{3,30}{\volt} sind das \qty{0,99}{\volt} und \qty{2,31}{\volt}. Nur eine gleichmäßige steigende Flanke verwenden.}
+  \Schritt{2}{2}{%
+    Mit den Zeitcursorn den Abstand zwischen beiden Schnittpunkten messen. Für jede Leitung mindestens
+    drei Flanken aus unterschiedlichen Zugriffen prüfen. Den größten Wert eintragen.}
+  \Schritt{3}{2}{%
+    Erst nach erfolgreichem V10 auf \qty{400}{\kilo\hertz} umschalten. Erneut Takt, ACK und Anstiegszeiten erfassen.
+    Abschließend mit 1 auf \qty{100}{\kilo\hertz} zurückgehen.}
+  \Erwartung{3}{%
+    SCL zeigt bei \qty{100}{\kilo\hertz} etwa \qty{10}{\micro\second} Periodendauer, bei \qty{400}{\kilo\hertz} \qty{2,5}{\micro\second}. Die steigende Flanke kann durch
+    Pull-up und Kapazität gerundet sein. Die \qty{330}{\ohm} in der Signalleitung können den örtlichen
+    LOW-Pegel beeinflussen.}
+  \Auswertung{2}{%
+    Nach NXP UM10204 beträgt die maximale Anstiegszeit von 30 \% bis 70 \% im Standard-Mode \qty{1000}{\nano\second} und
+    im Fast-Mode \qty{300}{\nano\second}. Beide Leitungen und die korrekte Antwort getrennt bewerten.}
+  \Fehlersuche{2}{%
+    Ein automatischer 10–90-\%-Messwert ist nicht direkt vergleichbar. Bei zu langsamen Flanken Leitung
+    und Messschleife kürzen, Pull-ups und Buskapazität prüfen. Keine Widerstände blind parallel schalten.}
+  \Messwerte{SDA max / ns}{SCL max / ns}{Takt / kHz}
+  \Fusszeile{P2 · P16 · P17 · H9\enspace /\enspace V11 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 16   |   V12   |   Vom Register zur CAN-Botschaft
+\begin{Blatt}{Transfer · Messung und Rechnung}{V12 Vom Register zur CAN-Botschaft}
+  \Versuch{V12}{Vom Register zur CAN-Botschaft}{Wie unterscheiden sich die Bytes des INA226 vom geplanten CAN-Datenfeld?}
+  \Messaufbau
+    {Nur INA226-Einzelaufbau. CH1 J5/2 SCL, CH2 J5/1 SDA. TP1 als GND.}
+    {Mit 1 auf \qty{100}{\kilo\hertz}, Single bei START, dann v für Register 0x02. Alternativ reine Rechenaufgabe.}
+    {\qty{1}{\volt\per\oszidiv} · \qty{100}{\micro\second\per\oszidiv}. Im Zoom \qty{10}{\micro\second\per\oszidiv}. CAN-Datenfeld hier offline berechnen.}
+  \Signalbild{Registerlesung und geplantes Datenfeld · Beispiel für \qty{12,00}{\volt}}{\BildRegister}
+  \Durchfuehrung[3.191]
+  \Schritt{1}{3}{%
+    Nur auf dem getrennten, mit \qty{3,3}{\volt} versorgten Messmodul arbeiten. Für die Nullprobe den freien
+    VBUS-Messeingang des INA226 nach Modulplan an GND legen. Den USB-VBUS nie mit GND verbinden. Bei
+    unklarer Belegung die Rechnung nutzen.}
+  \Schritt{2}{2}{%
+    Die zwei Antwortbytes von v in Sendereihenfolge lesen. Höheres Byte × 256 plus niedrigeres Byte ergibt
+    den Rohwert. Pro Schritt gelten \qty{1,25}{\milli\volt}. VS ist die separate Chipversorgung.}
+  \Schritt{3}{2}{%
+    Für die Transferaufgabe 0x25 und 0x80 annehmen. Den Wert mit dem Entwurf der Vier-Knoten-DBC für
+    BMS\_STROM vergleichen. Kein Akku, keine 12-V-Quelle und keine Motorlast erforderlich.}
+  \Erwartung{3}{%
+    0x2580 entspricht 9 600 Schritten. 9 600 × \qty{1,25}{\milli\volt} ergibt \qty{12000}{\milli\volt}. Das Signal spannung in 0x300
+    beginnt bei Bit 16 mit \qty{1}{\milli\volt} pro Schritt. 12 000 = 0x2EE0. Im CAN-Entwurf steht E0 in Byte 2 und 2E in
+    Byte 3.}
+  \Auswertung{3}{%
+    Das Beispiel ergibt wieder \qty{12,000}{\volt}. Die Nullprobe sollte nahe \qty{0}{\volt} liegen. Die Zählung beginnt bei
+    Byte 0. Bei realen Messwerten, die zwischen zwei mV-Stufen liegen, muss die Anwendung eine
+    Rundungsregel festlegen.}
+  \Fehlersuche{3}{%
+    Die ID 0x120 gehört im A/B-Labor zum Heartbeat. 0x300 ist für den späteren BMS-Knoten vorgesehen. Die
+    bestehende Firmware sendet diesen Messwert nicht. Messung und Datenentwurf getrennt protokollieren.}
+  \Messwerte{I²C-Bytes / hex}{VBUS / V}{Byte 2 und 3 / hex}
+  \Fusszeile{P10–P13 · P16 · H10\enspace /\enspace V12 · Sollverlauf am Prüfstand}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 17   |   11 oder 29 Bit in der Kennung?
+\begin{Blatt}{Vertiefung\enspace /\enspace CAN 2.0B}{11 oder 29 Bit in der Kennung?}
+  \Seitentitel{11 oder 29 Bit in der Kennung?}{Welcher Datenrahmen gewinnt bei identischen ersten elf Kennungsbits?}
+  \Abschnitt{34}{113}{527.276}{10.45}{41.035}{Klassisches CAN am Prüfling}{%
+    In V06 auf 0x7AA bei \qty{1}{\mega\bit\per\second} triggern. Am ersten Übergang nach der Busruhe beginnt der Rahmen (SOF).
+    Die nächsten elf Bits sind 111 1010 1010. Bis einschließlich der beiden markierten Positionen tritt
+    hier kein Stopfbit auf.}
+  \Flaeche{34}{174.661}{527.276}{136}{6}{hintergrund}
+  \Fett{44}{189.661}{10.7}{blau}{V06b\enspace /\enspace Die ersten 16 Bit beider Datenrahmen}
+  \Fett[base east]{551.276}{189.661}{8.4}{graublau}{SCHEMA}
+  \begin{scope}[shift={(42,190.661)},scale=.511276,transform shape]
+    \BildKennungen
+  \end{scope}
+  \Abschnitt{34}{319.661}{527.276}{10.3}{27.221}{Leseprobe}{%
+    Auf der Differenzspur H \MinusZeichen{} L liegt eine dominante 0 oben. Bei 12,5 und \qty{13,5}{\micro\second} ab SOF
+    stehen im gesendeten Datenrahmen RTR und IDE beide auf 0. Die Kennung hat elf Bit.}
+  \Abschnitt{34}{365.316}{527.276}{10.3}{27.221}{Gegenprobe mit 29 Bit}{%
+    CAN 2.0B unterstützt auch erweiterte Rahmen. Für dieselben ersten elf Bit und eine Erweiterung mit dem
+    Wert 1 ergibt sich 0x7AA × 2\textsuperscript{18} + 1 = 0x1EA80001. Die A/B-Firmware sendet diese
+    Kennung nicht.}
+  \Abschnitt{34}{410.971}{527.276}{10.3}{40.456}{Wer gewinnt bei gleichzeitigem Start?}{%
+    RTR unterscheidet im Basisformat Datenrahmen und Datenanforderung. SRR ist das rezessive Ersatzbit im
+    erweiterten Format. Beim ersten Unterschied setzt sich RTR = 0 gegen SRR = 1 durch. Der erweiterte
+    Sender gibt den Bus frei. IDE zeigt die Kennungslänge an.}
+  \Hinweis{471.861}{54.743}{hellblau}{tinte}{10.05}{%
+    Für eine reale zweite Aufnahme ist bei unveränderter A/B-Firmware ein CAN-Testsender nötig. Nur am
+    getrennten Tischbus und ohne dritten Abschluss anschließen. Mit \qty{1}{\mega\bit\per\second} einmal 0x1EA80001 als
+    erweiterten Classic-Datenrahmen mit acht Byte 0x55 senden. Beide Zeilen zeigen einzeln gesendete
+    Rahmen.}
+  \Zwischentitel{536.604}{Welche Kennung gehört zu welchem Aufbau?}
+  \Tabelle{556.604}{21}{10.15}{%
+    \Reihe{0}{%
+      \Zelle{152.91}{Projektteil} \Zelle{163.455}{Nachricht} \Zelle{210.91}{Bedeutung}}
+    \Reihe{1}{%
+      \Zelle{152.91}{A/B · jetzt} \Zelle{163.455}{0x120 / 0x121} \Zelle{210.91}{Lebenszeichen von A bzw. B}}
+    \Reihe{2}{%
+      \Zelle{152.91}{A/B · Diagnose} \Zelle{163.455}{0x7AA / 0x7AB} \Zelle{210.91}{Sendezug von A bzw. B}}
+    \Reihe{3}{%
+      \Zelle{152.91}{Vier Knoten · geplant} \Zelle{163.455}{0x300 · BMS\_STROM} \Zelle{210.91}{Strom und Spannung}}
+    \Reihe{4}{%
+      \Zelle{152.91}{Vier Knoten · geplant} \Zelle{163.455}{0x310 · SEN\_UMGEBUNG}
+      \Zelle{210.91}{Umgebungsdaten des Sensors}}
+  }
+  \Hinweis{669.604}{55.514}{mint}{tinte}{10.25}{%
+    Der Vier-Knoten-Entwurf sieht BMS, Sensor, Aktor und Dashboard vor. Dort sind Classic, \qty{500}{\kilo\bit\per\second},
+    11-Bit-Kennungen und acht Byte vorgesehen. Nur die beiden physikalischen Enden erhalten einen
+    Abschluss. Die FD-Messungen bleiben dem getrennten A/B-Labor vorbehalten.}
+  \DreiFelder{V06b}{738.118}{22}{Bit bei 12,5 µs}{Bit bei 13,5 µs}{Kennungslänge / Bit}
+  \Fusszeile{P4 · P7 · P10–P13 · P19 · H6–H7 · H13\enspace /\enspace DBC bezeichnet die CAN-Signalbeschreibung.}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 18   |   Gegenmessung zu T-L12
+\begin{Blatt}{Vertiefung\enspace /\enspace V06–V08}{Gegenmessung zu T-L12}
+  \Seitentitel{Gegenmessung zu T-L12}{Deckt sich die äußere Zeitmessung mit den Controllerstempeln vom 18.09.2026?}
+  \Absatz{34}{114}{527.276}{10.75}{tinte}{28.377}{%
+    Die folgenden Werte gelten für die Sendezüge z und k mit dem Testmuster 0x55. Die Mittelwerte stehen
+    in der damaligen Anzeigepräzision. Die letzte Spalte enthält frühere Controllerdaten.}
+  \Tabelle{151.627}{23.5}{10.1}{%
+    \Reihe{0}{%
+      \Zelle{126.019}{Format und Sender} \Zelle{105.455}{Soll je Abstand} \Zelle{89.637}{Soll für 7}
+      \Zelle{96.491}{T-L12 für 7} \Zelle{109.673}{T-L12 Mittel}}
+    \Reihe{1}{%
+      \Zelle{126.019}{Classic 8 B · A} \Zelle{105.455}{\qty{111,0}{\micro\second}} \Zelle{89.637}{\qty{777,0}{\micro\second}} \Zelle{96.491}{\qty{778}{\micro\second}}
+      \Zelle{109.673}{\qty{111,142}{\micro\second}}}
+    \Reihe{2}{%
+      \Zelle{126.019}{FD 64 B · A} \Zelle{105.455}{\qty{139,0}{\micro\second}} \Zelle{89.637}{\qty{973,0}{\micro\second}} \Zelle{96.491}{\qty{974}{\micro\second}}
+      \Zelle{109.673}{\qty{139,142}{\micro\second}}}
+    \Reihe{3}{%
+      \Zelle{126.019}{FD 64 B · B} \Zelle{105.455}{\qty{139,0}{\micro\second}} \Zelle{89.637}{\qty{973,0}{\micro\second}} \Zelle{96.491}{\qty{975}{\micro\second}}
+      \Zelle{109.673}{\qty{139,285}{\micro\second}}}
+    \Reihe{4}{%
+      \Zelle{126.019}{FD 8 B · A und B} \Zelle{105.455}{\qty{48,4}{\micro\second}} \Zelle{89.637}{\qty{338,8}{\micro\second}} \Zelle{96.491}{\qty{340}{\micro\second}}
+      \Zelle{109.673}{\qty{48,571}{\micro\second}}}
+  }
+  \Abschnitt{34}{279.127}{527.276}{10.5}{41.227}{Gültige Kette wählen}{%
+    Für die spezielle Folge aus P7 gilt SOF 1 bis SOF 8 = sieben Abstände. Der achte Rahmen selbst zählt
+    nicht mehr mit. Alle Starts an der gleichen Flankenrichtung und Schwelle markieren. Eingeschobene
+    Rahmen oder Übertragungsfehler machen den Vergleich unbrauchbar.}
+  \Abschnitt{34}{341.045}{527.276}{10.5}{41.227}{Messquellen auseinanderhalten}{%
+    TEF ist der Speicher für Sendeereignisse im CAN-Controller. Dessen Zeitstempel haben \qty{1}{\micro\second} Auflösung.
+    Die Differenz zweier ideal quantisierter Stempel weicht um weniger als einen Schritt ab. Auf sieben
+    Abstände verteilt sind das rund \qty{0,143}{\micro\second}. Die damalige Prüfschwelle von ±\qty{0,15}{\micro\second} betrifft den
+    Mittelwert der Stempel.}
+  \Abschnitt{34}{402.963}{527.276}{10.5}{27.735}{Rechenprobe}{%
+    Aus L = \qty{139,0}{\micro\second} und K = \qty{48,4}{\micro\second} folgt tD = (139,0 \MinusZeichen{} 48,4) / 453 = \qty{0,200}{\micro\second}. Damit folgt
+    tN = (48,4 \MinusZeichen{} 97 × 0,200) / 29 = \qty{1,000}{\micro\second}. Die Faktoren gelten nur für das vorgegebene
+    Bitmuster samt Prüfsumme, Stopfbits und Pause.}
+  \Hinweis{453.388}{56.67}{hellblau}{tinte}{10.55}{%
+    Am Ende des FD-Rahmens die Breite des dominanten ACK messen. Erwartet wird wieder die nominale Bitzeit
+    von \qty{1}{\micro\second}. Zeitstempel und Bitzeit des Senders nutzen denselben 40-MHz-Quarz. Das Oszilloskop bietet
+    die unabhängige Zeitbasis für die Gegenprobe.}
+  \DreiFelder{FD\_Erg}{520.058}{22}{ACK im FD-Rahmen / µs}{FD lang · 7 Abstände / µs}{FD kurz · 7 Abstände / µs}
+  \Zwischentitel{565.058}{Woran lässt sich eine Abweichung eingrenzen?}
+  \Tabelle{585.058}{21.5}{9.85}{%
+    \Reihe{0}{%
+      \Zelle{200.365}{Beobachtung} \Zelle{326.911}{Nächste Prüfung}}
+    \Reihe{1}{%
+      \Zelle{200.365}{\qty{0,4}{\micro\second} statt \qty{0,2}{\micro\second} im Datenfeld}
+      \Zelle{326.911}{Abstand gleicher Flanken halbieren. Zehn Bit neu zählen.}}
+    \Reihe{2}{%
+      \Zelle{200.365}{Kopf und Daten verschoben}
+      \Zelle{326.911}{Zeitbasis, Abtastrate und bekannte Bitfolge gegenprüfen.}}
+    \Reihe{3}{%
+      \Zelle{200.365}{Bitzeiten passen, Zug ist länger}
+      \Zelle{326.911}{Startmarken, zusätzliche Pausen, ACK und Störverkehr prüfen.}}
+    \Reihe{4}{%
+      \Zelle{200.365}{Nur die Controllerstempel weichen ab}
+      \Zelle{326.911}{Zeitauflösung, Sequenz und Mitschnitt der Gegenseite prüfen.}}
+    \Reihe{5}{%
+      \Zelle{200.365}{Keine vollständige Achterfolge}
+      \Zelle{326.911}{Aufnahmelänge erhöhen. Sofort m auf dem Partner auslösen.}}
+  }
+  \Hinweis{724.058}{56.285}{creme}{ocker}{10.45}{%
+    T-L12, Abschnitt 6.10, lässt die externe Gegenmessung offen. Die Abweichung beim kurzen Zug beträgt
+    rund +\qty{0,171}{\micro\second} pro Abstand. Eine Nachsynchronisation am ACK ist eine mögliche Ursache. Der Befund
+    allein beweist sie nicht. Für die Bewertung Zeitbasisgenauigkeit, Abtastraster und Streuung mit
+    angeben.}
+  \Fusszeile{P7 · P9 § 6 und B1 · P14 · H7\enspace /\enspace Angaben zum Messgerät in P15 und H1}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 19   |   Messprotokoll für einen Prüfzustand
+\begin{Blatt}{Kopiervorlage\enspace /\enspace Messprotokoll}{Messprotokoll für einen Prüfzustand}
+  \Seitentitel{Messprotokoll für einen Prüfzustand}{Pro Aufbau, Sender und Format eine eigene Seite verwenden.}
+  \DreiFelder{Prufung}{121}{21}{Datum und Uhrzeit}{Versuch und Variante}{Name / Arbeitsplatz}
+  \DreiFelder{Stand}{167}{21}{Aufbau und Platinenstand}{Baukennung A / B}{Sender und Empfänger}
+  \DreiFelder{Punkt}{213}{21}{Messpunkt und Massebezug}{Kanal / Tastkopf / Kopplung}{Format / Takt / Bitrate}
+  \DreiFelder{Einstellung}{259}{21}{Trigger und Schwelle}{Zeitbasis und V/div}{Abtastrate und Speicher}
+  \Zwischentitel{313}{Drei Messungen unter gleichen Bedingungen}
+  \DreiFelder{Groesse}{334}{21}{Messgröße 1 und Einheit}{Messgröße 2 und Einheit}{Messgröße 3 und Einheit}
+  \Fett{34}{391}{10.5}{petrol}{Sollwert}
+  \Eingabe{Sollwert\_0}{101}{376}{148.092}{22}
+  \Eingabe{Sollwert\_1}{257.092}{376}{148.092}{22}
+  \Eingabe{Sollwert\_2}{413.184}{376}{148.092}{22}
+  \Fett{34}{421}{10.5}{marine}{Lauf 1}
+  \Eingabe{Lauf1\_0}{101}{406}{148.092}{22}
+  \Eingabe{Lauf1\_1}{257.092}{406}{148.092}{22}
+  \Eingabe{Lauf1\_2}{413.184}{406}{148.092}{22}
+  \Fett{34}{451}{10.5}{marine}{Lauf 2}
+  \Eingabe{Lauf2\_0}{101}{436}{148.092}{22}
+  \Eingabe{Lauf2\_1}{257.092}{436}{148.092}{22}
+  \Eingabe{Lauf2\_2}{413.184}{436}{148.092}{22}
+  \Fett{34}{481}{10.5}{marine}{Lauf 3}
+  \Eingabe{Lauf3\_0}{101}{466}{148.092}{22}
+  \Eingabe{Lauf3\_1}{257.092}{466}{148.092}{22}
+  \Eingabe{Lauf3\_2}{413.184}{466}{148.092}{22}
+  \Messfeld{Bild\_1}{34}{501}{259.138}{21}{Bilddateien / Logdateien}
+  \Messfeld{Bild\_2}{302.138}{501}{259.138}{21}{TEC / REC vorher und nachher}
+  \Messfeld[multiline=true]{Urteil\_1}{34}{548}{527.276}{52}{Streuung, Auflösung und begründete Bewertung der Abweichung}
+  \Messfeld[multiline=true]{Next\_1}{34}{625}{527.276}{45}{Vermutete Ursache, Gegenprobe und nächster Schritt}
+  \Absatz{34}{696}{527.276}{10.15}{tinte}{26.835}{%
+    V08 pro Sender und Lauf in einer Zeile erfassen. Mittelwerte auf S. 11, Gesamtdauern auf S. 18. V09 umfasst zehn Schaltvorgänge. Zu jeder Aufnahme die Konsolenausgabe sichern.}
+  \Fusszeile{Ausfüllbare PDF-Felder\enspace /\enspace Für zusätzliche Läufe die Datei Messprotokoll.csv verwenden.}
+\end{Blatt}
+
+% -----------------------------------------------------------------------
+% Seite 20   |   Quellen und Projektstand
+\begin{Blatt}{Nachweise\enspace /\enspace Arbeitsstand 21.12.2026}{Quellen und Projektstand}
+  \Seitentitel{Quellen und Projektstand}{Die Zeilen öffnen die jeweilige Projektdatei oder das Dokument.}
+  \Zwischentitel{117}{Unger (2026) · CAN\_Lernpruefstand · 99915b2}
+  \Quelle{1}{137}{P1}{Knoten V0.2 und Abnahme}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/doku/Anforderungen.md\#L452-L478}
+  \Quelle{2}{154.5}{P2}{J1 bis J6, TP1, Jumper und Widerstände}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/knoten/scripts/soll/verbindungen_soll.csv}
+  \Quelle{3}{172}{P3}{Modul, Versorgung, Entwurfsstand D01 und E01}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/README.md}
+  \Quelle{4}{189.5}{P4}{Rollen A/B, Start, Befehle und Formatwechsel}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/docs/benutzerinfo.md}
+  \Quelle{5}{207}{P5}{Bitraten, Entprellung, Puffer und Sollwerte}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/src/konfig/parameter.h}
+  \Quelle{6}{224.5}{P6}{SPI-Takt, Bytefolge und Schreibzugriffe}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/lib_fd/ACAN2517FD/src/ACAN2517FD.cpp}
+  \Quelle{7}{242}{P7}{Zugmuster, Rahmenlängen und Trennung der Bitzeiten}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/src/diag/sendezug.cpp}
+  \Quelle{8}{259.5}{P8}{T-L11 · Abschluss und Pegel vom 18.09.2026}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/docs/messungen/T-L11.md}
+  \Quelle{9}{277}{P9}{T-L12 · § 6 und Befund B1 vom 18.09.2026}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/docs/messungen/T-L12.md\#L104-L146}
+  \Quelle{10}{294.5}{P10}{Nachrichten im Labor mit zwei Knoten}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/src/can/lab_can.dbc}
+  \Quelle{11}{312}{P11}{J5/X11 und J5/X41 im Vier-Knoten-Entwurf}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/doku/schaltplan/Leitungsverzeichnis.csv\#L36-L64}
+  \Quelle{12}{329.5}{P12}{Festgelegte Kennungen und Stand der Umsetzung}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/doku/can_botschaften_vier_knoten.md}
+  \Quelle{13}{347}{P13}{Entwurf des Datenlayouts für 0x300 und 0x310}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/can_4k/pruefstand_4k.dbc\#L74-L86}
+  \Quelle{14}{364.5}{P14}{Sendezug, Kennungen und Bitzeitmodell, Abschnitt 18.7}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/docs/entwurf/stufe-3.md\#L623-L655}
+  \Quelle{15}{382}{P15}{Siglent SDS1104X-E im Projekt}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/doku/datenblaetter/Notiz_Siglent_SDS1104X-E_Oszilloskop.md}
+  \Quelle{16}{399.5}{P16}{BMS-Entwurf U41 und Pull-ups}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/doku/schaltplan/gen_akku_bms_schaltplan.py\#L411-L466}
+  \Quelle{17}{417}{P17}{Sensorentwurf U42 und Pull-ups}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/doku/schaltplan/gen_sensor_schaltplan.py\#L218-L250}
+  \Quelle{18}{434.5}{P18}{Anordnung der Bauteile, Draufsicht}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/knoten/reports/platzierung.json}
+  \Quelle{19}{452}{P19}{Controllerzugriff und Abfrage von INT}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/src/hal/can_mcp2518fd.cpp}
+  \Quelle{20}{469.5}{P20}{Verfügbare PlatformIO-Umgebungen und Versionen}
+    {https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/platformio.ini}
+  \Zwischentitel{498}{Herstellerunterlagen, Spezifikationen und Software}
+  \Quelle{1}{518}{H1}{Siglent · SDS1000X-E, Sicherheit, Trigger und Dekoder}
+    {https://siglentna.com/wp-content/uploads/2020/04/SDS1000X-E_UserManual_UM0101E-E03C.pdf}
+  \Quelle{2}{535.5}{H2}{Tektronix · Differenzmessung mit zwei passiven Tastköpfen}
+    {https://www.tek.com/en/support/faqs/how-can-i-make-differential-measurement-passive-probes}
+  \Quelle{3}{553}{H3}{Fluke · Messgeräte 175, 177 und 179}
+    {https://assets.fluke.com/manuals/175_____umeng0100.pdf}
+  \Quelle{4}{570.5}{H4}{Texas Instruments (2008) · SLLA270, Busabschluss, Abschnitt 4.5}
+    {https://www.ti.com/lit/an/slla270/slla270.pdf}
+  \Quelle{5}{588}{H5}{Texas Instruments (2025) · SLLA337A, typische CAN-Pegel, Abb. 1-2}
+    {https://www.ti.com/lit/an/slla337/slla337.pdf}
+  \Quelle{6}{605.5}{H6}{CiA · Klassisches CAN, Arbitrierung und ACK}
+    {https://www.can-cia.org/can-knowledge/can-cc}
+  \Quelle{7}{623}{H7}{CiA · CAN FD, BRS, Datenfeld und Prüfsumme}
+    {https://can-cia.org/can-knowledge/can-fd-the-basic-idea}
+  \Quelle{8}{640.5}{H8}{Microchip Technology (2020) · MCP2518FD, DS20006027B, Kap. 4}
+    {https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/External-CAN-FD-Controller-with-SPI-Interface-DS20006027B.pdf}
+  \Quelle{9}{658}{H9}{NXP Semiconductors (2021) · UM10204, Rev. 7.0, Kap. 3 und 6}
+    {https://www.nxp.com/docs/en/user-guide/UM10204.pdf}
+  \Quelle{10}{675.5}{H10}{Texas Instruments (2026) · INA226, SBOS547C, Register 0xFE und 0x02}
+    {https://www.ti.com/lit/ds/symlink/ina226.pdf}
+  \Quelle{11}{693}{H11}{Texas Instruments (2024) · ADS1115, SBAS444E, Adressauswahl und Register 0x01}
+    {https://www.ti.com/lit/ds/symlink/ads1115.pdf}
+  \Quelle{12}{710.5}{H12}{Espressif · Arduino-ESP32 2.0.17, Wire.cpp}
+    {https://github.com/espressif/arduino-esp32/blob/2.0.17/libraries/Wire/src/Wire.cpp}
+  \Quelle{13}{728}{H13}{Bosch (1991) · CAN 2.0, Teil B, Standard- und Erweiterungsformat}
+    {https://www.circuitstate.com/wp-content/uploads/2023/01/CAN-Bus-Specifications-2.0-Bosch.pdf}
+  \Absatz{34}{755.5}{527.276}{9.45}{tinte}{25.036}{%
+    Historische Messungen sind mit Versuch und Datum gekennzeichnet. Die übrigen Zeitangaben sind
+    Sollwerte aus Firmware und Datenblättern oder daraus berechnete Größen. Die Skizzen sind eigens
+    erstellte Vektorgrafiken.}
+  \Fusszeile{Stand 21.12.2026\enspace /\enspace Zwölf Versuche, 14 Signal- und Messbilder, fünf Lerntafeln}
+\end{Blatt}
+
+\end{Form}
+\end{document}

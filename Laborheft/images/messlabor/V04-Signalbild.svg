@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<title>V04 · Das Sendeobjekt auf MOSI</title><desc>Woran ist ein Schreibzugriff für den Testzug von Knoten A zu erkennen? Schreibcode 0010, dann 12 Adressbits. Zählung ab Byte 0. Ab Byte 2 folgen für A die Bytes AA 07 00 00, für B AB 07 00 00. Ab Byte 10 steht 0x55. Die Adresse variiert. Steuerwort und Sequenznummer können wechseln.</desc>
+<g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
+<rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text id="text2" x="960" y="36" font-size="19.24" font-weight="700" text-anchor="middle" fill="#165B90">CAN-LERNPRÜFSTAND     ·     V04     ·     SPI</text>
+<text id="text3" x="960" y="99" font-size="47.85" font-weight="700" text-anchor="middle" fill="#09264D">Das Sendeobjekt auf MOSI</text>
+<text id="text4" x="960" y="144" font-size="28.17" font-weight="700" text-anchor="middle" fill="#153850">Woran ist ein Schreibzugriff für den Testzug von Knoten A zu erkennen?</text>
+</g>
+<g id="Ebene2" inkscape:groupmode="layer" inkscape:label="Messpunkte">
+<rect id="rect5" x="30" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle6" cx="68" cy="207" r="23" fill="#CF173A"/>
+<text id="text7" x="68" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+<text id="text8" x="105" y="218" font-size="26.51" font-weight="700" text-anchor="start" fill="#09264D">Messpunkte</text>
+<rect id="rect9" x="41" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text10" x="55" y="282.5" font-size="24.52" font-weight="400" text-anchor="start" fill="#153850">CH1 J4/5 nCS · CH2 J4/2 SCK · CH3 J4/3 MOSI</text>
+<text id="text11" x="55" y="310.5" font-size="24.54" font-weight="400" text-anchor="start" fill="#153850">· CH4 J4/4 MISO.</text>
+</g>
+<g id="Ebene3" inkscape:groupmode="layer" inkscape:label="Auslösung">
+<rect id="rect12" x="658" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle13" cx="696" cy="207" r="23" fill="#CF173A"/>
+<text id="text14" x="696" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<text id="text15" x="733" y="218" font-size="27.67" font-weight="700" text-anchor="start" fill="#09264D">Auslösung</text>
+<rect id="rect16" x="669" y="240" width="582" height="96" rx="7" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text17" x="683" y="282.5" font-size="22.26" font-weight="400" text-anchor="start" fill="#153850">CH1 fallend 1,6 V. Für lange Zugriffe alternativ</text>
+<text id="text18" x="683" y="310.5" font-size="23.37" font-weight="400" text-anchor="start" fill="#153850">LOW-Puls über 30 µs.</text>
+<polyline id="polyline19" points="634,206 658,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle20" cx="658" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene4" inkscape:groupmode="layer" inkscape:label="Einstellung">
+<rect id="rect21" x="1286" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle22" cx="1324" cy="207" r="23" fill="#CF173A"/>
+<text id="text23" x="1324" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+<text id="text24" x="1361" y="218" font-size="26.72" font-weight="700" text-anchor="start" fill="#09264D">Einstellung</text>
+<rect id="rect25" x="1297" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text26" x="1311" y="282.5" font-size="22.46" font-weight="400" text-anchor="start" fill="#153850">DC · 1 V/div · 10 µs/div. Zoom 100 ns/div.</text>
+<text id="text27" x="1311" y="310.5" font-size="23.49" font-weight="400" text-anchor="start" fill="#153850">SPI-Modus 0, MSB zuerst.</text>
+<polyline id="polyline28" points="1262,206 1286,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle29" cx="1286" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene5" inkscape:groupmode="layer" inkscape:label="Erwarteter Verlauf">
+<rect id="rect30" x="30" y="370" width="1860" height="492" rx="12" fill="#F5F9FC" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle31" cx="68" cy="408" r="23" fill="#CF173A"/>
+<text id="text32" x="68" y="417" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<text id="text33" x="105" y="417" font-size="26.37" font-weight="700" text-anchor="start" fill="#09264D">Schreiben des 64-Byte-Sendeobjekts · Ausschnitt und Struktur</text>
+<text id="text34" x="1856" y="415" font-size="18.03" font-weight="700" text-anchor="end" fill="#46627C">SCHEMA  ·  KEIN MESSBILD</text>
+<g transform="translate(55 428) scale(1.81)">
+<text id="text35" x="21" y="46" font-size="18.49" font-weight="700" text-anchor="start" fill="#153850">nCS</text>
+<text id="text36" x="21" y="98" font-size="19.13" font-weight="700" text-anchor="start" fill="#165B90">SCK</text>
+<text id="text37" x="21" y="150" font-size="17.57" font-weight="700" text-anchor="start" fill="#007884">MOSI</text>
+<polyline id="polyline38" points="137,51 953,51" fill="none" stroke="#153850" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="text39" x="280" y="36" font-size="15.24" font-weight="700" text-anchor="start" fill="#46627C">Bereits ausgewählt · acht Nutzbits im Schreibzugriff</text>
+<polyline id="polyline40" points="201.5,61 201.5,158" fill="none" stroke="#A9C6D9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text41" x="201.5" y="181" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">0</text>
+<polyline id="polyline42" points="298.5,61 298.5,158" fill="none" stroke="#A9C6D9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text43" x="298.5" y="181" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">1</text>
+<polyline id="polyline44" points="395.5,61 395.5,158" fill="none" stroke="#A9C6D9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text45" x="395.5" y="181" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">0</text>
+<polyline id="polyline46" points="492.5,61 492.5,158" fill="none" stroke="#A9C6D9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text47" x="492.5" y="181" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">1</text>
+<polyline id="polyline48" points="589.5,61 589.5,158" fill="none" stroke="#A9C6D9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text49" x="589.5" y="181" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">0</text>
+<polyline id="polyline50" points="686.5,61 686.5,158" fill="none" stroke="#A9C6D9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text51" x="686.5" y="181" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">1</text>
+<polyline id="polyline52" points="783.5,61 783.5,158" fill="none" stroke="#A9C6D9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text53" x="783.5" y="181" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">0</text>
+<polyline id="polyline54" points="880.5,61 880.5,158" fill="none" stroke="#A9C6D9" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text55" x="880.5" y="181" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">1</text>
+<polyline id="polyline56" points="153,103 201.5,103 201.5,67 250.0,67 250.0,103 298.5,103 298.5,67 347.0,67 347.0,103 395.5,103 395.5,67 444.0,67 444.0,103 492.5,103 492.5,67 541.0,67 541.0,103 589.5,103 589.5,67 638.0,67 638.0,103 686.5,103 686.5,67 735.0,67 735.0,103 783.5,103 783.5,67 832.0,67 832.0,103 880.5,103 880.5,67 929.0,67" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline57" points="153,155 250,155 250,120 347,120 347,155 444,155 444,120 541,120 541,155 638,155 638,120 735,120 735,155 832,155 832,120 929,120" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle58" cx="201.5" cy="155" r="4" fill="#CF173A"/>
+<circle id="circle59" cx="298.5" cy="120" r="4" fill="#CF173A"/>
+<circle id="circle60" cx="395.5" cy="155" r="4" fill="#CF173A"/>
+<circle id="circle61" cx="492.5" cy="120" r="4" fill="#CF173A"/>
+<circle id="circle62" cx="589.5" cy="155" r="4" fill="#CF173A"/>
+<circle id="circle63" cx="686.5" cy="120" r="4" fill="#CF173A"/>
+<circle id="circle64" cx="783.5" cy="155" r="4" fill="#CF173A"/>
+<circle id="circle65" cx="880.5" cy="120" r="4" fill="#CF173A"/>
+<rect id="rect66" x="11" y="193" width="235" height="34" rx="5" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text67" x="128.5" y="216.12" font-size="15.28" font-weight="700" text-anchor="middle" fill="#09264D">Befehl + Adresse · 2 B</text>
+<rect id="rect68" x="253" y="193" width="219" height="34" rx="5" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text69" x="362.5" y="216.12" font-size="14.93" font-weight="700" text-anchor="middle" fill="#09264D">ID · AA 07 00 00</text>
+<rect id="rect70" x="479" y="193" width="204" height="34" rx="5" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text71" x="581.0" y="216.12" font-size="15.11" font-weight="700" text-anchor="middle" fill="#09264D">Steuerwort · 4 B</text>
+<rect id="rect72" x="690" y="193" width="294" height="34" rx="5" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text73" x="837.0" y="216.12" font-size="14.72" font-weight="700" text-anchor="middle" fill="#09264D">Daten · 8 oder 64 × 55</text>
+</g>
+</g>
+<g id="Ebene6" inkscape:groupmode="layer" inkscape:label="Auswertung">
+<rect id="rect74" x="30" y="882" width="1860" height="139" rx="12" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<circle id="circle75" cx="68" cy="920" r="23" fill="#CF173A"/>
+<text id="text76" x="68" y="929" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text>
+<text id="text77" x="106" y="929" font-size="25.77" font-weight="700" text-anchor="start" fill="#007884">Auswertung</text>
+<text id="text78" x="58" y="966" font-size="21.87" font-weight="700" text-anchor="start" fill="#09264D">Bei 16 MHz benötigen 74 Byte genau 592 Takte bzw. 37 µs reine Taktzeit. Bei 18 Byte sind es 144 Takte bzw. 9 µs. Pausen können das</text>
+<text id="text79" x="58" y="998" font-size="22.17" font-weight="700" text-anchor="start" fill="#09264D">nCS-Fenster verlängern.</text>
+</g>
+<g id="Ebene7" inkscape:groupmode="layer" inkscape:label="Quellen">
+<text id="text80" x="35" y="1058" font-size="19.26" font-weight="400" text-anchor="start" fill="#46627C">CAN_Lernpruefstand  ·  99915b2    /    Quellen im Laborheft    P2 · P6 · P7 · P19 · H8</text>
+<text id="text81" x="1885" y="1058" font-size="17.66" font-weight="700" text-anchor="end" fill="#46627C">SDS1104X-E    ·    V04 / 12</text>
+</g>
+</svg>

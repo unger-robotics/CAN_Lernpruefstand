@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<title>V12 · Vom Register zur CAN-Botschaft</title><desc>Wie unterscheiden sich die Bytes des INA226 vom geplanten CAN-Datenfeld? 0x2580 entspricht 9 600 Schritten. 9 600 × 1,25 mV ergibt 12 000 mV. Das Signal spannung in 0x300 beginnt bei Bit 16 mit 1 mV pro Schritt. 12 000 = 0x2EE0. Im CAN-Entwurf steht E0 in Byte 2 und 2E in Byte 3.</desc>
+<g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
+<rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text id="text2" x="960" y="36" font-size="19.63" font-weight="700" text-anchor="middle" fill="#165B90">CAN-LERNPRÜFSTAND     ·     V12     ·     TRANSFER · MESSUNG UND RECHNUNG</text>
+<text id="text3" x="960" y="99" font-size="48.27" font-weight="700" text-anchor="middle" fill="#09264D">Vom Register zur CAN-Botschaft</text>
+<text id="text4" x="960" y="144" font-size="28.2" font-weight="700" text-anchor="middle" fill="#153850">Wie unterscheiden sich die Bytes des INA226 vom geplanten CAN-Datenfeld?</text>
+</g>
+<g id="Ebene2" inkscape:groupmode="layer" inkscape:label="Messpunkte">
+<rect id="rect5" x="30" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle6" cx="68" cy="207" r="23" fill="#CF173A"/>
+<text id="text7" x="68" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+<text id="text8" x="105" y="218" font-size="26.51" font-weight="700" text-anchor="start" fill="#09264D">Messpunkte</text>
+<rect id="rect9" x="41" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text10" x="55" y="282.5" font-size="23.47" font-weight="400" text-anchor="start" fill="#153850">Nur INA226-Einzelaufbau. CH1 J5/2 SCL, CH2</text>
+<text id="text11" x="55" y="310.5" font-size="24.17" font-weight="400" text-anchor="start" fill="#153850">J5/1 SDA. TP1 als GND.</text>
+</g>
+<g id="Ebene3" inkscape:groupmode="layer" inkscape:label="Auslösung">
+<rect id="rect12" x="658" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle13" cx="696" cy="207" r="23" fill="#CF173A"/>
+<text id="text14" x="696" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<text id="text15" x="733" y="218" font-size="27.67" font-weight="700" text-anchor="start" fill="#09264D">Auslösung</text>
+<rect id="rect16" x="669" y="240" width="582" height="96" rx="7" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text17" x="683" y="282.5" font-size="22.62" font-weight="400" text-anchor="start" fill="#153850">Mit 1 auf 100 kHz, Single bei START, dann v für</text>
+<text id="text18" x="683" y="310.5" font-size="22.31" font-weight="400" text-anchor="start" fill="#153850">Register 0x02. Alternativ reine Rechenaufgabe.</text>
+<polyline id="polyline19" points="634,206 658,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle20" cx="658" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene4" inkscape:groupmode="layer" inkscape:label="Einstellung">
+<rect id="rect21" x="1286" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle22" cx="1324" cy="207" r="23" fill="#CF173A"/>
+<text id="text23" x="1324" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+<text id="text24" x="1361" y="218" font-size="26.72" font-weight="700" text-anchor="start" fill="#09264D">Einstellung</text>
+<rect id="rect25" x="1297" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text26" x="1311" y="282.5" font-size="22.22" font-weight="400" text-anchor="start" fill="#153850">1 V/div · 100 µs/div. Im Zoom 10 µs/div.</text>
+<text id="text27" x="1311" y="310.5" font-size="22.4" font-weight="400" text-anchor="start" fill="#153850">CAN-Datenfeld hier offline berechnen.</text>
+<polyline id="polyline28" points="1262,206 1286,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle29" cx="1286" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene5" inkscape:groupmode="layer" inkscape:label="Erwarteter Verlauf">
+<rect id="rect30" x="30" y="370" width="1860" height="492" rx="12" fill="#F5F9FC" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle31" cx="68" cy="408" r="23" fill="#CF173A"/>
+<text id="text32" x="68" y="417" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<text id="text33" x="105" y="417" font-size="26.11" font-weight="700" text-anchor="start" fill="#09264D">Registerlesung und geplantes Datenfeld · Beispiel für 12,00 V</text>
+<text id="text34" x="1856" y="415" font-size="18.03" font-weight="700" text-anchor="end" fill="#46627C">SCHEMA  ·  KEIN MESSBILD</text>
+<g transform="translate(55 428) scale(1.81)">
+<text id="text35" x="14" y="32" font-size="17.71" font-weight="700" text-anchor="start" fill="#165B90">I²C · Register 0x02</text>
+<text id="text36" x="370" y="32" font-size="17.04" font-weight="700" text-anchor="start" fill="#153850">Rohwert</text>
+<text id="text37" x="667" y="32" font-size="17.07" font-weight="700" text-anchor="start" fill="#007884">0x300 · DBC-Entwurf</text>
+<rect id="rect38" x="16" y="53" width="117" height="51" rx="5" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text39" x="74.5" y="87.0" font-size="20.18" font-weight="700" text-anchor="middle" fill="#165B90">25</text>
+<rect id="rect40" x="139" y="53" width="117" height="51" rx="5" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text41" x="197.5" y="87.0" font-size="20.18" font-weight="700" text-anchor="middle" fill="#165B90">80</text>
+<text id="text42" x="300" y="90" font-size="30.0" font-weight="700" text-anchor="middle" fill="#165B90">→</text>
+<rect id="rect43" x="342" y="53" width="255" height="51" rx="5" fill="#E9F4F8" stroke="none" stroke-width="1.5"/>
+<text id="text44" x="469.5" y="85.98" font-size="17.74" font-weight="700" text-anchor="middle" fill="#09264D">9 600 × 1,25 mV</text>
+<text id="text45" x="633" y="90" font-size="30.0" font-weight="700" text-anchor="middle" fill="#165B90">→</text>
+<rect id="rect46" x="681" y="53" width="66" height="51" rx="5" fill="#F5F9FC" stroke="none" stroke-width="1.5"/>
+<text id="text47" x="714.0" y="86.66" font-size="24.0" font-weight="700" text-anchor="middle" fill="#46627C">–</text>
+<text id="text48" x="714" y="130" font-size="15.05" font-weight="700" text-anchor="middle" fill="#153850">B0</text>
+<rect id="rect49" x="755" y="53" width="66" height="51" rx="5" fill="#F5F9FC" stroke="none" stroke-width="1.5"/>
+<text id="text50" x="788.0" y="86.66" font-size="24.0" font-weight="700" text-anchor="middle" fill="#46627C">–</text>
+<text id="text51" x="788" y="130" font-size="15.05" font-weight="700" text-anchor="middle" fill="#153850">B1</text>
+<rect id="rect52" x="829" y="53" width="66" height="51" rx="5" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text53" x="862.0" y="86.66" font-size="21.5" font-weight="700" text-anchor="middle" fill="#007884">E0</text>
+<text id="text54" x="862" y="130" font-size="15.05" font-weight="700" text-anchor="middle" fill="#153850">B2</text>
+<rect id="rect55" x="903" y="53" width="66" height="51" rx="5" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text56" x="936.0" y="86.66" font-size="21.5" font-weight="700" text-anchor="middle" fill="#007884">2E</text>
+<text id="text57" x="936" y="130" font-size="15.05" font-weight="700" text-anchor="middle" fill="#153850">B3</text>
+<text id="text58" x="136" y="135" font-size="14.45" font-weight="700" text-anchor="middle" fill="#153850">höheres Byte zuerst</text>
+<text id="text59" x="465" y="135" font-size="15.83" font-weight="700" text-anchor="middle" fill="#09264D">12 000 mV = 0x2EE0</text>
+<rect id="rect60" x="15" y="161" width="962" height="53" rx="5" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text61" x="496.0" y="194.3" font-size="16.83" font-weight="700" text-anchor="middle" fill="#09264D">Byte 0 und 1 sind dem Strom vorbehalten. Byte 2 und 3 enthalten die Spannung.</text>
+</g>
+</g>
+<g id="Ebene6" inkscape:groupmode="layer" inkscape:label="Auswertung">
+<rect id="rect62" x="30" y="882" width="1860" height="139" rx="12" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<circle id="circle63" cx="68" cy="920" r="23" fill="#CF173A"/>
+<text id="text64" x="68" y="929" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text>
+<text id="text65" x="106" y="929" font-size="25.77" font-weight="700" text-anchor="start" fill="#007884">Auswertung</text>
+<text id="text66" x="58" y="966" font-size="21.86" font-weight="700" text-anchor="start" fill="#09264D">Das Beispiel ergibt wieder 12,000 V. Die Nullprobe sollte nahe 0 V liegen. Die Zählung beginnt bei Byte 0. Bei realen Messwerten, die zwischen</text>
+<text id="text67" x="58" y="998" font-size="22.08" font-weight="700" text-anchor="start" fill="#09264D">zwei mV-Stufen liegen, muss die Anwendung eine Rundungsregel festlegen.</text>
+</g>
+<g id="Ebene7" inkscape:groupmode="layer" inkscape:label="Quellen">
+<text id="text68" x="35" y="1058" font-size="19.2" font-weight="400" text-anchor="start" fill="#46627C">CAN_Lernpruefstand  ·  99915b2    /    Quellen im Laborheft    P10–P13 · P16 · H10</text>
+<text id="text69" x="1885" y="1058" font-size="17.66" font-weight="700" text-anchor="end" fill="#46627C">SDS1104X-E    ·    V12 / 12</text>
+</g>
+</svg>

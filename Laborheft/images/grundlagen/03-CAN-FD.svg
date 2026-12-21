@@ -1,0 +1,276 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">CAN FD – mehr Daten pro Rahmen</title>
+  <desc id="beschreibung">Welcher Teil einer CAN-Nachricht lässt sich schneller übertragen? Ein CAN-FD-Rahmen enthält bis zu 64 Byte Nutzdaten. BRS erlaubt eine höhere Bitrate in der Datenphase. Beispiel mit 1 Mbit/s nominal und 5 Mbit/s in der Datenphase.</desc>
+  <metadata>
+    <rdf:RDF>
+      <rdf:Description rdf:about="">
+        <dc:title>CAN FD – mehr Daten pro Rahmen</dc:title>
+        <dc:language>de</dc:language>
+        <dc:date>2026-12-21</dc:date>
+        <dc:source>https://can-cia.org/can-knowledge/can-fd-the-basic-idea</dc:source>
+        <dc:source>https://www.can-cia.org/can-knowledge/can-data-link-layer-generations</dc:source>
+        <dc:source>https://onlinedocs.microchip.com/oxy/GUID-82284818-3D3A-49C0-90C0-4A12CF577BCC-en-US-3/GUID-81B7FE78-6A57-4B96-8AB4-9D06141B7F97.html</dc:source>
+        <dc:source>https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/External-CAN-FD-Controller-with-SPI-Interface-DS20006027B.pdf</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/src/diag/sendezug.cpp</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/docs/benutzerinfo.md</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/docs/messungen/T-L12.md</dc:source>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs><linearGradient id="metall" x1="0" x2="0.9" y1="0" y2="1"><stop offset="0" stop-color="#f8fdff"/><stop offset="0.55" stop-color="#bad0de"/><stop offset="1" stop-color="#91acbf"/></linearGradient><linearGradient id="chip" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#28506e"/><stop offset="1" stop-color="#102c48"/></linearGradient><linearGradient id="platine" x1="0" x2="0.8" y1="0" y2="1"><stop offset="0" stop-color="#1592a3"/><stop offset="1" stop-color="#07506c"/></linearGradient></defs>
+  <g id="grundflaeche" inkscape:label="Grundfläche und Verbindungslinien" inkscape:groupmode="layer">
+    <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.6"/>
+  </g>
+  <g id="kopf" inkscape:label="Titel und Leitfrage" inkscape:groupmode="layer">
+    <text id="text-3" x="960" y="32" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.0" font-weight="700" text-anchor="middle" fill="#10588a" letter-spacing="2.4">CAN-LERNPRÜFSTAND    ·    CAN MIT FLEXIBLER DATENRATE    ·    03 / 05</text>
+    <text id="text-4" x="960" y="89" font-family="DejaVu Sans, Arial, sans-serif" font-size="60.0" font-weight="700" text-anchor="middle" fill="#09264d" letter-spacing="-1.05">CAN FD – mehr Daten pro Rahmen</text>
+    <text id="text-5" x="960" y="131" font-family="DejaVu Sans, Arial, sans-serif" font-size="34.0" font-weight="700" text-anchor="middle" fill="#09264d">Welcher Teil einer CAN-Nachricht lässt sich schneller übertragen?</text>
+  </g>
+  <g id="quellen" inkscape:label="Quellen und Einordnung" inkscape:groupmode="layer">
+    <text id="text-7" x="26" y="1065" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="start" fill="#183c59">CiA · CAN FD   |   Microchip · CAN FD Operation, Tab. 35-2   |   Unger (2026) · 99915b2, sendezug.cpp und T-L12 § 6</text>
+    <text id="text-8" x="1894" y="1065" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="end" fill="#183c59">Laborheft · S. 10–11 und 18 · V07 und V08</text>
+  </g>
+  <g id="abschnitt-1" inkscape:label="1 · Wie viele Daten passen hinein?" inkscape:groupmode="layer">
+    <rect x="24" y="150" width="608" height="450" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="60" cy="186" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-10" x="60" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+    <text id="text-11" x="97" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="28.8" font-weight="700" text-anchor="start" fill="#09264d">Wie viele Daten passen hinein?</text>
+    <rect x="44" y="221" width="568" height="236" rx="9" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+    <text id="text-12" x="187" y="256" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#09264d">Klassisches CAN</text>
+    <g id="gruppe-13" inkscape:label="max. 8 Byte · jedes Feld entspricht einem Byte">
+      <rect x="81" y="273" width="23" height="13" rx="2.5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+      <rect x="108" y="273" width="23" height="13" rx="2.5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+      <rect x="135" y="273" width="23" height="13" rx="2.5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+      <rect x="162" y="273" width="23" height="13" rx="2.5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+      <rect x="189" y="273" width="23" height="13" rx="2.5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+      <rect x="216" y="273" width="23" height="13" rx="2.5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+      <rect x="243" y="273" width="23" height="13" rx="2.5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+      <rect x="270" y="273" width="23" height="13" rx="2.5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+    </g>
+    <text id="text-14" x="187" y="342" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.59" font-weight="700" text-anchor="middle" fill="#10588a">CAN FD fasst</text>
+    <text id="text-15" x="187" y="374" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.8" font-weight="700" text-anchor="middle" fill="#10588a">achtmal so viel.</text>
+    <text id="text-16" x="187" y="439" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.3" font-weight="700" text-anchor="middle" fill="#10588a">max. 8 Byte</text>
+    <text id="text-17" x="467" y="256" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#09264d">CAN FD</text>
+    <g id="gruppe-18" inkscape:label="max. 64 Byte · jedes Feld entspricht einem Byte">
+      <rect x="361" y="273" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="388" y="273" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="415" y="273" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="442" y="273" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="469" y="273" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="496" y="273" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="523" y="273" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="550" y="273" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="361" y="289.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="388" y="289.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="415" y="289.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="442" y="289.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="469" y="289.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="496" y="289.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="523" y="289.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="550" y="289.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="361" y="306" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="388" y="306" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="415" y="306" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="442" y="306" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="469" y="306" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="496" y="306" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="523" y="306" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="550" y="306" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="361" y="322.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="388" y="322.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="415" y="322.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="442" y="322.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="469" y="322.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="496" y="322.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="523" y="322.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="550" y="322.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="361" y="339" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="388" y="339" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="415" y="339" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="442" y="339" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="469" y="339" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="496" y="339" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="523" y="339" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="550" y="339" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="361" y="355.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="388" y="355.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="415" y="355.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="442" y="355.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="469" y="355.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="496" y="355.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="523" y="355.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="550" y="355.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="361" y="372" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="388" y="372" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="415" y="372" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="442" y="372" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="469" y="372" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="496" y="372" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="523" y="372" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="550" y="372" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="361" y="388.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="388" y="388.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="415" y="388.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="442" y="388.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="469" y="388.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="496" y="388.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="523" y="388.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+      <rect x="550" y="388.5" width="23" height="13" rx="2.5" fill="#007489" stroke="none" stroke-width="1.6"/>
+    </g>
+    <text id="text-19" x="467" y="439" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.23" font-weight="700" text-anchor="middle" fill="#007489">max. 64 Byte</text>
+    <path d="M327 239 L327 439" fill="none" stroke="#afcddd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text id="text-20" x="328" y="490" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.66" font-weight="400" text-anchor="middle" fill="#09264d">Jedes Feld steht für ein Byte. Auch bei CAN FD</text>
+    <text id="text-21" x="328" y="520" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">bleibt die Kennung 11 oder 29 Bit lang.</text>
+    <rect x="44" y="537" width="568" height="45" rx="10" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-22" x="328" y="567.9" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#007489">FD steht für „Flexible Data Rate“.</text>
+  </g>
+  <g id="abschnitt-2" inkscape:label="2 · Der Längencode (DLC)" inkscape:groupmode="layer">
+    <rect x="656" y="150" width="608" height="450" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="692" cy="186" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-24" x="692" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+    <text id="text-25" x="729" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Der Längencode (DLC)</text>
+    <text id="text-26" x="960" y="247" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">Der 4-Bit-Code gibt an, wie viele Bytes</text>
+    <text id="text-27" x="960" y="277" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">das Datenfeld enthält.</text>
+    <rect x="676" y="308" width="82" height="56" rx="5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+    <text id="text-28" x="717" y="344.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#ffffff">DLC</text>
+    <rect x="676" y="369" width="82" height="56" rx="5" fill="#007489" stroke="none" stroke-width="1.6"/>
+    <text id="text-29" x="717" y="405.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#ffffff">Byte</text>
+    <rect x="762" y="308" width="73" height="56" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-30" x="798.5" y="344.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0–8</text>
+    <rect x="762" y="369" width="73" height="56" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-31" x="798.5" y="405.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0–8</text>
+    <rect x="839" y="308" width="50" height="56" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-32" x="864" y="344.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">9</text>
+    <rect x="839" y="369" width="50" height="56" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-33" x="864" y="405.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">12</text>
+    <rect x="893" y="308" width="54" height="56" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-34" x="920" y="344.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">10</text>
+    <rect x="893" y="369" width="54" height="56" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-35" x="920" y="405.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">16</text>
+    <rect x="951" y="308" width="54" height="56" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-36" x="978" y="344.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">11</text>
+    <rect x="951" y="369" width="54" height="56" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-37" x="978" y="405.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">20</text>
+    <rect x="1009" y="308" width="54" height="56" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-38" x="1036" y="344.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">12</text>
+    <rect x="1009" y="369" width="54" height="56" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-39" x="1036" y="405.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">24</text>
+    <rect x="1067" y="308" width="54" height="56" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-40" x="1094" y="344.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">13</text>
+    <rect x="1067" y="369" width="54" height="56" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-41" x="1094" y="405.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">32</text>
+    <rect x="1125" y="308" width="54" height="56" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-42" x="1152" y="344.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">14</text>
+    <rect x="1125" y="369" width="54" height="56" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-43" x="1152" y="405.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">48</text>
+    <rect x="1183" y="308" width="57" height="56" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-44" x="1211.5" y="344.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">15</text>
+    <rect x="1183" y="369" width="57" height="56" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-45" x="1211.5" y="405.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">64</text>
+    <text id="text-46" x="960" y="469" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#10588a">V08 · Abstand von Start zu Start</text>
+    <rect x="676" y="489" width="278" height="93" rx="9" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-47" x="815" y="530.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">z · DLC 15</text>
+    <text id="text-48" x="815" y="559.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.0" font-weight="400" text-anchor="middle" fill="#183c59">64 Byte · 139,0 µs</text>
+    <rect x="966" y="489" width="278" height="93" rx="9" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-49" x="1105" y="530.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">k · DLC 8</text>
+    <text id="text-50" x="1105" y="559.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.0" font-weight="400" text-anchor="middle" fill="#183c59">8 Byte · 48,4 µs</text>
+  </g>
+  <g id="abschnitt-3" inkscape:label="3 · Wie lange dauert ein Bit?" inkscape:groupmode="layer">
+    <rect x="1288" y="150" width="608" height="450" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="1324" cy="186" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-52" x="1324" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+    <text id="text-53" x="1361" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Wie lange dauert ein Bit?</text>
+    <rect x="1308" y="221" width="568" height="235" rx="9" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+    <text id="text-54" x="1592" y="253" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">Gleicher Zeitraum von 1 µs</text>
+    <text id="text-55" x="1325" y="315" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.39" font-weight="700" text-anchor="start" fill="#10588a">1 Mbit/s</text>
+    <rect x="1451" y="275" width="398" height="58" rx="5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+    <text id="text-56" x="1650" y="312.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#ffffff">1 Bit</text>
+    <text id="text-57" x="1325" y="394" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.39" font-weight="700" text-anchor="start" fill="#007489">5 Mbit/s</text>
+    <rect x="1451" y="354" width="76.4" height="58" rx="5" fill="#007489" stroke="none" stroke-width="1.6"/>
+    <text id="text-58" x="1489.2" y="391.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+    <rect x="1531.4" y="354" width="76.4" height="58" rx="5" fill="#007489" stroke="none" stroke-width="1.6"/>
+    <text id="text-59" x="1569.6" y="391.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+    <rect x="1611.8" y="354" width="76.4" height="58" rx="5" fill="#007489" stroke="none" stroke-width="1.6"/>
+    <text id="text-60" x="1650" y="391.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+    <rect x="1692.2" y="354" width="76.4" height="58" rx="5" fill="#007489" stroke="none" stroke-width="1.6"/>
+    <text id="text-61" x="1730.4" y="391.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+    <rect x="1772.6" y="354" width="76.4" height="58" rx="5" fill="#007489" stroke="none" stroke-width="1.6"/>
+    <text id="text-62" x="1810.8" y="391.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+    <path d="M1459.5 432 L1841 432" fill="none" stroke="#405f78" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1849,432 1839,426.2 1839,437.8" fill="#405f78" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="1451,432 1461,426.2 1461,437.8" fill="#405f78" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    <text id="text-63" x="1592" y="493" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">Bei 5 Mbit/s dauert ein Bit 0,2 µs.</text>
+    <text id="text-64" x="1592" y="523" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">64 Byte entsprechen 512 Datenbits.</text>
+    <rect x="1308" y="539" width="568" height="44" rx="10" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-65" x="1592" y="569.23" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.54" font-weight="700" text-anchor="middle" fill="#007489">Nur die Nutzbits benötigen dann 102,4 µs.</text>
+  </g>
+  <g id="abschnitt-4" inkscape:label="4 · Beide Knoten vorbereiten" inkscape:groupmode="layer">
+    <rect x="24" y="624" width="608" height="410" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="60" cy="660" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-67" x="60" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+    <text id="text-68" x="97" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Beide Knoten vorbereiten</text>
+    <rect x="44" y="695" width="568" height="142" rx="10" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <circle cx="78" cy="729" r="17" fill="#007489" stroke="none" stroke-width="1.5"/>
+    <path d="M68.65 729 l6.29 6.800000000000001 l12.24 -14.62" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text id="text-69" x="109" y="738" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="start" fill="#007489">A und B mit FD-Firmware</text>
+    <text id="text-70" x="62" y="771" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="400" text-anchor="start" fill="#09264d">Mit c den Modus prüfen. Bei 1 / 5 Mbit/s</text>
+    <text id="text-71" x="62" y="798" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="400" text-anchor="start" fill="#09264d">dauern vier Kopfbit 4 µs, zehn Datenbit</text>
+    <text id="text-72" x="62" y="825" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="400" text-anchor="start" fill="#09264d">2 µs. Das Verhältnis der Bitraten ist 5.</text>
+    <rect x="44" y="845" width="568" height="142" rx="10" fill="#ffedcb" stroke="none" stroke-width="1.6"/>
+    <circle cx="78" cy="879" r="17" fill="#aa1231" stroke="none" stroke-width="1.5"/>
+    <path d="M72.05 873.05 L83.95 884.95" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M72.05 884.95 L83.95 873.05" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text id="text-73" x="109" y="888" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="start" fill="#814308">Classic mit 500 kbit/s</text>
+    <text id="text-74" x="62" y="921" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="400" text-anchor="start" fill="#09264d">Diese Firmware kennt weder z noch k.</text>
+    <text id="text-75" x="62" y="948" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="400" text-anchor="start" fill="#09264d">Ein aktiver Classic-Knoten ohne FD-Toleranz</text>
+    <text id="text-76" x="62" y="975" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="400" text-anchor="start" fill="#09264d">kann FD-Rahmen als Fehler werten.</text>
+    <text id="text-77" x="328" y="1017" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#09264d">V07 · Die Bestätigung ACK dauert etwa 1 µs.</text>
+  </g>
+  <g id="abschnitt-5" inkscape:label="5 · Bitrate während der Übertragung wechseln" inkscape:groupmode="layer">
+    <rect x="656" y="624" width="1240" height="410" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="692" cy="660" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-79" x="692" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+    <text id="text-80" x="729" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Bitrate während der Übertragung wechseln</text>
+    <text id="text-81" x="1875" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="17.57" font-weight="700" text-anchor="end" fill="#405f78">BRS = 1 · Schema</text>
+    <rect x="677" y="705" width="343" height="94" rx="8" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-82" x="848.5" y="744" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#10588a">1 Mbit/s</text>
+    <text id="text-83" x="848.5" y="778" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.72" font-weight="700" text-anchor="middle" fill="#09264d">Start, Kennung, Steuerbits</text>
+    <rect x="1024" y="705" width="586" height="94" rx="8" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-84" x="1317" y="744" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#007489">5 Mbit/s</text>
+    <text id="text-85" x="1317" y="778" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#09264d">weitere Steuerbits, Daten und CRC</text>
+    <rect x="1614" y="705" width="257" height="94" rx="8" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-86" x="1742.5" y="744" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#10588a">1 Mbit/s</text>
+    <text id="text-87" x="1742.5" y="778" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.62" font-weight="700" text-anchor="middle" fill="#09264d">Bestätigung und Ende</text>
+    <path d="M1022 693 L1022 810" fill="none" stroke="#d41435" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+    <circle cx="1022" cy="811" r="5.4" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-88" x="1022" y="840" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="middle" fill="#aa1231">BRS-Bit</text>
+    <path d="M1612 693 L1612 810" fill="none" stroke="#d41435" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+    <circle cx="1612" cy="811" r="5.4" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-89" x="1612" y="840" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="middle" fill="#aa1231">CRC-Trennbit</text>
+    <rect x="676" y="858" width="343" height="105" rx="8" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-90" x="692" y="889" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.5" font-weight="700" text-anchor="start" fill="#10588a">FDF = 1</text>
+    <text id="text-91" x="692" y="920" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#09264d">Dieses Bit kennzeichnet</text>
+    <text id="text-92" x="692" y="947" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#09264d">einen CAN-FD-Rahmen.</text>
+    <rect x="1031" y="858" width="481" height="105" rx="8" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-93" x="1047" y="889" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.5" font-weight="700" text-anchor="start" fill="#10588a">BRS = 1</text>
+    <text id="text-94" x="1047" y="920" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#09264d">Am Abtastpunkt des BRS-Bits beginnt</text>
+    <text id="text-95" x="1047" y="947" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#09264d">die schnellere Datenphase.</text>
+    <rect x="1524" y="858" width="351" height="105" rx="8" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-96" x="1540" y="889" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.5" font-weight="700" text-anchor="start" fill="#10588a">Rückkehr zur Nennrate</text>
+    <text id="text-97" x="1540" y="920" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#09264d">Am CRC-Trennbit gilt wieder</text>
+    <text id="text-98" x="1540" y="947" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#09264d">die ursprüngliche Bitrate.</text>
+    <rect x="676" y="974" width="1199" height="44" rx="10" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-99" x="1275.5" y="1004.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">V08 · 0x55 im Datenfeld · vom 1. bis 8. Start vergehen 973,0 µs (z) oder 338,8 µs (k).</text>
+  </g>
+  <g id="verbindungen" inkscape:label="Leserichtung" inkscape:groupmode="layer">
+    <path d="M632 186 L656 186" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="656" cy="186" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <path d="M1264 186 L1288 186" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1288" cy="186" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <path d="M960 600 L960 624" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="960" cy="624" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <path d="M632 660 L656 660" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="656" cy="660" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+  </g>
+</svg>

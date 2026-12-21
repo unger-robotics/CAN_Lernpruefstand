@@ -1,0 +1,122 @@
+﻿Plan;Abschnitt;Funktion;Aderfarbe;Querschnitt;Start;Ziel;Beschriftung
+akku;Akku, Ladung und Lastverteilung;Versorgung · ungesichert, kurz;Rot;1,5 mm²;BT3 Plus (B+);F21 Eingang (fliegender Halter);B_RAW
+akku;Akku, Ladung und Lastverteilung;Lastversorgung · gesichert;Rot;1,5 mm²;F21 Ausgang;BMS-Platine J41;P_FUSED
+akku aktor;Akku, Ladung und Lastverteilung;Lastversorgung · gemessen;Rot;1,5 mm²;J42 (hinter R43);AKT J22 +;P_LOAD
+akku aktor;Akku, Ladung und Lastverteilung;Lastrückleiter;Schwarz¹;1,5 mm²;AKT J22 −;Verteilung P− am U11 C−;0V_P
+akku;Akku, Ladung und Lastverteilung;Akkurückleiter;Schwarz¹;1,5 mm²;BT1 Minus;U11 B− (Zellseite);B_MINUS
+akku;Akku, Ladung und Lastverteilung;Masse BMS-Platine;Schwarz;1,5 mm²;BMS-Platine J11 (0V_P);Verteilung P− am U11 C−;0V_P
+akku;Akku, Ladung und Lastverteilung;Ladezweig Plus;Rot;1,5 mm²;X13 + (XT60-Ladebuchse);BMS-Platine J12 (hinter F21);CHG+
+akku;Akku, Ladung und Lastverteilung;Laderückleiter;Schwarz;1,5 mm²;X13 − (XT60-Ladebuchse);Verteilung P− am U11 C−;0V_P
+akku;Zellmessung und Temperatur;Messsignal · Zellabgriff;JBD-Kabelsatz¹;Hersteller;BT1 −;U11 J1/1;B0
+akku;Zellmessung und Temperatur;Messsignal · Zellabgriff;JBD-Kabelsatz¹;Hersteller;BT1 + / BT2 −;U11 J1/2;B1
+akku;Zellmessung und Temperatur;Messsignal · Zellabgriff;JBD-Kabelsatz¹;Hersteller;BT2 + / BT3 −;U11 J1/3 + J1/4? · ungeprüft;B2
+akku;Zellmessung und Temperatur;Messsignal · Zellabgriff;JBD-Kabelsatz¹;Hersteller;BT3 +;U11 J1/5;B3
+akku;Zellmessung und Temperatur;Temperaturfühler;JBD-Fühlerleitung¹;Hersteller;RT11 · Ader A;U11 RT2/1;NTC_A
+akku;Zellmessung und Temperatur;Temperaturfühler;JBD-Fühlerleitung¹;Hersteller;RT11 · Ader B;U11 RT2/2;NTC_B
+akku vier knoten;Knotenversorgung über X15;Versorgung · Soll 5,2 V;Rot/Weiß;0,75 mm²;BMS-Platine J13/1 (U14 OUT);X15-BMS/1 · Kabelbaum;BMS · 5V_EXT
+akku vier knoten;Knotenversorgung über X15;Versorgung · Soll 5,2 V;Rot/Weiß;0,75 mm²;X15-BMS/1 · Knotenseite;BMS J6/1;BMS · 5V_EXT
+akku vier knoten;Knotenversorgung über X15;Rückleiter;Schwarz;0,75 mm²;BMS-Platine J13/2 (0V_P);X15-BMS/2 · Kabelbaum;BMS · 0V_P
+akku vier knoten;Knotenversorgung über X15;Rückleiter;Schwarz;0,75 mm²;X15-BMS/2 · Knotenseite;BMS J6/2;BMS · 0V_P
+akku vier knoten;Knotenversorgung über X15;Versorgung · Soll 5,2 V;Rot/Weiß;0,75 mm²;BMS-Platine J13/3 (U14 OUT);X15-SEN/1 · Kabelbaum;SEN · 5V_EXT
+akku vier knoten;Knotenversorgung über X15;Versorgung · Soll 5,2 V;Rot/Weiß;0,75 mm²;X15-SEN/1 · Knotenseite;SEN J6/1;SEN · 5V_EXT
+akku vier knoten;Knotenversorgung über X15;Rückleiter;Schwarz;0,75 mm²;BMS-Platine J13/4 (0V_P);X15-SEN/2 · Kabelbaum;SEN · 0V_P
+akku vier knoten;Knotenversorgung über X15;Rückleiter;Schwarz;0,75 mm²;X15-SEN/2 · Knotenseite;SEN J6/2;SEN · 0V_P
+akku vier knoten;Knotenversorgung über X15;Versorgung · Soll 5,2 V;Rot/Weiß;0,75 mm²;BMS-Platine J13/5 (U14 OUT);X15-AKT/1 · Kabelbaum;AKT · 5V_EXT
+akku vier knoten;Knotenversorgung über X15;Versorgung · Soll 5,2 V;Rot/Weiß;0,75 mm²;X15-AKT/1 · Knotenseite;AKT J6/1;AKT · 5V_EXT
+akku vier knoten;Knotenversorgung über X15;Rückleiter;Schwarz;0,75 mm²;BMS-Platine J13/6 (0V_P);X15-AKT/2 · Kabelbaum;AKT · 0V_P
+akku vier knoten;Knotenversorgung über X15;Rückleiter;Schwarz;0,75 mm²;X15-AKT/2 · Knotenseite;AKT J6/2;AKT · 0V_P
+akku vier knoten;Knotenversorgung über X15;Versorgung · Soll 5,2 V;Rot/Weiß;0,75 mm²;BMS-Platine J13/7 (U14 OUT);X15-DASH/1 · Kabelbaum;DASH · 5V_EXT
+akku vier knoten;Knotenversorgung über X15;Versorgung · Soll 5,2 V;Rot/Weiß;0,75 mm²;X15-DASH/1 · Knotenseite;DASH J6/1;DASH · 5V_EXT
+akku vier knoten;Knotenversorgung über X15;Rückleiter;Schwarz;0,75 mm²;BMS-Platine J13/8 (0V_P);X15-DASH/2 · Kabelbaum;DASH · 0V_P
+akku vier knoten;Knotenversorgung über X15;Rückleiter;Schwarz;0,75 mm²;X15-DASH/2 · Knotenseite;DASH J6/2;DASH · 0V_P
+akku vier;UART · JBD J4 ↔ X12 · Trennstufe offen;Serielle Daten;JBD-UART-Leitung¹;Hersteller;U11 J4/3 TxD;X12/3 · Trennstufe → X11/4;BMS_TX
+akku vier;UART · JBD J4 ↔ X12 · Trennstufe offen;Serielle Daten;JBD-UART-Leitung¹;Hersteller;X12/2 · Trennstufe ← X11/3;U11 J4/2 RXD;BMS_RX
+akku vier;UART · JBD J4 ↔ X12 · Trennstufe offen;Bezugsleiter B−;JBD-UART-Leitung¹;Hersteller;U11 J4/1 GND (= B−);X12/1 · nur B−-Seite, nie an P−;UART_GND
+akku vier;UART · JBD J4 ↔ X12 · Trennstufe offen;VDD · Funktion offen;JBD-UART-Leitung¹;Hersteller;U11 J4/4 VDD;X12/4 · offen (NC);UART_VDD
+akku knoten;BMS · Flachband J5 ↔ X11;Daten · I²C;Grau, Rand rot;0,08 mm²;BMS J5/1;X11/1;BMS · SDA
+akku knoten;BMS · Flachband J5 ↔ X11;Daten · I²C-Takt;Grau;0,08 mm²;BMS J5/2;X11/2;BMS · SCL
+akku knoten;BMS · Flachband J5 ↔ X11;Serielle Daten;Grau;0,08 mm²;BMS J5/3;X11/3;BMS · TX
+akku knoten;BMS · Flachband J5 ↔ X11;Serielle Daten;Grau;0,08 mm²;X11/4;BMS J5/4;BMS · RX
+akku knoten;BMS · Flachband J5 ↔ X11;Bezug;Grau;0,08 mm²;BMS J5/9;X11/9;BMS · 0V_P
+akku knoten;BMS · Flachband J5 ↔ X11;Versorgung;Grau;0,08 mm²;BMS J5/10;X11/10;BMS · 3V3
+akku knoten;BMS · Flachband J5 ↔ X11;Reserve · unbeschaltet;Grau;0,08 mm²;BMS J5/5;X11/5;BMS · NC5
+akku knoten;BMS · Flachband J5 ↔ X11;Reserve · unbeschaltet;Grau;0,08 mm²;BMS J5/6;X11/6;BMS · NC6
+akku knoten;BMS · Flachband J5 ↔ X11;Reserve · unbeschaltet;Grau;0,08 mm²;BMS J5/7;X11/7;BMS · NC7
+akku knoten;BMS · Flachband J5 ↔ X11;Reserve · unbeschaltet;Grau;0,08 mm²;BMS J5/8;X11/8;BMS · NC8
+vier knoten;CAN-Bus · drei Abschnitte;Daten · verdrilltes Paar;Weiß;0,5 mm²;BMS K3 CANH;SEN K3 CANH;BMS–SEN · CAN_H
+vier knoten;CAN-Bus · drei Abschnitte;Daten · verdrilltes Paar;Blau;0,5 mm²;BMS K3 CANL;SEN K3 CANL;BMS–SEN · CAN_L
+vier knoten;CAN-Bus · drei Abschnitte;Datenbezug;Schwarz;0,5 mm²;BMS J3/2;SEN J3/1;BMS–SEN · CAN_GND
+vier knoten;CAN-Bus · drei Abschnitte;Daten · verdrilltes Paar;Weiß;0,5 mm²;SEN K3 CANH;AKT K3 CANH;SEN–AKT · CAN_H
+vier knoten;CAN-Bus · drei Abschnitte;Daten · verdrilltes Paar;Blau;0,5 mm²;SEN K3 CANL;AKT K3 CANL;SEN–AKT · CAN_L
+vier knoten;CAN-Bus · drei Abschnitte;Datenbezug;Schwarz;0,5 mm²;SEN J3/2;AKT J3/1;SEN–AKT · CAN_GND
+vier knoten;CAN-Bus · drei Abschnitte;Daten · verdrilltes Paar;Weiß;0,5 mm²;AKT K3 CANH;DASH K3 CANH;AKT–DASH · CAN_H
+vier knoten;CAN-Bus · drei Abschnitte;Daten · verdrilltes Paar;Blau;0,5 mm²;AKT K3 CANL;DASH K3 CANL;AKT–DASH · CAN_L
+vier knoten;CAN-Bus · drei Abschnitte;Datenbezug;Schwarz;0,5 mm²;AKT J3/2;DASH J3/1;AKT–DASH · CAN_GND
+sensor knoten;SEN · Flachband J5 ↔ X41;Steuerung;Grau, Rand rot;0,08 mm²;SEN J5/1;X41/1;SEN · TRIG
+sensor knoten;SEN · Flachband J5 ↔ X41;Messsignal;Grau;0,08 mm²;X41/2;SEN J5/2;SEN · ECHO
+sensor knoten;SEN · Flachband J5 ↔ X41;Daten · I²C;Grau;0,08 mm²;SEN J5/3;X41/3;SEN · SDA
+sensor knoten;SEN · Flachband J5 ↔ X41;Daten · I²C;Grau;0,08 mm²;SEN J5/4;X41/4;SEN · SCL
+sensor knoten;SEN · Flachband J5 ↔ X41;Messsignal;Grau;0,08 mm²;X41/5;SEN J5/5;SEN · DUNKEL
+sensor knoten;SEN · Flachband J5 ↔ X41;Messsignal;Grau;0,08 mm²;X41/6;SEN J5/6;SEN · IMPULS
+sensor knoten;SEN · Flachband J5 ↔ X41;Bezug;Grau;0,08 mm²;SEN J5/9;X41/9;SEN · 0V_P
+sensor knoten;SEN · Flachband J5 ↔ X41;Versorgung;Grau;0,08 mm²;SEN J5/10;X41/10;SEN · 3V3
+sensor knoten;SEN · Flachband J5 ↔ X41;Reserve · unbeschaltet;Grau;0,08 mm²;SEN J5/7;X41/7;SEN · NC7
+sensor knoten;SEN · Flachband J5 ↔ X41;Reserve · unbeschaltet;Grau;0,08 mm²;SEN J5/8;X41/8;SEN · NC8
+aktor knoten;AKT · Flachband J5 ↔ X21;Steuerung · PWM;Grau;0,08 mm²;AKT J5/3;X21/3;AKT · RECHTS
+aktor knoten;AKT · Flachband J5 ↔ X21;Steuerung · PWM;Grau;0,08 mm²;AKT J5/4;X21/4;AKT · LINKS
+aktor knoten;AKT · Flachband J5 ↔ X21;Rückmeldung;Grau;0,08 mm²;X21/5;AKT J5/5;AKT · RÜCK
+aktor knoten;AKT · Flachband J5 ↔ X21;Steuerung;Grau;0,08 mm²;AKT J5/6;X21/6;AKT · RELAIS
+aktor knoten;AKT · Flachband J5 ↔ X21;Bezug · auf AKT über F22;Grau;0,08 mm²;AKT J5/9;X21/9;AKT · 0V_P
+aktor knoten;AKT · Flachband J5 ↔ X21;Versorgung;Grau;0,08 mm²;AKT J5/10;X21/10;AKT · 3V3
+aktor knoten;AKT · Flachband J5 ↔ X21;Reserve · unbeschaltet;Grau, Rand rot;0,08 mm²;AKT J5/1;X21/1;AKT · NC1
+aktor knoten;AKT · Flachband J5 ↔ X21;Reserve · unbeschaltet;Grau;0,08 mm²;AKT J5/2;X21/2;AKT · NC2
+aktor knoten;AKT · Flachband J5 ↔ X21;Reserve · unbeschaltet;Grau;0,08 mm²;AKT J5/7;X21/7;AKT · NC7
+aktor knoten;AKT · Flachband J5 ↔ X21;Reserve · unbeschaltet;Grau;0,08 mm²;AKT J5/8;X21/8;AKT · NC8
+sensor;Externe Messfühler und Geber;Versorgung;Violett;0,25 mm²;J46/1;HC-SR04P VCC;US · 3V3
+sensor;Externe Messfühler und Geber;Steuerimpuls;Rosa;0,25 mm²;J46/2;HC-SR04P TRIG;US · TRIG
+sensor;Externe Messfühler und Geber;Messsignal;Grau;0,25 mm²;HC-SR04P ECHO;J46/3;US · ECHO
+sensor;Externe Messfühler und Geber;Bezug;Schwarz;0,25 mm²;J46/4;HC-SR04P GND;US · 0V_P
+sensor;Externe Messfühler und Geber;Versorgung · Option;Violett;0,25 mm²;J45/1;Drehzahlgeber 3V3;RPM · 3V3
+sensor;Externe Messfühler und Geber;Bezug · Option;Schwarz;0,25 mm²;J45/2;Drehzahlgeber 0V_P;RPM · 0V_P
+sensor;Externe Messfühler und Geber;Impulssignal · Option;Grau;0,25 mm²;Drehzahlgeber SIG;J45/3;RPM · IMPULS
+sensor;Externe Messfühler und Geber;Messsignal · Temperatur;Grau;0,25 mm²;J43/1 · R44 / U42/A0;RT41 · Messseite;NTC_RAUM
+sensor;Externe Messfühler und Geber;Fühlerrückleiter;Schwarz;0,25 mm²;RT41 · Rückseite;J43/2 · GND (0V_P);NTC_0V
+aktor;Wechsellasten · nur eine Last an J23;Last · Brückenausgang;Braun;1,5 mm²;J23 A;Motor A;Motor · M_A
+aktor;Wechsellasten · nur eine Last an J23;Last · Brückenausgang;Braun/Weiß;1,5 mm²;J23 B;Motor B;Motor · M_B
+aktor;Wechsellasten · nur eine Last an J23;Last · Brückenausgang;Braun;1,5 mm²;J23 A;D22 Anode → Streifen +;LED-Streifen · M_A
+aktor;Wechsellasten · nur eine Last an J23;Last · Brückenausgang;Braun/Weiß;1,5 mm²;J23 B;Streifen −;LED-Streifen · M_B
+aktor;Wechsellasten · nur eine Last an J23;Last · Brückenausgang;Braun;1,5 mm²;J23 A;Lampe · Anschluss A;Lampe 21 W · M_A
+aktor;Wechsellasten · nur eine Last an J23;Last · Brückenausgang;Braun/Weiß;1,5 mm²;J23 B;Lampe · Anschluss B;Lampe 21 W · M_B
+aktor;Relaislast · J24;Last · H4;Rot/Blau;1,5 mm²;J24 87;H4 Glühfaden 55 W;H4_87
+aktor;Relaislast · J24;Last · H4;Schwarz;1,5 mm²;J24 GND;H4 Masse;0V_P
+zwei;Freiverdrahtung · Knoten A;Lokale Versorgung;Rot/Weiß;0,25 mm²;A XIAO 5V;A CAN-Modul 5V;A · 5V
+zwei;Freiverdrahtung · Knoten A;Bezug;Schwarz;0,25 mm²;A XIAO GND;A CAN-Modul GND;A · GND
+zwei;Freiverdrahtung · Knoten A;Daten · SPI-Takt;Weiß/Schwarz;0,25 mm²;A XIAO D8;A CAN-Modul SCK;A · SCK
+zwei;Freiverdrahtung · Knoten A;Daten · SPI;Weiß/Rot;0,25 mm²;A XIAO D10;A CAN-Modul SDI;A · MOSI
+zwei;Freiverdrahtung · Knoten A;Daten · SPI;Weiß/Grau;0,25 mm²;A CAN-Modul SDO;A XIAO D9;A · MISO
+zwei;Freiverdrahtung · Knoten A;Steuerung · Auswahl;Rosa;0,25 mm²;A XIAO D3;A CAN-Modul nCS;A · nCS
+zwei;Freiverdrahtung · Knoten A;Signal · Interrupt;Grau;0,25 mm²;A CAN-Modul INT;A XIAO D2;A · INT
+zwei;Freiverdrahtung · Knoten A;Versorgung;Violett;0,25 mm²;A XIAO 3V3;A R1 Eingang;A · 3V3
+zwei;Freiverdrahtung · Knoten A;Last · LED;Rosa/Weiß;0,25 mm²;A R1 Ausgang;A LED Anode;A · LED_A
+zwei;Freiverdrahtung · Knoten A;Last · LED;Rosa;0,25 mm²;A LED Kathode;A XIAO D0;A · LED_K
+zwei;Freiverdrahtung · Knoten A;Versorgung;Violett;0,25 mm²;A XIAO 3V3;A R2 Eingang;A · 3V3
+zwei;Freiverdrahtung · Knoten A;Schaltsignal;Grau;0,25 mm²;A R2 Ausgang;A S1 Signalseite;A · TASTER
+zwei;Freiverdrahtung · Knoten A;Schaltsignal;Grau;0,25 mm²;A S1 Signalseite;A XIAO D1;A · TASTER
+zwei;Freiverdrahtung · Knoten A;Bezug;Schwarz;0,25 mm²;A S1 Rückseite;A XIAO GND;A · GND
+zwei;Freiverdrahtung · Knoten B;Lokale Versorgung;Rot/Weiß;0,25 mm²;B XIAO 5V;B CAN-Modul 5V;B · 5V
+zwei;Freiverdrahtung · Knoten B;Bezug;Schwarz;0,25 mm²;B XIAO GND;B CAN-Modul GND;B · GND
+zwei;Freiverdrahtung · Knoten B;Daten · SPI-Takt;Weiß/Schwarz;0,25 mm²;B XIAO D8;B CAN-Modul SCK;B · SCK
+zwei;Freiverdrahtung · Knoten B;Daten · SPI;Weiß/Rot;0,25 mm²;B XIAO D10;B CAN-Modul SDI;B · MOSI
+zwei;Freiverdrahtung · Knoten B;Daten · SPI;Weiß/Grau;0,25 mm²;B CAN-Modul SDO;B XIAO D9;B · MISO
+zwei;Freiverdrahtung · Knoten B;Steuerung · Auswahl;Rosa;0,25 mm²;B XIAO D3;B CAN-Modul nCS;B · nCS
+zwei;Freiverdrahtung · Knoten B;Signal · Interrupt;Grau;0,25 mm²;B CAN-Modul INT;B XIAO D2;B · INT
+zwei;Freiverdrahtung · Knoten B;Versorgung;Violett;0,25 mm²;B XIAO 3V3;B R1 Eingang;B · 3V3
+zwei;Freiverdrahtung · Knoten B;Last · LED;Rosa/Weiß;0,25 mm²;B R1 Ausgang;B LED Anode;B · LED_A
+zwei;Freiverdrahtung · Knoten B;Last · LED;Rosa;0,25 mm²;B LED Kathode;B XIAO D0;B · LED_K
+zwei;Freiverdrahtung · Knoten B;Versorgung;Violett;0,25 mm²;B XIAO 3V3;B R2 Eingang;B · 3V3
+zwei;Freiverdrahtung · Knoten B;Schaltsignal;Grau;0,25 mm²;B R2 Ausgang;B S1 Signalseite;B · TASTER
+zwei;Freiverdrahtung · Knoten B;Schaltsignal;Grau;0,25 mm²;B S1 Signalseite;B XIAO D1;B · TASTER
+zwei;Freiverdrahtung · Knoten B;Bezug;Schwarz;0,25 mm²;B S1 Rückseite;B XIAO GND;B · GND
+zwei;CAN-Bus · Zweiknotenaufbau;Daten · verdrilltes Paar;Weiß;0,5 mm²;A K3 CANH;B K3 CANH;A–B · CAN_H
+zwei;CAN-Bus · Zweiknotenaufbau;Daten · verdrilltes Paar;Blau;0,5 mm²;A K3 CANL;B K3 CANL;A–B · CAN_L
+zwei;CAN-Bus · Zweiknotenaufbau;Datenbezug;Schwarz;0,5 mm²;A Modul GND;B Modul GND;A–B · CAN_GND

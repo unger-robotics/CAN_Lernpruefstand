@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">I²C – zwei Leitungen für viele Bausteine</title>
+  <desc id="beschreibung">Wie liest der XIAO zwei Bytes aus dem Spannungsregister des INA226? Im Einzelaufbau des BMS sind D0 und D1 aktiv. D4 und D5 gehören zur Sensorvariante mit ADS1115. Bei A1 und A0 an Masse lautet die 7-Bit-Adresse 0x40. Der XIAO wählt Register 0x02 und liest nach einem wiederholten Start die zwei Bytes 0x25 und 0x80. Ein NACK des XIAO beendet die Leseanforderung.</desc>
+  <metadata>
+    <rdf:RDF>
+      <rdf:Description rdf:about="">
+        <dc:title>I²C – zwei Leitungen für viele Bausteine</dc:title>
+        <dc:language>de</dc:language>
+        <dc:date>2026-12-21</dc:date>
+        <dc:source>https://www.nxp.com/docs/en/user-guide/UM10204.pdf</dc:source>
+        <dc:source>https://www.ti.com/lit/ds/symlink/ina226.pdf</dc:source>
+        <dc:source>https://www.ti.com/lit/ds/symlink/ads1115.pdf</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/doku/schaltplan/Leitungsverzeichnis.csv</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/knoten/scripts/soll/verbindungen_soll.csv</dc:source>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs><linearGradient id="metall" x1="0" x2="0.9" y1="0" y2="1"><stop offset="0" stop-color="#f8fdff"/><stop offset="0.55" stop-color="#bad0de"/><stop offset="1" stop-color="#91acbf"/></linearGradient><linearGradient id="chip" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#28506e"/><stop offset="1" stop-color="#102c48"/></linearGradient><linearGradient id="platine" x1="0" x2="0.8" y1="0" y2="1"><stop offset="0" stop-color="#1592a3"/><stop offset="1" stop-color="#07506c"/></linearGradient></defs>
+  <g id="grundflaeche" inkscape:label="Grundfläche und Verbindungslinien" inkscape:groupmode="layer">
+    <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.6"/>
+  </g>
+  <g id="kopf" inkscape:label="Titel und Leitfrage" inkscape:groupmode="layer">
+    <text id="text-3" x="960" y="32" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.0" font-weight="700" text-anchor="middle" fill="#10588a" letter-spacing="2.4">CAN-LERNPRÜFSTAND    ·    INTER-INTEGRATED CIRCUIT    ·    05 / 05</text>
+    <text id="text-4" x="960" y="89" font-family="DejaVu Sans, Arial, sans-serif" font-size="60.0" font-weight="700" text-anchor="middle" fill="#09264d" letter-spacing="-1.05">I²C – zwei Leitungen für viele Bausteine</text>
+    <text id="text-5" x="960" y="131" font-family="DejaVu Sans, Arial, sans-serif" font-size="34.0" font-weight="700" text-anchor="middle" fill="#09264d">Wie liest der XIAO zwei Bytes aus dem Spannungsregister des INA226?</text>
+  </g>
+  <g id="quellen" inkscape:label="Quellen und Einordnung" inkscape:groupmode="layer">
+    <text id="text-7" x="26" y="1065" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="start" fill="#183c59">NXP (2021) · UM10204 § 3.1   |   TI (2026) · INA226, SBOS547C   |   Unger (2026) · 99915b2, J5/X11 und J5/X41</text>
+    <text id="text-8" x="1894" y="1065" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="end" fill="#183c59">Laborheft · S. 13–16 · V10 bis V12</text>
+  </g>
+  <g id="abschnitt-1" inkscape:label="1 · I²C am Einzelmodul" inkscape:groupmode="layer">
+    <rect x="24" y="150" width="608" height="450" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="60" cy="186" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-10" x="60" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+    <text id="text-11" x="97" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">I²C am Einzelmodul</text>
+    <rect x="44" y="221" width="568" height="231" rx="9" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+    <text id="text-12" x="326" y="252" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.24" font-weight="700" text-anchor="middle" fill="#183c59">3,3 V</text>
+    <path d="M264 268 L387 268" fill="none" stroke="#09264d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="264" cy="268" r="4" fill="#09264d" stroke="none" stroke-width="1.5"/>
+    <circle cx="387" cy="268" r="4" fill="#09264d" stroke="none" stroke-width="1.5"/>
+    <path d="M264 268 L264 348" fill="none" stroke="#09264d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="255.5" y="288" width="17" height="40" rx="0.6" fill="#ffffff" stroke="#09264d" stroke-width="2.6"/>
+    <path d="M387 268 L387 401" fill="none" stroke="#09264d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="378.5" y="288" width="17" height="40" rx="1" fill="#ffffff" stroke="#09264d" stroke-width="2.6"/>
+    <rect x="56" y="293" width="139" height="139" rx="8" fill="#ffffff" stroke="#82b7cf" stroke-width="1.8"/>
+    <text id="text-13" x="125.5" y="324" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#09264d">XIAO</text>
+    <text id="text-14" x="125.5" y="357" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.65" font-weight="700" text-anchor="middle" fill="#007489">D0 · J5/1</text>
+    <text id="text-15" x="125.5" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.65" font-weight="700" text-anchor="middle" fill="#10588a">D1 · J5/2</text>
+    <rect x="461" y="293" width="139" height="139" rx="8" fill="#ffffff" stroke="#82b7cf" stroke-width="1.8"/>
+    <text id="text-16" x="530.5" y="324" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#09264d">INA226</text>
+    <text id="text-17" x="530.5" y="357" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.54" font-weight="700" text-anchor="middle" fill="#007489">SDA</text>
+    <text id="text-18" x="530.5" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.62" font-weight="700" text-anchor="middle" fill="#10588a">SCL</text>
+    <path d="M195 348 L461 348" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M195 348 L461 348" fill="none" stroke="#007489" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M195 401 L461 401" fill="none" stroke="#10588a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="264" cy="348" r="5.5" fill="#007489" stroke="none" stroke-width="1.5"/>
+    <circle cx="387" cy="401" r="5.5" fill="#10588a" stroke="none" stroke-width="1.5"/>
+    <text id="text-19" x="326" y="337" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.62" font-weight="700" text-anchor="middle" fill="#007489">Daten</text>
+    <text id="text-20" x="326" y="391" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.9" font-weight="700" text-anchor="middle" fill="#10588a">Takt</text>
+    <text id="text-21" x="328" y="487" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">SDA führt die Daten, SCL den Takt.</text>
+    <text id="text-22" x="328" y="517" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">Pull-ups heben freie Leitungen auf 3,3 V.</text>
+    <text id="text-23" x="328" y="547" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">Variante ADS1115 mit Adresse 0x48</text>
+    <text id="text-24" x="328" y="577" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">D4 an J5/3 (SDA), D5 an J5/4 (SCL).</text>
+  </g>
+  <g id="abschnitt-2" inkscape:label="2 · Adresse und Richtung" inkscape:groupmode="layer">
+    <rect x="656" y="150" width="608" height="450" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="692" cy="186" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-26" x="692" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+    <text id="text-27" x="729" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Adresse und Richtung</text>
+    <text id="text-28" x="960" y="247" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#10588a">INA226 mit A1 und A0 an Masse</text>
+    <text id="text-29" x="878" y="289" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.19" font-weight="700" text-anchor="middle" fill="#183c59">7 Adressbits</text>
+    <text id="text-30" x="1102" y="289" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.63" font-weight="700" text-anchor="middle" fill="#183c59">R/W</text>
+    <rect x="693" y="303" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-31" x="718" y="338.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">1</text>
+    <rect x="746" y="303" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-32" x="771" y="338.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="799" y="303" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-33" x="824" y="338.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="852" y="303" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-34" x="877" y="338.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="905" y="303" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-35" x="930" y="338.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="958" y="303" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-36" x="983" y="338.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="1011" y="303" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-37" x="1036" y="338.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="1070" y="303" width="64" height="52" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-38" x="1102" y="338.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <text id="text-39" x="1198" y="338" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#09264d">0x80</text>
+    <rect x="693" y="369" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-40" x="718" y="404.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">1</text>
+    <rect x="746" y="369" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-41" x="771" y="404.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="799" y="369" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-42" x="824" y="404.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="852" y="369" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-43" x="877" y="404.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="905" y="369" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-44" x="930" y="404.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="958" y="369" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-45" x="983" y="404.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="1011" y="369" width="50" height="52" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-46" x="1036" y="404.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="1070" y="369" width="64" height="52" rx="5" fill="#007489" stroke="none" stroke-width="1.6"/>
+    <text id="text-47" x="1102" y="404.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+    <text id="text-48" x="1198" y="404" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#09264d">0x81</text>
+    <path d="M1144 329 L1149.6 329" fill="none" stroke="#183c59" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1156,329 1148,324.36 1148,333.64" fill="#183c59" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M1144 395 L1149.6 395" fill="none" stroke="#183c59" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1156,395 1148,390.36 1148,399.64" fill="#183c59" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    <text id="text-49" x="960" y="463" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">Die 7-Bit-Adresse bleibt 0x40.</text>
+    <rect x="676" y="484" width="568" height="98" rx="9" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-50" x="960" y="522" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.98" font-weight="700" text-anchor="middle" fill="#09264d">Das Richtungsbit ergänzt das Adressbyte.</text>
+    <text id="text-51" x="960" y="554" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0 für Schreiben und 1 für Lesen.</text>
+  </g>
+  <g id="abschnitt-3" inkscape:label="3 · Start, Daten und Stopp" inkscape:groupmode="layer">
+    <rect x="1288" y="150" width="608" height="450" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="1324" cy="186" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-53" x="1324" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+    <text id="text-54" x="1361" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Start, Daten und Stopp</text>
+    <g id="gruppe-55" inkscape:label="Startbedingung">
+      <rect x="1308" y="221" width="277" height="204" rx="9" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-56" x="1446.5" y="256" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.75" font-weight="700" text-anchor="middle" fill="#09264d">Start</text>
+      <text id="text-57" x="1321" y="305" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.64" font-weight="700" text-anchor="start" fill="#10588a">SCL</text>
+      <text id="text-58" x="1321" y="374" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.6" font-weight="700" text-anchor="start" fill="#007489">SDA</text>
+      <rect x="1452" y="270" width="44" height="138" rx="5" fill="#d7eae9" stroke="none" stroke-width="1.6"/>
+      <path d="M1377 285 h148 v33 h45" fill="none" stroke="#10588a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1377 351 h97 v36 h96" fill="none" stroke="#007489" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1474 277 L1474 399" fill="none" stroke="#758da4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+      <path d="M1474 353 L1474 376.4" fill="none" stroke="#d41435" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="1474,386 1480.96,374 1467.04,374" fill="#d41435" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <g id="gruppe-59" inkscape:label="Stoppbedingung">
+      <rect x="1599" y="221" width="277" height="204" rx="9" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-60" x="1737.5" y="256" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.06" font-weight="700" text-anchor="middle" fill="#09264d">Stopp</text>
+      <text id="text-61" x="1612" y="305" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.64" font-weight="700" text-anchor="start" fill="#10588a">SCL</text>
+      <text id="text-62" x="1612" y="374" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.6" font-weight="700" text-anchor="start" fill="#007489">SDA</text>
+      <rect x="1743" y="270" width="44" height="138" rx="5" fill="#d7eae9" stroke="none" stroke-width="1.6"/>
+      <path d="M1668 318 h45 v-33 h148" fill="none" stroke="#10588a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1668 387 h97 v-36 h96" fill="none" stroke="#007489" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1765 277 L1765 399" fill="none" stroke="#758da4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+      <path d="M1765 385 L1765 361.6" fill="none" stroke="#d41435" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="1765,352 1758.04,364 1771.96,364" fill="#d41435" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <text id="text-63" x="1592" y="463" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.25" font-weight="400" text-anchor="middle" fill="#09264d">Bei hohem SCL startet eine fallende SDA-Flanke</text>
+    <text id="text-64" x="1592" y="493" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.4" font-weight="400" text-anchor="middle" fill="#09264d">die Übertragung. Eine steigende beendet sie.</text>
+    <rect x="1308" y="513" width="568" height="70" rx="9" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-65" x="1592" y="542" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.16" font-weight="700" text-anchor="middle" fill="#09264d">Während eines Datenbits bleibt SDA stabil,</text>
+    <text id="text-66" x="1592" y="569" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="middle" fill="#09264d">solange SCL auf 1 liegt.</text>
+  </g>
+  <g id="abschnitt-4" inkscape:label="4 · Wer bestätigt das Byte?" inkscape:groupmode="layer">
+    <rect x="24" y="624" width="608" height="410" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="60" cy="660" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-68" x="60" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+    <text id="text-69" x="97" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Wer bestätigt das Byte?</text>
+    <rect x="44" y="697" width="568" height="169" rx="9" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+    <rect x="541.5" y="705" width="49" height="150" rx="5" fill="#c7e9e6" stroke="none" stroke-width="1.6"/>
+    <text id="text-70" x="55" y="770" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.64" font-weight="700" text-anchor="start" fill="#10588a">SCL</text>
+    <text id="text-71" x="55" y="834" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.6" font-weight="700" text-anchor="start" fill="#007489">SDA</text>
+    <text id="text-72" x="157.5" y="733" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.0" font-weight="700" text-anchor="middle" fill="#405f78">1</text>
+    <text id="text-73" x="208.5" y="733" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.0" font-weight="700" text-anchor="middle" fill="#405f78">2</text>
+    <text id="text-74" x="259.5" y="733" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.0" font-weight="700" text-anchor="middle" fill="#405f78">3</text>
+    <text id="text-75" x="310.5" y="733" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.0" font-weight="700" text-anchor="middle" fill="#405f78">4</text>
+    <text id="text-76" x="361.5" y="733" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.0" font-weight="700" text-anchor="middle" fill="#405f78">5</text>
+    <text id="text-77" x="412.5" y="733" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.0" font-weight="700" text-anchor="middle" fill="#405f78">6</text>
+    <text id="text-78" x="463.5" y="733" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.0" font-weight="700" text-anchor="middle" fill="#405f78">7</text>
+    <text id="text-79" x="514.5" y="733" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.0" font-weight="700" text-anchor="middle" fill="#405f78">8</text>
+    <text id="text-80" x="565.5" y="733" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.0" font-weight="700" text-anchor="middle" fill="#007489">9</text>
+    <path d="M119 788 H144.75 v-35 h25.5 v35 H195.75 v-35 h25.5 v35 H246.75 v-35 h25.5 v35 H297.75 v-35 h25.5 v35 H348.75 v-35 h25.5 v35 H399.75 v-35 h25.5 v35 H450.75 v-35 h25.5 v35 H501.75 v-35 h25.5 v35 H552.75 v-35 h25.5 v35 H598" fill="none" stroke="#10588a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M119 809 H183 V842 H598" fill="none" stroke="#007489" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text id="text-81" x="332" y="829" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.14" font-weight="700" text-anchor="middle" fill="#183c59">Adressbyte 0x80</text>
+    <text id="text-82" x="566" y="829" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.53" font-weight="700" text-anchor="middle" fill="#007489">ACK</text>
+    <text id="text-83" x="328" y="902" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.5" font-weight="400" text-anchor="middle" fill="#09264d">Beim 9. Takt bestätigt der Empfänger mit 0</text>
+    <text id="text-84" x="328" y="932" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.5" font-weight="400" text-anchor="middle" fill="#09264d">den Empfang (ACK). Bleibt SDA auf 1, gilt</text>
+    <text id="text-85" x="328" y="962" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.5" font-weight="400" text-anchor="middle" fill="#09264d">das als NACK. Damit meldet der XIAO nach</text>
+    <text id="text-86" x="328" y="992" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.5" font-weight="400" text-anchor="middle" fill="#09264d">dem letzten Byte das Ende des Lesens.</text>
+  </g>
+  <g id="abschnitt-5" inkscape:label="5 · Die Spannung aus Register 0x02 lesen" inkscape:groupmode="layer">
+    <rect x="656" y="624" width="1240" height="410" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="692" cy="660" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-88" x="692" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+    <text id="text-89" x="729" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Die Spannung aus Register 0x02 lesen</text>
+    <text id="text-90" x="1875" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="17.43" font-weight="700" text-anchor="end" fill="#405f78">V12 · Rechenbeispiel</text>
+    <text id="text-91" x="875" y="726" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#10588a">Register auswählen</text>
+    <path d="M680 742 L1069 742" fill="none" stroke="#399dc5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text id="text-92" x="1219.5" y="726" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#10588a">Richtung wechseln</text>
+    <path d="M1082 742 L1356 742" fill="none" stroke="#399dc5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text id="text-93" x="1617" y="726" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#10588a">Zwei Bytes empfangen</text>
+    <path d="M1369 742 L1864 742" fill="none" stroke="#399dc5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="677" y="757" width="82" height="61" rx="5" fill="#e6edfc" stroke="none" stroke-width="1.6"/>
+    <text id="text-94" x="718" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#09264d">Start</text>
+    <rect x="763" y="757" width="86" height="61" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-95" x="806" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10588a">0x80</text>
+    <rect x="853" y="757" width="64" height="61" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-96" x="885" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#007489">ACK</text>
+    <rect x="921" y="757" width="86" height="61" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-97" x="964" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10588a">0x02</text>
+    <rect x="1011" y="757" width="64" height="61" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-98" x="1043" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#007489">ACK</text>
+    <rect x="1079" y="757" width="124" height="61" rx="5" fill="#e6edfc" stroke="none" stroke-width="1.6"/>
+    <text id="text-99" x="1141" y="794.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="16.79" font-weight="700" text-anchor="middle" fill="#09264d">Start erneut</text>
+    <rect x="1207" y="757" width="87" height="61" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-100" x="1250.5" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10588a">0x81</text>
+    <rect x="1298" y="757" width="64" height="61" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-101" x="1330" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#007489">ACK</text>
+    <rect x="1366" y="757" width="97" height="61" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-102" x="1414.5" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#007489">0x25</text>
+    <rect x="1467" y="757" width="75" height="61" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-103" x="1504.5" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10588a">ACK</text>
+    <rect x="1546" y="757" width="96" height="61" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-104" x="1594" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#007489">0x80</text>
+    <rect x="1646" y="757" width="106" height="61" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-105" x="1699" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10588a">NACK</text>
+    <rect x="1756" y="757" width="114" height="61" rx="5" fill="#e6edfc" stroke="none" stroke-width="1.6"/>
+    <text id="text-106" x="1813" y="795.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#09264d">Stopp</text>
+    <path d="M682 836 L1856.6 836" fill="none" stroke="#007489" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1867,836 1854,828.46 1854,843.54" fill="#007489" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="700" y="856" width="29" height="25" rx="4" fill="#dceffa" stroke="#a8c7d9" stroke-width="1"/>
+    <text id="text-107" x="742" y="877" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.5" font-weight="700" text-anchor="start" fill="#183c59">XIAO legt SDA fest</text>
+    <rect x="1082" y="856" width="29" height="25" rx="4" fill="#d7f2ef" stroke="#a8c7d9" stroke-width="1"/>
+    <text id="text-108" x="1124" y="877" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.5" font-weight="700" text-anchor="start" fill="#183c59">INA226 legt SDA fest</text>
+    <rect x="1475" y="856" width="29" height="25" rx="4" fill="#e6edfc" stroke="#a8c7d9" stroke-width="1"/>
+    <text id="text-109" x="1517" y="877" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.5" font-weight="700" text-anchor="start" fill="#183c59">Busbedingung des XIAO</text>
+    <text id="text-110" x="1276" y="928" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">V10 · i liest 0xFE (54 49). V12 · v liest 0x02. Die 12,00 V sind ein Rechenwert.</text>
+    <rect x="676" y="957" width="1199" height="56" rx="10" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-111" x="1275.5" y="993.75" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#007489">9 600 × 1,25 mV = 12,00 V   ·   Entwurf 0x300, Byte 2 und 3 = E0 2E</text>
+  </g>
+  <g id="verbindungen" inkscape:label="Leserichtung" inkscape:groupmode="layer">
+    <path d="M632 186 L656 186" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="656" cy="186" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <path d="M1264 186 L1288 186" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1288" cy="186" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <path d="M960 600 L960 624" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="960" cy="624" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <path d="M632 660 L656 660" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="656" cy="660" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+  </g>
+</svg>

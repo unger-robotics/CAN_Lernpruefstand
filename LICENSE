@@ -15,6 +15,9 @@ Fremde Bestandteile mit eigener Lizenz
                                 gepatchte Kopie
   firmware/src/can/generiert/,  erzeugt mit cantools (MIT, Erik Moqvist),
   firmware/can_4k/generiert/    Lizenzkopf in den Dateien
+  Laborheft/latex/              Satzvorlage, Logo und QR-Code von Jan Unger nach
+                                Laborheft/latex/LICENSE-Vorlage; Schriften
+                                Dritter in fonts/, Lizenztexte daneben
 
 Herstellerunterlagen (Datenblätter, Zeichnungen, Footprints) gehören nicht
 dazu und liegen nicht im Repository; siehe VEROEFFENTLICHUNG.md.

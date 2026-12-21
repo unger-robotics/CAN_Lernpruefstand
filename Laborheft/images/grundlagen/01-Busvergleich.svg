@@ -1,0 +1,383 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">CAN 2.0B, CAN FD, SPI und I²C</title>
+  <desc id="beschreibung">Welche Signale lassen sich heute messen und welche gehören zum Ausbau? Geplanter Datenweg von U41 bis zur Anzeige. Im A/B-Labor sendet 0x120 ein Lebenszeichen. Im Vier-Knoten-Entwurf trägt 0x300 die Spannung im dritten und vierten Byte. V12 übt die Umrechnung offline.</desc>
+  <metadata>
+    <rdf:RDF>
+      <rdf:Description rdf:about="">
+        <dc:title>CAN 2.0B, CAN FD, SPI und I²C</dc:title>
+        <dc:language>de</dc:language>
+        <dc:date>2026-12-21</dc:date>
+        <dc:source>https://www.ti.com/lit/ds/symlink/ina226.pdf</dc:source>
+        <dc:source>https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/External-CAN-FD-Controller-with-SPI-Interface-DS20006027B.pdf</dc:source>
+        <dc:source>https://www.can-cia.org/can-knowledge/can-cc</dc:source>
+        <dc:source>https://can-cia.org/can-knowledge/can-fd-the-basic-idea</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/src/can/lab_can.dbc</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/can_4k/pruefstand_4k.dbc</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/doku/schaltplan/Leitungsverzeichnis.csv</dc:source>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs><linearGradient id="metall" x1="0" x2="0.9" y1="0" y2="1"><stop offset="0" stop-color="#f8fdff"/><stop offset="0.55" stop-color="#bad0de"/><stop offset="1" stop-color="#91acbf"/></linearGradient><linearGradient id="chip" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#28506e"/><stop offset="1" stop-color="#102c48"/></linearGradient><linearGradient id="platine" x1="0" x2="0.8" y1="0" y2="1"><stop offset="0" stop-color="#1592a3"/><stop offset="1" stop-color="#07506c"/></linearGradient></defs>
+  <g id="grundflaeche" inkscape:label="Grundfläche und Verbindungslinien" inkscape:groupmode="layer">
+    <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.6"/>
+  </g>
+  <g id="kopf" inkscape:label="Titel und Leitfrage" inkscape:groupmode="layer">
+    <text id="text-3" x="960" y="32" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.0" font-weight="700" text-anchor="middle" fill="#10588a" letter-spacing="2.4">CAN-LERNPRÜFSTAND    ·    ÜBERBLICK    ·    01 / 05</text>
+    <text id="text-4" x="960" y="89" font-family="DejaVu Sans, Arial, sans-serif" font-size="60.0" font-weight="700" text-anchor="middle" fill="#09264d" letter-spacing="-1.05">CAN 2.0B, CAN FD, SPI und I²C</text>
+    <text id="text-5" x="960" y="131" font-family="DejaVu Sans, Arial, sans-serif" font-size="34.0" font-weight="700" text-anchor="middle" fill="#09264d">Welche Signale lassen sich heute messen und welche gehören zum Ausbau?</text>
+  </g>
+  <g id="quellen" inkscape:label="Quellen und Einordnung" inkscape:groupmode="layer">
+    <text id="text-7" x="26" y="1065" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="start" fill="#183c59">Unger (2026) · CAN_Lernpruefstand, 99915b2 · lab_can.dbc und pruefstand_4k.dbc   |   TI (2026) · INA226, Register 0x02</text>
+    <text id="text-8" x="1894" y="1065" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="end" fill="#183c59">Laborheft · S. 4–5, 12 und 16 · V01–02, V09, V12</text>
+  </g>
+  <g id="abschnitt-1" inkscape:label="1 · Vom Messbaustein zur Anzeige im Vier-Knoten-Entwurf" inkscape:groupmode="layer">
+    <rect x="24" y="150" width="1872" height="418" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="60" cy="186" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-10" x="60" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+    <text id="text-11" x="97" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Vom Messbaustein zur Anzeige im Vier-Knoten-Entwurf</text>
+    <text id="text-12" x="1875" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="17.29" font-weight="700" text-anchor="end" fill="#405f78">Geplanter Weg · V12 als Rechenaufgabe</text>
+    <g id="gruppe-13" inkscape:label="INA226">
+      <rect x="51" y="224" width="284" height="243" rx="12" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+      <g id="gruppe-14" inkscape:label="Messmodul mit Shunt · schematisch" transform="translate(193 306) scale(0.87)">
+        <rect x="-102" y="-68" width="204" height="136" rx="11" fill="url(#platine)" stroke="#09264d" stroke-width="2.5"/>
+        <circle cx="-72" cy="54" r="6" fill="#09264d" stroke="#efd192" stroke-width="4"/>
+        <circle cx="-43" cy="54" r="6" fill="#09264d" stroke="#efd192" stroke-width="4"/>
+        <circle cx="-14" cy="54" r="6" fill="#09264d" stroke="#efd192" stroke-width="4"/>
+        <circle cx="15" cy="54" r="6" fill="#09264d" stroke="#efd192" stroke-width="4"/>
+        <circle cx="44" cy="54" r="6" fill="#09264d" stroke="#efd192" stroke-width="4"/>
+        <circle cx="73" cy="54" r="6" fill="#09264d" stroke="#efd192" stroke-width="4"/>
+        <rect x="-94" y="-56" width="50" height="45" rx="5" fill="#66c9cb" stroke="#09264d" stroke-width="2"/>
+        <circle cx="-70" cy="-34" r="14" fill="url(#metall)" stroke="#09264d" stroke-width="1.2"/>
+        <path d="M-76 -27 L-64 -41" fill="none" stroke="#09264d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-94" y="-7" width="50" height="45" rx="5" fill="#66c9cb" stroke="#09264d" stroke-width="2"/>
+        <circle cx="-70" cy="15" r="14" fill="url(#metall)" stroke="#09264d" stroke-width="1.2"/>
+        <path d="M-76 22 L-64 8" fill="none" stroke="#09264d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-43 -29 L-24 -29" fill="none" stroke="#80cbcf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-24 -29 L-12 -29" fill="none" stroke="#80cbcf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-12 -29 L22 -29" fill="none" stroke="#80cbcf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-43 29 L-24 29" fill="none" stroke="#80cbcf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-24 29 L-12 29" fill="none" stroke="#80cbcf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-12 29 L22 29" fill="none" stroke="#80cbcf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-30" y="-45" width="35" height="86" rx="3" fill="url(#metall)" stroke="#09264d" stroke-width="2"/>
+        <rect x="-30" y="-29" width="35" height="54" rx="2" fill="#314963" stroke="#09264d" stroke-width="1"/>
+        <g id="gruppe-15" inkscape:label="Integrierter Schaltkreis" transform="translate(52 -1) scale(0.64)">
+          <rect x="-54" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+          <path d="M-52 -54 L-44 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-54" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+          <path d="M-52 53 L-44 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-30" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+          <path d="M-28 -54 L-20 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-30" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+          <path d="M-28 53 L-20 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-6" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+          <path d="M-4 -54 L4 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-6" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+          <path d="M-4 53 L4 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="18" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+          <path d="M20 -54 L28 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="18" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+          <path d="M20 53 L28 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="42" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+          <path d="M44 -54 L52 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="42" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+          <path d="M44 53 L52 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-66" y="-40" width="132" height="82" rx="8" fill="url(#chip)" stroke="#09264d" stroke-width="2.3"/>
+          <rect x="-61" y="-35" width="122" height="69" rx="6" fill="none" stroke="#62829a" stroke-width="1"/>
+          <circle cx="-51" cy="23" r="5" fill="#87a8bb" stroke="#09264d" stroke-width="1"/>
+          <path d="M-34.32 -11 L34.32 -11" fill="none" stroke="#98b9ce" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-34.32 -1 L34.32 -1" fill="none" stroke="#98b9ce" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-34.32 9 L11.88 9" fill="none" stroke="#98b9ce" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <rect x="12" y="-60" width="16" height="10" rx="1" fill="#e8c794" stroke="#09264d" stroke-width="1"/>
+        <rect x="40" y="-60" width="16" height="10" rx="1" fill="#e8c794" stroke="#09264d" stroke-width="1"/>
+        <rect x="68" y="-60" width="16" height="10" rx="1" fill="#e8c794" stroke="#09264d" stroke-width="1"/>
+      </g>
+      <text id="text-16" x="193" y="411" font-family="DejaVu Sans, Arial, sans-serif" font-size="28.0" font-weight="700" text-anchor="middle" fill="#09264d">INA226</text>
+      <text id="text-17" x="193" y="445" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.5" font-weight="400" text-anchor="middle" fill="#183c59">misst die Spannung</text>
+    </g>
+    <g id="gruppe-18" inkscape:label="XIAO ESP32-S3">
+      <rect x="428" y="224" width="284" height="243" rx="12" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+      <g id="gruppe-19" inkscape:label="XIAO ESP32-S3 · Darstellung vereinfacht" transform="translate(574 306) scale(0.81)">
+        <rect x="-105" y="-80" width="210" height="160" rx="11" fill="url(#platine)" stroke="#09264d" stroke-width="2.8"/>
+        <rect x="-95" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="-86" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M-86 -58 L-86 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-66.5" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="-57.5" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M-57.5 -58 L-57.5 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-38" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="-29" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M-29 -58 L-29 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-9.5" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="-0.5" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M-0.5 -58 L-0.5 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="19" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="28" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M28 -58 L28 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="47.5" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="56.5" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M56.5 -58 L56.5 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="76" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="85" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M85 -58 L85 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-95" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="-86" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M-86 58 L-86 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-66.5" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="-57.5" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M-57.5 58 L-57.5 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-38" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="-29" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M-29 58 L-29 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-9.5" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="-0.5" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M-0.5 58 L-0.5 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="19" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="28" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M28 58 L28 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="47.5" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="56.5" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M56.5 58 L56.5 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="76" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+        <circle cx="85" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+        <path d="M85 58 L85 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-25" y="-45" width="111" height="90" rx="5" fill="url(#metall)" stroke="#09264d" stroke-width="2"/>
+        <rect x="-20" y="-40" width="101" height="80" rx="2" fill="none" stroke="#7894a7" stroke-width="1"/>
+        <text id="text-20" x="30" y="-3" font-family="DejaVu Sans, Arial, sans-serif" font-size="16.32" font-weight="700" text-anchor="middle" fill="#0a3b5f">ESP32</text>
+        <text id="text-21" x="30" y="19" font-family="DejaVu Sans, Arial, sans-serif" font-size="15.09" font-weight="700" text-anchor="middle" fill="#0a3b5f">S3</text>
+        <rect x="-116" y="-33" width="56" height="66" rx="6" fill="url(#metall)" stroke="#09264d" stroke-width="2"/>
+        <rect x="-117" y="-27" width="10" height="54" rx="5" fill="#09264d" stroke="none" stroke-width="1.6"/>
+        <path d="M-112 -18 L-112 17" fill="none" stroke="#7aa7bb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-93" y="-45" width="24" height="18" rx="3" fill="url(#metall)" stroke="#09264d" stroke-width="1.5"/>
+        <circle cx="-81" cy="-36" r="6" fill="#09264d" stroke="none" stroke-width="1.5"/>
+        <rect x="-53" y="-48" width="19" height="12" rx="1" fill="#eff7ff" stroke="#09264d" stroke-width="1"/>
+        <rect x="-51" y="-46" width="9" height="8" rx="1" fill="#daa957" stroke="none" stroke-width="1.6"/>
+        <rect x="-93" y="27" width="24" height="18" rx="3" fill="url(#metall)" stroke="#09264d" stroke-width="1.5"/>
+        <circle cx="-81" cy="36" r="6" fill="#09264d" stroke="none" stroke-width="1.5"/>
+        <rect x="-53" y="36" width="19" height="12" rx="1" fill="#eff7ff" stroke="#09264d" stroke-width="1"/>
+        <rect x="-51" y="38" width="9" height="8" rx="1" fill="#daa957" stroke="none" stroke-width="1.6"/>
+        <rect x="-52" y="-22" width="18" height="44" rx="2" fill="url(#chip)" stroke="#09264d" stroke-width="1"/>
+        <path d="M-57 -12 L-52 -12" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-34 -12 L-29 -12" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-57 0 L-52 0" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-34 0 L-29 0" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-57 12 L-52 12" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-34 12 L-29 12" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text id="text-22" x="570" y="411" font-family="DejaVu Sans, Arial, sans-serif" font-size="28.0" font-weight="700" text-anchor="middle" fill="#09264d">XIAO ESP32-S3</text>
+      <text id="text-23" x="570" y="445" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.5" font-weight="400" text-anchor="middle" fill="#183c59">rechnet in mV um</text>
+    </g>
+    <g id="gruppe-24" inkscape:label="MCP2518FD">
+      <rect x="808" y="224" width="284" height="243" rx="12" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+      <g id="gruppe-25" inkscape:label="Integrierter Schaltkreis" transform="translate(950 306) scale(1)">
+        <rect x="-78" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-76 -54 L-68 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-78" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-76 53 L-68 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-54" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-52 -54 L-44 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-54" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-52 53 L-44 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-30" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-28 -54 L-20 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-30" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-28 53 L-20 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-6" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-4 -54 L4 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-6" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-4 53 L4 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="18" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M20 -54 L28 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="18" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M20 53 L28 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="42" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M44 -54 L52 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="42" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M44 53 L52 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="66" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M68 -54 L76 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="66" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M68 53 L76 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-90" y="-40" width="180" height="82" rx="8" fill="url(#chip)" stroke="#09264d" stroke-width="2.3"/>
+        <rect x="-85" y="-35" width="170" height="69" rx="6" fill="none" stroke="#62829a" stroke-width="1"/>
+        <circle cx="-75" cy="23" r="5" fill="#87a8bb" stroke="#09264d" stroke-width="1"/>
+        <text id="text-26" x="0" y="6" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.0" font-weight="700" text-anchor="middle" fill="#e1f3fc">MCP2518FD</text>
+      </g>
+      <text id="text-27" x="950" y="411" font-family="DejaVu Sans, Arial, sans-serif" font-size="28.0" font-weight="700" text-anchor="middle" fill="#09264d">MCP2518FD</text>
+      <text id="text-28" x="950" y="445" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.5" font-weight="400" text-anchor="middle" fill="#183c59">bildet den CAN-Rahmen</text>
+    </g>
+    <g id="gruppe-29" inkscape:label="Transceiver">
+      <rect x="1186" y="224" width="284" height="243" rx="12" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+      <g id="gruppe-30" inkscape:label="Integrierter Schaltkreis" transform="translate(1328 306) scale(1.02)">
+        <rect x="-42" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-40 -54 L-32 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-42" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-40 53 L-32 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-18" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-16 -54 L-8 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-18" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M-16 53 L-8 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="6" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M8 -54 L16 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="6" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M8 53 L16 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="30" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M32 -54 L40 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="30" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+        <path d="M32 53 L40 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-54" y="-40" width="108" height="82" rx="8" fill="url(#chip)" stroke="#09264d" stroke-width="2.3"/>
+        <rect x="-49" y="-35" width="98" height="69" rx="6" fill="none" stroke="#62829a" stroke-width="1"/>
+        <circle cx="-39" cy="23" r="5" fill="#87a8bb" stroke="#09264d" stroke-width="1"/>
+        <text id="text-31" x="0" y="6" font-family="DejaVu Sans, Arial, sans-serif" font-size="16.0" font-weight="700" text-anchor="middle" fill="#e1f3fc">CAN</text>
+      </g>
+      <text id="text-32" x="1328" y="411" font-family="DejaVu Sans, Arial, sans-serif" font-size="28.0" font-weight="700" text-anchor="middle" fill="#09264d">Transceiver</text>
+      <text id="text-33" x="1328" y="445" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.5" font-weight="400" text-anchor="middle" fill="#183c59">erzeugt die Buspegel</text>
+    </g>
+    <g id="gruppe-34" inkscape:label="Empfangsknoten">
+      <rect x="1563" y="224" width="284" height="243" rx="12" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+      <g id="gruppe-35" inkscape:label="Anzeige am Empfangsknoten" transform="translate(1705 303) scale(0.92)">
+        <rect x="-20" y="39" width="40" height="29" rx="3" fill="url(#metall)" stroke="#09264d" stroke-width="2"/>
+        <rect x="-66" y="65" width="132" height="9" rx="3" fill="url(#metall)" stroke="#09264d" stroke-width="2"/>
+        <rect x="-110" y="-65" width="220" height="119" rx="10" fill="url(#chip)" stroke="#09264d" stroke-width="3"/>
+        <rect x="-100" y="-55" width="200" height="93" rx="5" fill="#e5f7fa" stroke="#7ba3bc" stroke-width="2"/>
+        <text id="text-36" x="0" y="1" font-family="DejaVu Sans, Arial, sans-serif" font-size="41.0" font-weight="700" text-anchor="middle" fill="#09264d">12,00 V</text>
+        <rect x="-79" y="15" width="9" height="10" rx="2" fill="#007489" stroke="none" stroke-width="1.6"/>
+        <rect x="-66.7" y="15" width="9" height="10" rx="2" fill="#007489" stroke="none" stroke-width="1.6"/>
+        <rect x="-54.4" y="15" width="9" height="10" rx="2" fill="#007489" stroke="none" stroke-width="1.6"/>
+        <rect x="-42.1" y="15" width="9" height="10" rx="2" fill="#007489" stroke="none" stroke-width="1.6"/>
+        <rect x="-29.8" y="15" width="9" height="10" rx="2" fill="#007489" stroke="none" stroke-width="1.6"/>
+        <rect x="-17.5" y="15" width="9" height="10" rx="2" fill="#007489" stroke="none" stroke-width="1.6"/>
+        <rect x="-5.2" y="15" width="9" height="10" rx="2" fill="#007489" stroke="none" stroke-width="1.6"/>
+        <rect x="7.1" y="15" width="9" height="10" rx="2" fill="#007489" stroke="none" stroke-width="1.6"/>
+        <rect x="19.4" y="15" width="9" height="10" rx="2" fill="#007489" stroke="none" stroke-width="1.6"/>
+        <rect x="31.7" y="15" width="9" height="10" rx="2" fill="#007489" stroke="none" stroke-width="1.6"/>
+        <rect x="44" y="15" width="9" height="10" rx="2" fill="#bdd7e5" stroke="none" stroke-width="1.6"/>
+        <rect x="56.3" y="15" width="9" height="10" rx="2" fill="#bdd7e5" stroke="none" stroke-width="1.6"/>
+        <rect x="68.6" y="15" width="9" height="10" rx="2" fill="#bdd7e5" stroke="none" stroke-width="1.6"/>
+        <circle cx="88" cy="46" r="3" fill="#a1eece" stroke="none" stroke-width="1.5"/>
+      </g>
+      <text id="text-37" x="1705" y="411" font-family="DejaVu Sans, Arial, sans-serif" font-size="27.44" font-weight="700" text-anchor="middle" fill="#09264d">Empfangsknoten</text>
+      <text id="text-38" x="1705" y="445" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.5" font-weight="400" text-anchor="middle" fill="#183c59">liest Byte 2 und 3</text>
+    </g>
+    <g id="gruppe-39" inkscape:label="Verbindung 1">
+      <text id="text-40" x="381.5" y="290" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#007489">I²C</text>
+      <path d="M333.5 323 L415.9 323" fill="none" stroke="#007489" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="429.5,323 412.5,313.14 412.5,332.86" fill="#007489" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <g id="gruppe-41" inkscape:label="Verbindung 2">
+      <text id="text-42" x="760" y="290" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#007489">SPI</text>
+      <path d="M712 323 L794.4 323" fill="none" stroke="#007489" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="808,323 791,313.14 791,332.86" fill="#007489" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <g id="gruppe-43" inkscape:label="Verbindung 3">
+      <text id="text-44" x="1139" y="290" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#007489">TXCAN</text>
+      <path d="M1091 323 L1173.4 323" fill="none" stroke="#007489" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="1187,323 1170,313.14 1170,332.86" fill="#007489" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <g id="gruppe-45" inkscape:label="Verbindung 4">
+      <text id="text-46" x="1516.5" y="290" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#007489">CAN</text>
+      <path d="M1469.5 313 L1551.3 313" fill="none" stroke="#007489" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="1562.5,313 1548.5,304.88 1548.5,321.12" fill="#007489" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M1469.5 336 L1551.3 336" fill="none" stroke="#10588a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="1562.5,336 1548.5,327.88 1548.5,344.12" fill="#10588a" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <rect x="51" y="484" width="1141" height="63" rx="10" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <rect x="1205" y="484" width="642" height="63" rx="10" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-47" x="621" y="525" font-family="DejaVu Sans, Arial, sans-serif" font-size="27.0" font-weight="700" text-anchor="middle" fill="#09264d">Am Tisch prüft V09 den Weg vom Taster an A zur LED an B.</text>
+    <text id="text-48" x="1526" y="525" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#09264d">0x120 und 0x121 sind Lebenszeichen.</text>
+  </g>
+  <g id="abschnitt-2" inkscape:label="2 · Woran lassen sich die vier Verfahren unterscheiden?" inkscape:groupmode="layer">
+    <rect x="24" y="593" width="1240" height="441" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="60" cy="629" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-50" x="60" y="639" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+    <text id="text-51" x="97" y="639" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Woran lassen sich die vier Verfahren unterscheiden?</text>
+    <rect x="45" y="664" width="191" height="49" rx="5" fill="#c7e9f4" stroke="none" stroke-width="1.6"/>
+    <text id="text-52" x="57" y="697" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="start" fill="#09264d">Verfahren</text>
+    <rect x="240" y="664" width="291" height="49" rx="5" fill="#c7e9f4" stroke="none" stroke-width="1.6"/>
+    <text id="text-53" x="252" y="697" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="start" fill="#09264d">Signalleitungen</text>
+    <rect x="535" y="664" width="329" height="49" rx="5" fill="#c7e9f4" stroke="none" stroke-width="1.6"/>
+    <text id="text-54" x="547" y="697" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="start" fill="#09264d">Auswahl und Zugriff</text>
+    <rect x="868" y="664" width="371" height="49" rx="5" fill="#c7e9f4" stroke="none" stroke-width="1.6"/>
+    <text id="text-55" x="880" y="697" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="start" fill="#09264d">Datenübertragung</text>
+    <g id="gruppe-56" inkscape:label="CAN 2.0B">
+      <rect x="45" y="718" width="191" height="68" rx="6" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+      <text id="text-57" x="58" y="762" font-family="DejaVu Sans, Arial, sans-serif" font-size="27.0" font-weight="700" text-anchor="start" fill="#09264d">CAN 2.0B</text>
+      <rect x="240" y="718" width="291" height="68" rx="6" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+      <text id="text-58" x="252" y="745" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="start" fill="#09264d">CAN_H und CAN_L</text>
+      <text id="text-59" x="252" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#183c59">High-Speed-CAN</text>
+      <rect x="535" y="718" width="329" height="68" rx="6" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+      <text id="text-60" x="547" y="745" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.77" font-weight="700" text-anchor="start" fill="#09264d">Kennung mit 11 oder 29 Bit</text>
+      <text id="text-61" x="547" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#183c59">Priorität bei gleichem Start</text>
+      <rect x="868" y="718" width="371" height="68" rx="6" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+      <text id="text-62" x="880" y="745" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="start" fill="#09264d">0–8 Byte pro Datenrahmen</text>
+      <text id="text-63" x="880" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#183c59">eine Bitrate im Rahmen</text>
+    </g>
+    <g id="gruppe-64" inkscape:label="CAN FD">
+      <rect x="45" y="791" width="191" height="68" rx="6" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+      <text id="text-65" x="58" y="835" font-family="DejaVu Sans, Arial, sans-serif" font-size="27.0" font-weight="700" text-anchor="start" fill="#09264d">CAN FD</text>
+      <rect x="240" y="791" width="291" height="68" rx="6" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-66" x="252" y="818" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="start" fill="#09264d">CAN_H und CAN_L</text>
+      <text id="text-67" x="252" y="845" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#183c59">High-Speed-CAN</text>
+      <rect x="535" y="791" width="329" height="68" rx="6" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-68" x="547" y="818" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.77" font-weight="700" text-anchor="start" fill="#09264d">Kennung mit 11 oder 29 Bit</text>
+      <text id="text-69" x="547" y="845" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#183c59">wie bei klassischem CAN</text>
+      <rect x="868" y="791" width="371" height="68" rx="6" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-70" x="880" y="818" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.02" font-weight="700" text-anchor="start" fill="#09264d">bis 64 Byte pro Datenrahmen</text>
+      <text id="text-71" x="880" y="845" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#183c59">Datenphase optional schneller</text>
+    </g>
+    <g id="gruppe-72" inkscape:label="SPI">
+      <rect x="45" y="864" width="191" height="68" rx="6" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+      <text id="text-73" x="58" y="908" font-family="DejaVu Sans, Arial, sans-serif" font-size="27.0" font-weight="700" text-anchor="start" fill="#007489">SPI</text>
+      <rect x="240" y="864" width="291" height="68" rx="6" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+      <text id="text-74" x="252" y="891" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="start" fill="#09264d">SCK, CS, MOSI, MISO</text>
+      <text id="text-75" x="252" y="918" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.62" font-weight="400" text-anchor="start" fill="#183c59">hier in der 4-Draht-Variante</text>
+      <rect x="535" y="864" width="329" height="68" rx="6" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+      <text id="text-76" x="547" y="891" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.92" font-weight="700" text-anchor="start" fill="#09264d">eigene Auswahlleitung CS</text>
+      <text id="text-77" x="547" y="918" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#183c59">für den jeweiligen Baustein</text>
+      <rect x="868" y="864" width="371" height="68" rx="6" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+      <text id="text-78" x="880" y="891" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="start" fill="#09264d">Senden und Empfangen</text>
+      <text id="text-79" x="880" y="918" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#183c59">gleichzeitig möglich</text>
+    </g>
+    <g id="gruppe-80" inkscape:label="I²C">
+      <rect x="45" y="937" width="191" height="68" rx="6" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+      <text id="text-81" x="58" y="981" font-family="DejaVu Sans, Arial, sans-serif" font-size="27.0" font-weight="700" text-anchor="start" fill="#007489">I²C</text>
+      <rect x="240" y="937" width="291" height="68" rx="6" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-82" x="252" y="964" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="start" fill="#09264d">SCL und SDA</text>
+      <text id="text-83" x="252" y="991" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#183c59">Takt und Daten</text>
+      <rect x="535" y="937" width="329" height="68" rx="6" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-84" x="547" y="964" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="start" fill="#09264d">Adresse des Bausteins</text>
+      <text id="text-85" x="547" y="991" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#183c59">meist 7 Bit</text>
+      <rect x="868" y="937" width="371" height="68" rx="6" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-86" x="880" y="964" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="start" fill="#09264d">8 Datenbits und ein Takt</text>
+      <text id="text-87" x="880" y="991" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="start" fill="#183c59">für die Bestätigung</text>
+    </g>
+  </g>
+  <g id="abschnitt-3" inkscape:label="3 · 12,00 V im Datenfeld" inkscape:groupmode="layer">
+    <rect x="1288" y="593" width="608" height="441" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="1324" cy="629" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-89" x="1324" y="639" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+    <text id="text-90" x="1361" y="639" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">12,00 V im Datenfeld</text>
+    <text id="text-91" x="1592" y="692" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.0" font-weight="700" text-anchor="middle" fill="#10588a">BMS_STROM · 8 Byte · Entwurf</text>
+    <rect x="1308" y="711" width="568" height="93" rx="9" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-92" x="1414" y="744" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.06" font-weight="700" text-anchor="middle" fill="#183c59">CAN-ID</text>
+    <text id="text-93" x="1586" y="744" font-family="DejaVu Sans, Arial, sans-serif" font-size="17.92" font-weight="700" text-anchor="middle" fill="#183c59">Byte 2</text>
+    <text id="text-94" x="1769" y="744" font-family="DejaVu Sans, Arial, sans-serif" font-size="17.92" font-weight="700" text-anchor="middle" fill="#183c59">Byte 3</text>
+    <text id="text-95" x="1414" y="785" font-family="DejaVu Sans, Arial, sans-serif" font-size="26.67" font-weight="700" text-anchor="middle" fill="#09264d">0x300</text>
+    <text id="text-96" x="1586" y="785" font-family="DejaVu Sans, Arial, sans-serif" font-size="28.24" font-weight="700" text-anchor="middle" fill="#09264d">0xE0</text>
+    <text id="text-97" x="1769" y="785" font-family="DejaVu Sans, Arial, sans-serif" font-size="28.24" font-weight="700" text-anchor="middle" fill="#09264d">0x2E</text>
+    <path d="M1503 727 L1503 788" fill="none" stroke="#96c5da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1676 727 L1676 788" fill="none" stroke="#96c5da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text id="text-98" x="1592" y="842" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">I²C liefert 25 80. Das ergibt 9 600 Schritte.</text>
+    <text id="text-99" x="1592" y="874" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">9 600 × 1,25 mV = 12 000 mV.</text>
+    <text id="text-100" x="1592" y="924" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#09264d">12 000 = 0x2EE0</text>
+    <rect x="1308" y="949" width="568" height="63" rx="10" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-101" x="1592" y="989.25" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#007489">CAN · 1 mV je Schritt · E0 vor 2E</text>
+  </g>
+  <g id="verbindungen" inkscape:label="Leserichtung" inkscape:groupmode="layer">
+    <path d="M480 568 L480 593" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="480" cy="593" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <path d="M1264 630 L1288 630" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1288" cy="630" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+  </g>
+</svg>

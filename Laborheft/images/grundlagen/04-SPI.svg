@@ -1,0 +1,373 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">SPI – vier Leitungen zum CAN-Controller</title>
+  <desc id="beschreibung">Wie schreibt der XIAO ESP32-S3 Daten in den MCP2518FD? Die Pfeile zeigen die Richtung der vier SPI-Signale am Prüfstand. Das Zeitdiagramm zeigt das erste Byte 0x24 eines beispielhaften Schreibbefehls im Modus 0. Es folgen die unteren acht Adressbits und die Daten.</desc>
+  <metadata>
+    <rdf:RDF>
+      <rdf:Description rdf:about="">
+        <dc:title>SPI – vier Leitungen zum CAN-Controller</dc:title>
+        <dc:language>de</dc:language>
+        <dc:date>2026-12-21</dc:date>
+        <dc:source>https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/External-CAN-FD-Controller-with-SPI-Interface-DS20006027B.pdf</dc:source>
+        <dc:source>https://www.analog.com/en/resources/analog-dialogue/articles/2018/08/13/15/31/introduction-to-spi-interface.html</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/knoten/scripts/soll/verbindungen_soll.csv</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/lib_fd/ACAN2517FD/src/ACAN2517FD.cpp</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/docs/benutzerinfo.md</dc:source>
+        <dc:source>https://github.com/unger-robotics/CAN_Lernpruefstand/blob/99915b2e5e8250b8a20ea34ee9397cf2bd62e019/firmware/src/diag/sendezug.cpp</dc:source>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs><linearGradient id="metall" x1="0" x2="0.9" y1="0" y2="1"><stop offset="0" stop-color="#f8fdff"/><stop offset="0.55" stop-color="#bad0de"/><stop offset="1" stop-color="#91acbf"/></linearGradient><linearGradient id="chip" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#28506e"/><stop offset="1" stop-color="#102c48"/></linearGradient><linearGradient id="platine" x1="0" x2="0.8" y1="0" y2="1"><stop offset="0" stop-color="#1592a3"/><stop offset="1" stop-color="#07506c"/></linearGradient></defs>
+  <g id="grundflaeche" inkscape:label="Grundfläche und Verbindungslinien" inkscape:groupmode="layer">
+    <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.6"/>
+  </g>
+  <g id="kopf" inkscape:label="Titel und Leitfrage" inkscape:groupmode="layer">
+    <text id="text-3" x="960" y="32" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.0" font-weight="700" text-anchor="middle" fill="#10588a" letter-spacing="2.4">CAN-LERNPRÜFSTAND    ·    SERIAL PERIPHERAL INTERFACE    ·    04 / 05</text>
+    <text id="text-4" x="960" y="89" font-family="DejaVu Sans, Arial, sans-serif" font-size="60.0" font-weight="700" text-anchor="middle" fill="#09264d" letter-spacing="-1.05">SPI – vier Leitungen zum CAN-Controller</text>
+    <text id="text-5" x="960" y="131" font-family="DejaVu Sans, Arial, sans-serif" font-size="34.0" font-weight="700" text-anchor="middle" fill="#09264d">Wie schreibt der XIAO ESP32-S3 Daten in den MCP2518FD?</text>
+  </g>
+  <g id="quellen" inkscape:label="Quellen und Einordnung" inkscape:groupmode="layer">
+    <text id="text-7" x="26" y="1065" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="start" fill="#183c59">Microchip (2020) · MCP2518FD, Kap. 4   |   Unger (2026) · 99915b2, Verbindungen V0.2 und ACAN2517FD.cpp</text>
+    <text id="text-8" x="1894" y="1065" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="end" fill="#183c59">Laborheft · S. 6–7 · V03 und V04</text>
+  </g>
+  <g id="abschnitt-1" inkscape:label="1 · Anschlüsse am Prüfstand" inkscape:groupmode="layer">
+    <rect x="24" y="150" width="608" height="450" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="60" cy="186" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-10" x="60" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+    <text id="text-11" x="97" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Anschlüsse am Prüfstand</text>
+    <rect x="44" y="221" width="568" height="278" rx="9" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+    <g id="gruppe-12" inkscape:label="XIAO ESP32-S3 · Darstellung vereinfacht" transform="translate(153 277) scale(0.52)">
+      <rect x="-105" y="-80" width="210" height="160" rx="11" fill="url(#platine)" stroke="#09264d" stroke-width="2.8"/>
+      <rect x="-95" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="-86" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M-86 -58 L-86 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-66.5" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="-57.5" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M-57.5 -58 L-57.5 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-38" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="-29" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M-29 -58 L-29 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-9.5" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="-0.5" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M-0.5 -58 L-0.5 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="19" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="28" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M28 -58 L28 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="47.5" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="56.5" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M56.5 -58 L56.5 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="76" y="-79" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="85" cy="-69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M85 -58 L85 -47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-95" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="-86" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M-86 58 L-86 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-66.5" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="-57.5" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M-57.5 58 L-57.5 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-38" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="-29" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M-29 58 L-29 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-9.5" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="-0.5" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M-0.5 58 L-0.5 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="19" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="28" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M28 58 L28 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="47.5" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="56.5" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M56.5 58 L56.5 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="76" y="59" width="18" height="20" rx="3" fill="#efca7f" stroke="#09264d" stroke-width="1"/>
+      <circle cx="85" cy="69" r="5.3" fill="#09264d" stroke="#ffdea3" stroke-width="1"/>
+      <path d="M85 58 L85 47" fill="none" stroke="#76cdca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-25" y="-45" width="111" height="90" rx="5" fill="url(#metall)" stroke="#09264d" stroke-width="2"/>
+      <rect x="-20" y="-40" width="101" height="80" rx="2" fill="none" stroke="#7894a7" stroke-width="1"/>
+      <text id="text-13" x="30" y="-3" font-family="DejaVu Sans, Arial, sans-serif" font-size="16.32" font-weight="700" text-anchor="middle" fill="#0a3b5f">ESP32</text>
+      <text id="text-14" x="30" y="19" font-family="DejaVu Sans, Arial, sans-serif" font-size="15.09" font-weight="700" text-anchor="middle" fill="#0a3b5f">S3</text>
+      <rect x="-116" y="-33" width="56" height="66" rx="6" fill="url(#metall)" stroke="#09264d" stroke-width="2"/>
+      <rect x="-117" y="-27" width="10" height="54" rx="5" fill="#09264d" stroke="none" stroke-width="1.6"/>
+      <path d="M-112 -18 L-112 17" fill="none" stroke="#7aa7bb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-93" y="-45" width="24" height="18" rx="3" fill="url(#metall)" stroke="#09264d" stroke-width="1.5"/>
+      <circle cx="-81" cy="-36" r="6" fill="#09264d" stroke="none" stroke-width="1.5"/>
+      <rect x="-53" y="-48" width="19" height="12" rx="1" fill="#eff7ff" stroke="#09264d" stroke-width="1"/>
+      <rect x="-51" y="-46" width="9" height="8" rx="1" fill="#daa957" stroke="none" stroke-width="1.6"/>
+      <rect x="-93" y="27" width="24" height="18" rx="3" fill="url(#metall)" stroke="#09264d" stroke-width="1.5"/>
+      <circle cx="-81" cy="36" r="6" fill="#09264d" stroke="none" stroke-width="1.5"/>
+      <rect x="-53" y="36" width="19" height="12" rx="1" fill="#eff7ff" stroke="#09264d" stroke-width="1"/>
+      <rect x="-51" y="38" width="9" height="8" rx="1" fill="#daa957" stroke="none" stroke-width="1.6"/>
+      <rect x="-52" y="-22" width="18" height="44" rx="2" fill="url(#chip)" stroke="#09264d" stroke-width="1"/>
+      <path d="M-57 -12 L-52 -12" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-34 -12 L-29 -12" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-57 0 L-52 0" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-34 0 L-29 0" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-57 12 L-52 12" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-34 12 L-29 12" fill="none" stroke="#bad0de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="gruppe-15" inkscape:label="Integrierter Schaltkreis" transform="translate(501 277) scale(0.62)">
+      <rect x="-78" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M-76 -54 L-68 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-78" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M-76 53 L-68 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-54" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M-52 -54 L-44 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-54" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M-52 53 L-44 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-30" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M-28 -54 L-20 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-30" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M-28 53 L-20 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-6" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M-4 -54 L4 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-6" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M-4 53 L4 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="18" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M20 -54 L28 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="18" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M20 53 L28 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="42" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M44 -54 L52 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="42" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M44 53 L52 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="66" y="-61" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M68 -54 L76 -54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="66" y="32" width="12" height="29" rx="2" fill="url(#metall)" stroke="#09264d" stroke-width="1.4"/>
+      <path d="M68 53 L76 53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-90" y="-40" width="180" height="82" rx="8" fill="url(#chip)" stroke="#09264d" stroke-width="2.3"/>
+      <rect x="-85" y="-35" width="170" height="69" rx="6" fill="none" stroke="#62829a" stroke-width="1"/>
+      <circle cx="-75" cy="23" r="5" fill="#87a8bb" stroke="#09264d" stroke-width="1"/>
+      <text id="text-16" x="0" y="6" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.0" font-weight="700" text-anchor="middle" fill="#e1f3fc">MCP2518FD</text>
+    </g>
+    <text id="text-17" x="153" y="348" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.0" font-weight="700" text-anchor="middle" fill="#09264d">XIAO ESP32-S3</text>
+    <text id="text-18" x="501" y="348" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.0" font-weight="700" text-anchor="middle" fill="#09264d">MCP2518FD</text>
+    <g id="gruppe-19" inkscape:label="SCK · D8 · J4/2">
+      <text id="text-20" x="153" y="382" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.65" font-weight="700" text-anchor="middle" fill="#09264d">D8 · J4/2</text>
+      <text id="text-21" x="501" y="382" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.41" font-weight="700" text-anchor="middle" fill="#09264d">SCK</text>
+      <path d="M216 374 L428.4 374" fill="none" stroke="#10588a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="438,374 426,367.04 426,380.96" fill="#10588a" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="284" y="359" width="88" height="30" rx="4" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-22" x="328" y="382" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.41" font-weight="700" text-anchor="middle" fill="#10588a">SCK</text>
+    </g>
+    <g id="gruppe-23" inkscape:label="MOSI · D10 · J4/3">
+      <text id="text-24" x="153" y="415" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.45" font-weight="700" text-anchor="middle" fill="#09264d">D10 · J4/3</text>
+      <text id="text-25" x="501" y="415" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.6" font-weight="700" text-anchor="middle" fill="#09264d">SDI</text>
+      <path d="M216 407 L428.4 407" fill="none" stroke="#10588a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="438,407 426,400.04 426,413.96" fill="#10588a" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="284" y="392" width="88" height="30" rx="4" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-26" x="328" y="415" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.67" font-weight="700" text-anchor="middle" fill="#10588a">MOSI</text>
+    </g>
+    <g id="gruppe-27" inkscape:label="MISO · D9 · J4/4">
+      <text id="text-28" x="153" y="448" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.65" font-weight="700" text-anchor="middle" fill="#09264d">D9 · J4/4</text>
+      <text id="text-29" x="501" y="448" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.41" font-weight="700" text-anchor="middle" fill="#09264d">SDO</text>
+      <path d="M438 440 L225.6 440" fill="none" stroke="#007489" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="216,440 228,446.96 228,433.04" fill="#007489" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="284" y="425" width="88" height="30" rx="4" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-30" x="328" y="448" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.67" font-weight="700" text-anchor="middle" fill="#007489">MISO</text>
+    </g>
+    <g id="gruppe-31" inkscape:label="nCS · D3 · J4/5">
+      <text id="text-32" x="153" y="481" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.65" font-weight="700" text-anchor="middle" fill="#09264d">D3 · J4/5</text>
+      <text id="text-33" x="501" y="481" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.7" font-weight="700" text-anchor="middle" fill="#09264d">nCS</text>
+      <path d="M216 473 L428.4 473" fill="none" stroke="#10588a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="438,473 426,466.04 426,479.96" fill="#10588a" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="284" y="458" width="88" height="30" rx="4" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+      <text id="text-34" x="328" y="481" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.7" font-weight="700" text-anchor="middle" fill="#10588a">nCS</text>
+    </g>
+    <text id="text-35" x="328" y="535" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.8" font-weight="400" text-anchor="middle" fill="#09264d">J4/1 ist Masse. J4/6 führt INT zu D2.</text>
+    <text id="text-36" x="328" y="566" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.8" font-weight="400" text-anchor="middle" fill="#09264d">Ein niedriger Pegel an nCS wählt den Chip.</text>
+  </g>
+  <g id="abschnitt-2" inkscape:label="2 · Aufgabe jeder Leitung" inkscape:groupmode="layer">
+    <rect x="656" y="150" width="608" height="450" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="692" cy="186" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-38" x="692" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+    <text id="text-39" x="729" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Aufgabe jeder Leitung</text>
+    <rect x="676" y="221" width="568" height="70" rx="8" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-40" x="737" y="265" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.31" font-weight="700" text-anchor="middle" fill="#10588a">SCK</text>
+    <path d="M797 232 L797 280" fill="none" stroke="#90bfd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text id="text-41" x="813" y="249" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.7" font-weight="400" text-anchor="start" fill="#09264d">Der XIAO erzeugt den Takt.</text>
+    <text id="text-42" x="813" y="276" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.96" font-weight="400" text-anchor="start" fill="#09264d">Er bestimmt das Übertragungstempo.</text>
+    <rect x="676" y="298" width="568" height="70" rx="8" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-43" x="737" y="342" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.2" font-weight="700" text-anchor="middle" fill="#007489">CS</text>
+    <path d="M797 309 L797 357" fill="none" stroke="#90bfd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text id="text-44" x="813" y="326" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.7" font-weight="400" text-anchor="start" fill="#09264d">Chip Select wählt den Baustein aus.</text>
+    <text id="text-45" x="813" y="353" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.7" font-weight="400" text-anchor="start" fill="#09264d">Beim MCP2518FD ist CS aktiv bei 0.</text>
+    <rect x="676" y="375" width="568" height="70" rx="8" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-46" x="737" y="419" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.24" font-weight="700" text-anchor="middle" fill="#10588a">MOSI</text>
+    <path d="M797 386 L797 434" fill="none" stroke="#90bfd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text id="text-47" x="813" y="403" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.7" font-weight="400" text-anchor="start" fill="#09264d">Der XIAO sendet Befehle und Daten</text>
+    <text id="text-48" x="813" y="430" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.68" font-weight="400" text-anchor="start" fill="#09264d">zum Eingang SDI des CAN-Controllers.</text>
+    <rect x="676" y="452" width="568" height="70" rx="8" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-49" x="737" y="496" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.24" font-weight="700" text-anchor="middle" fill="#007489">MISO</text>
+    <path d="M797 463 L797 511" fill="none" stroke="#90bfd1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text id="text-50" x="813" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.7" font-weight="400" text-anchor="start" fill="#09264d">Der Ausgang SDO liefert Daten vom</text>
+    <text id="text-51" x="813" y="507" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.7" font-weight="400" text-anchor="start" fill="#09264d">CAN-Controller zurück zum XIAO.</text>
+    <text id="text-52" x="960" y="565" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.21" font-weight="700" text-anchor="middle" fill="#09264d">Vollduplex erlaubt Senden und Lesen zugleich.</text>
+  </g>
+  <g id="abschnitt-3" inkscape:label="3 · Welcher SPI-Modus passt?" inkscape:groupmode="layer">
+    <rect x="1288" y="150" width="608" height="450" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="1324" cy="186" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-54" x="1324" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+    <text id="text-55" x="1361" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Welcher SPI-Modus passt?</text>
+    <text id="text-56" x="1312" y="244" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.7" font-weight="400" text-anchor="start" fill="#09264d">CPOL legt den Ruhepegel des Takts fest.</text>
+    <text id="text-57" x="1312" y="273" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.7" font-weight="400" text-anchor="start" fill="#09264d">CPHA wählt die erste oder zweite Taktflanke</text>
+    <text id="text-58" x="1312" y="302" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.7" font-weight="400" text-anchor="start" fill="#09264d">zum Einlesen eines Bits.</text>
+    <rect x="1308" y="326" width="108" height="37" rx="5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+    <text id="text-59" x="1362" y="352.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#ffffff">Modus</text>
+    <rect x="1420" y="326" width="112" height="37" rx="5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+    <text id="text-60" x="1476" y="352.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#ffffff">CPOL</text>
+    <rect x="1536" y="326" width="112" height="37" rx="5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+    <text id="text-61" x="1592" y="352.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#ffffff">CPHA</text>
+    <rect x="1652" y="326" width="220" height="37" rx="5" fill="#10588a" stroke="none" stroke-width="1.6"/>
+    <text id="text-62" x="1762" y="352.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#ffffff">Einlesen</text>
+    <rect x="1308" y="367" width="108" height="37" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-63" x="1362" y="393.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#007489">0</text>
+    <rect x="1420" y="367" width="112" height="37" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-64" x="1476" y="393.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#007489">0</text>
+    <rect x="1536" y="367" width="112" height="37" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-65" x="1592" y="393.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#007489">0</text>
+    <rect x="1652" y="367" width="220" height="37" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-66" x="1762" y="393.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.86" font-weight="700" text-anchor="middle" fill="#007489">steigende Flanke</text>
+    <rect x="1308" y="408" width="108" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-67" x="1362" y="434.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#09264d">1</text>
+    <rect x="1420" y="408" width="112" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-68" x="1476" y="434.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="1536" y="408" width="112" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-69" x="1592" y="434.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="middle" fill="#09264d">1</text>
+    <rect x="1652" y="408" width="220" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-70" x="1762" y="434.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="middle" fill="#09264d">fallende Flanke</text>
+    <rect x="1308" y="449" width="108" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-71" x="1362" y="475.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#09264d">2</text>
+    <rect x="1420" y="449" width="112" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-72" x="1476" y="475.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="middle" fill="#09264d">1</text>
+    <rect x="1536" y="449" width="112" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-73" x="1592" y="475.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="1652" y="449" width="220" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-74" x="1762" y="475.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="middle" fill="#09264d">fallende Flanke</text>
+    <rect x="1308" y="490" width="108" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-75" x="1362" y="516.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#09264d">3</text>
+    <rect x="1420" y="490" width="112" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-76" x="1476" y="516.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="middle" fill="#09264d">1</text>
+    <rect x="1536" y="490" width="112" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-77" x="1592" y="516.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="middle" fill="#09264d">1</text>
+    <rect x="1652" y="490" width="220" height="37" rx="5" fill="#f0f7fb" stroke="none" stroke-width="1.6"/>
+    <text id="text-78" x="1762" y="516.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="400" text-anchor="middle" fill="#09264d">steigende Flanke</text>
+    <text id="text-79" x="1592" y="565" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#007489">Der FD-Treiber nutzt Modus 0.</text>
+  </g>
+  <g id="abschnitt-4" inkscape:label="4 · Schreiben in den Speicher" inkscape:groupmode="layer">
+    <rect x="24" y="624" width="608" height="410" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="60" cy="660" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-81" x="60" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+    <text id="text-82" x="97" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Schreiben in den Speicher</text>
+    <text id="text-83" x="328" y="722" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" fill="#10588a">Beispiel für die RAM-Adresse 0x400</text>
+    <rect x="47" y="748" width="32.3" height="44" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-84" x="63.15" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="82.3" y="748" width="32.3" height="44" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-85" x="98.45" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="117.6" y="748" width="32.3" height="44" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-86" x="133.75" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">1</text>
+    <rect x="152.9" y="748" width="32.3" height="44" rx="5" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-87" x="169.05" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="188.2" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-88" x="204.35" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="223.5" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-89" x="239.65" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">1</text>
+    <rect x="258.8" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-90" x="274.95" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="294.1" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-91" x="310.25" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="329.4" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-92" x="345.55" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="364.7" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-93" x="380.85" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="400" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-94" x="416.15" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="435.3" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-95" x="451.45" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="470.6" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-96" x="486.75" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="505.9" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-97" x="522.05" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="541.2" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-98" x="557.35" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <rect x="576.5" y="748" width="32.3" height="44" rx="5" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-99" x="592.65" y="778.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <text id="text-100" x="116" y="823" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#007489">Befehl</text>
+    <text id="text-101" x="400" y="823" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10588a">12 Bit Adresse</text>
+    <text id="text-102" x="116" y="852" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.69" font-weight="400" text-anchor="middle" fill="#183c59">4 Bit</text>
+    <text id="text-103" x="400" y="852" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.74" font-weight="400" text-anchor="middle" fill="#183c59">0x400</text>
+    <rect x="44" y="873" width="568" height="53" rx="10" fill="#dceffa" stroke="none" stroke-width="1.6"/>
+    <text id="text-104" x="328" y="907.9" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.59" font-weight="700" text-anchor="middle" fill="#09264d">Die ersten zwei Bytes sind 0x24 und 0x00.</text>
+    <text id="text-105" x="328" y="961" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">V04 · Die Pufferadresse kann wechseln.</text>
+    <text id="text-106" x="328" y="992" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="middle" fill="#09264d">Ab Byte 2 bei A nach AA 07 00 00 suchen.</text>
+  </g>
+  <g id="abschnitt-5" inkscape:label="5 · Das erste Byte am Oszilloskop" inkscape:groupmode="layer">
+    <rect x="656" y="624" width="1240" height="410" rx="13" fill="#ffffff" stroke="#399dc5" stroke-width="1.9"/>
+    <circle cx="692" cy="660" r="24" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-108" x="692" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="29.0" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+    <text id="text-109" x="729" y="670" font-family="DejaVu Sans, Arial, sans-serif" font-size="30.0" font-weight="700" text-anchor="start" fill="#09264d">Das erste Byte am Oszilloskop</text>
+    <text id="text-110" x="1875" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="17.42" font-weight="700" text-anchor="end" fill="#405f78">Modus 0  ·  Ausschnitt aus einem Schreibzugriff</text>
+    <rect x="676" y="697" width="1199" height="226" rx="10" fill="#eaf6fa" stroke="none" stroke-width="1.6"/>
+    <text id="text-111" x="696" y="746" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.58" font-weight="700" text-anchor="start" fill="#09264d">nCS</text>
+    <path d="M791 753 L1844 753" fill="none" stroke="#afcddd" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+    <text id="text-112" x="696" y="809" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.36" font-weight="700" text-anchor="start" fill="#09264d">SCK</text>
+    <path d="M791 816 L1844 816" fill="none" stroke="#afcddd" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+    <text id="text-113" x="696" y="876" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.45" font-weight="700" text-anchor="start" fill="#09264d">MOSI</text>
+    <path d="M791 883 L1844 883" fill="none" stroke="#afcddd" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+    <path d="M792 722 H810 V753 H1842" fill="none" stroke="#10588a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M914 767 L914 890" fill="none" stroke="#759cba" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+    <text id="text-114" x="914" y="912" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <path d="M1031 767 L1031 890" fill="none" stroke="#759cba" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+    <text id="text-115" x="1031" y="912" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <path d="M1148 767 L1148 890" fill="none" stroke="#759cba" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+    <text id="text-116" x="1148" y="912" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="middle" fill="#09264d">1</text>
+    <path d="M1265 767 L1265 890" fill="none" stroke="#759cba" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+    <text id="text-117" x="1265" y="912" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <path d="M1382 767 L1382 890" fill="none" stroke="#759cba" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+    <text id="text-118" x="1382" y="912" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <path d="M1499 767 L1499 890" fill="none" stroke="#759cba" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+    <text id="text-119" x="1499" y="912" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="middle" fill="#09264d">1</text>
+    <path d="M1616 767 L1616 890" fill="none" stroke="#759cba" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+    <text id="text-120" x="1616" y="912" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <path d="M1733 767 L1733 890" fill="none" stroke="#759cba" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+    <text id="text-121" x="1733" y="912" font-family="DejaVu Sans, Arial, sans-serif" font-size="23.0" font-weight="700" text-anchor="middle" fill="#09264d">0</text>
+    <path d="M792 816 H914 v-31 h58.5 v31 H1031 v-31 h58.5 v31 H1148 v-31 h58.5 v31 H1265 v-31 h58.5 v31 H1382 v-31 h58.5 v31 H1499 v-31 h58.5 v31 H1616 v-31 h58.5 v31 H1733 v-31 h58.5 v31 H1842" fill="none" stroke="#10588a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M830 883 H1089.5 V852 H1206.5 V883 H1440.5 V852 H1557.5 V883 H1842" fill="none" stroke="#007489" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="914" cy="800.5" r="4.8" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <circle cx="914" cy="883" r="5.6" fill="#d41435" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="1031" cy="800.5" r="4.8" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <circle cx="1031" cy="883" r="5.6" fill="#d41435" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="1148" cy="800.5" r="4.8" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <circle cx="1148" cy="852" r="5.6" fill="#d41435" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="1265" cy="800.5" r="4.8" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <circle cx="1265" cy="883" r="5.6" fill="#d41435" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="1382" cy="800.5" r="4.8" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <circle cx="1382" cy="883" r="5.6" fill="#d41435" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="1499" cy="800.5" r="4.8" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <circle cx="1499" cy="852" r="5.6" fill="#d41435" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="1616" cy="800.5" r="4.8" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <circle cx="1616" cy="883" r="5.6" fill="#d41435" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="1733" cy="800.5" r="4.8" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <circle cx="1733" cy="883" r="5.6" fill="#d41435" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="1851" cy="753" r="2" fill="#405f78" stroke="none" stroke-width="1.5"/>
+    <circle cx="1858" cy="753" r="2" fill="#405f78" stroke="none" stroke-width="1.5"/>
+    <circle cx="1865" cy="753" r="2" fill="#405f78" stroke="none" stroke-width="1.5"/>
+    <circle cx="1851" cy="816" r="2" fill="#405f78" stroke="none" stroke-width="1.5"/>
+    <circle cx="1858" cy="816" r="2" fill="#405f78" stroke="none" stroke-width="1.5"/>
+    <circle cx="1865" cy="816" r="2" fill="#405f78" stroke="none" stroke-width="1.5"/>
+    <circle cx="1851" cy="883" r="2" fill="#405f78" stroke="none" stroke-width="1.5"/>
+    <circle cx="1858" cy="883" r="2" fill="#405f78" stroke="none" stroke-width="1.5"/>
+    <circle cx="1865" cy="883" r="2" fill="#405f78" stroke="none" stroke-width="1.5"/>
+    <circle cx="699" cy="953" r="5.8" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <text id="text-122" x="717" y="961" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="400" text-anchor="start" fill="#183c59">Steigende SCK-Flanken · 0010 0100 = 0x24 · Das höchstwertige Bit steht vorn.</text>
+    <rect x="676" y="974" width="1199" height="44" rx="10" fill="#d7f2ef" stroke="none" stroke-width="1.6"/>
+    <text id="text-123" x="1275.5" y="1004.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" fill="#09264d">V03 · Reset mit 800 kHz · Betrieb mit 16 MHz · 8 Takte dauern im Betrieb 500 ns.</text>
+  </g>
+  <g id="verbindungen" inkscape:label="Leserichtung" inkscape:groupmode="layer">
+    <path d="M632 186 L656 186" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="656" cy="186" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <path d="M1264 186 L1288 186" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1288" cy="186" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <path d="M960 600 L960 624" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="960" cy="624" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+    <path d="M632 660 L656 660" fill="none" stroke="#d41435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="656" cy="660" r="6" fill="#d41435" stroke="none" stroke-width="1.5"/>
+  </g>
+</svg>

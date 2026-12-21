@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<title>V06b · Eine Kennung am Signal erkennen</title><desc>Welche beiden Bits unterscheiden das Basisformat vom erweiterten Format? Für eine reale zweite Aufnahme ist bei unveränderter A/B-Firmware ein CAN-Testsender nötig. Nur am getrennten Tischbus und ohne dritten Abschluss anschließen. Mit 1 Mbit/s einmal 0x1EA80001 als erweiterten Classic-Datenrahmen mit acht Byte 0x55 senden. Beide Zeilen zeigen einzeln gesendete Rahmen.</desc>
+<g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
+<rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text id="text2" x="960" y="36" font-size="19.27" font-weight="700" text-anchor="middle" fill="#165B90">CAN-LERNPRÜFSTAND     ·     V06b     ·     CAN 2.0B · ZUSATZ</text>
+<text id="text3" x="960" y="99" font-size="48.11" font-weight="700" text-anchor="middle" fill="#09264D">Eine Kennung am Signal erkennen</text>
+<text id="text4" x="960" y="144" font-size="28.1" font-weight="700" text-anchor="middle" fill="#153850">Welche beiden Bits unterscheiden das Basisformat vom erweiterten Format?</text>
+</g>
+<g id="Ebene2" inkscape:groupmode="layer" inkscape:label="Messpunkte">
+<rect id="rect5" x="30" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle6" cx="68" cy="207" r="23" fill="#CF173A"/>
+<text id="text7" x="68" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+<text id="text8" x="105" y="218" font-size="26.51" font-weight="700" text-anchor="start" fill="#09264D">Messpunkte</text>
+<rect id="rect9" x="41" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text10" x="55" y="282.5" font-size="24.06" font-weight="400" text-anchor="start" fill="#153850">CH1 CAN_H, CH2 CAN_L an K3. GND an TP1.</text>
+<text id="text11" x="55" y="310.5" font-size="22.64" font-weight="400" text-anchor="start" fill="#153850">Differenz CH1 − CH2.</text>
+</g>
+<g id="Ebene3" inkscape:groupmode="layer" inkscape:label="Auslösung">
+<rect id="rect12" x="658" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle13" cx="696" cy="207" r="23" fill="#CF173A"/>
+<text id="text14" x="696" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<text id="text15" x="733" y="218" font-size="27.67" font-weight="700" text-anchor="start" fill="#09264D">Auslösung</text>
+<rect id="rect16" x="669" y="240" width="582" height="96" rx="7" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text17" x="683" y="282.5" font-size="22.27" font-weight="400" text-anchor="start" fill="#153850">In V06 an A z auslösen. Auf 0x7AA triggern,</text>
+<text id="text18" x="683" y="310.5" font-size="22.36" font-weight="400" text-anchor="start" fill="#153850">danach den ersten Rahmenstart suchen.</text>
+<polyline id="polyline19" points="634,206 658,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle20" cx="658" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene4" inkscape:groupmode="layer" inkscape:label="Einstellung">
+<rect id="rect21" x="1286" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle22" cx="1324" cy="207" r="23" fill="#CF173A"/>
+<text id="text23" x="1324" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+<text id="text24" x="1361" y="218" font-size="26.72" font-weight="700" text-anchor="start" fill="#09264D">Einstellung</text>
+<rect id="rect25" x="1297" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text26" x="1311" y="282.5" font-size="22.31" font-weight="400" text-anchor="start" fill="#153850">Classic bei 1 Mbit/s. 1 V/div, Zoom 2 µs/div.</text>
+<text id="text27" x="1311" y="310.5" font-size="22.91" font-weight="400" text-anchor="start" fill="#153850">Zeiten ab der SOF-Flanke messen.</text>
+<polyline id="polyline28" points="1262,206 1286,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle29" cx="1286" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene5" inkscape:groupmode="layer" inkscape:label="Erwarteter Verlauf">
+<rect id="rect30" x="30" y="370" width="1860" height="492" rx="12" fill="#F5F9FC" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle31" cx="68" cy="408" r="23" fill="#CF173A"/>
+<text id="text32" x="68" y="417" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<text id="text33" x="105" y="417" font-size="26.35" font-weight="700" text-anchor="start" fill="#09264D">Datenrahmen mit derselben Basiskennung · erster Ausschnitt</text>
+<text id="text34" x="1856" y="415" font-size="18.03" font-weight="700" text-anchor="end" fill="#46627C">SCHEMA  ·  KEIN MESSBILD</text>
+<g transform="translate(55 428) scale(1.81)">
+<polyline id="polyline35" points="705,20 705,201" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect id="rect36" x="189" y="3" width="41" height="30" rx="5" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text37" x="209.5" y="23.44" font-size="14.34" font-weight="700" text-anchor="middle" fill="#165B90">SOF</text>
+<rect id="rect38" x="232" y="3" width="471" height="30" rx="5" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text39" x="467.5" y="24.12" font-size="15.44" font-weight="700" text-anchor="middle" fill="#165B90">Basiskennung 0x7AA · 11 Bit</text>
+<rect id="rect40" x="705" y="3" width="84" height="30" rx="5" fill="#FDE5E6" stroke="none" stroke-width="1.5"/>
+<text id="text41" x="747.0" y="23.44" font-size="13.62" font-weight="700" text-anchor="middle" fill="#CF173A">Vergleich</text>
+<rect id="rect42" x="791" y="3" width="84" height="30" rx="5" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text43" x="833.0" y="23.44" font-size="12.99" font-weight="700" text-anchor="middle" fill="#165B90">weiter</text>
+<polyline id="polyline44" points="189.0,37 189.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline45" points="232.0,37 232.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline46" points="275.0,37 275.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline47" points="318.0,37 318.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline48" points="361.0,37 361.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline49" points="404.0,37 404.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline50" points="447.0,37 447.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline51" points="490.0,37 490.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline52" points="533.0,37 533.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline53" points="576.0,37 576.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline54" points="619.0,37 619.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline55" points="662.0,37 662.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline56" points="705.0,37 705.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline57" points="748.0,37 748.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline58" points="791.0,37 791.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline59" points="834.0,37 834.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline60" points="877.0,37 877.0,202" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text61" x="12" y="77" font-size="16.88" font-weight="700" text-anchor="start" fill="#165B90">11 Bit · 0x7AA</text>
+<text id="text62" x="12" y="102" font-size="14.4" font-weight="700" text-anchor="start" fill="#153850">RTR / IDE = 0 / 0</text>
+<rect id="rect63" x="707" y="53" width="82" height="63" rx="3" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text64" x="210.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text65" x="253.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text66" x="296.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text67" x="339.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text68" x="382.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text69" x="425.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text70" x="468.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text71" x="511.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text72" x="554.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text73" x="597.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text74" x="640.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text75" x="683.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text76" x="726.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#CF173A">0</text>
+<text id="text77" x="769.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#CF173A">0</text>
+<text id="text78" x="812.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text79" x="855.5" y="66" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<polyline id="polyline80" points="169,108 189,108 189,76" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline81" points="189,76 232,76 232,108 275,108 318,108 361,108 404,108 404,76 447,76 447,108 490,108 490,76 533,76 533,108 576,108 576,76 619,76 619,108 662,108 662,76 705,76 748,76 791,76 834,76 834,108 877,108" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle82" cx="726.5" cy="76" r="4" fill="#CF173A"/>
+<circle id="circle83" cx="769.5" cy="76" r="4" fill="#CF173A"/>
+<text id="text84" x="898" y="89" font-size="14.11" font-weight="700" text-anchor="start" fill="#165B90">H − L</text>
+<text id="text85" x="12" y="161" font-size="16.78" font-weight="700" text-anchor="start" fill="#007884">29 Bit · Modell</text>
+<text id="text86" x="12" y="186" font-size="14.37" font-weight="700" text-anchor="start" fill="#153850">SRR / IDE = 1 / 1</text>
+<rect id="rect87" x="707" y="137" width="82" height="63" rx="3" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text88" x="210.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text89" x="253.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text90" x="296.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text91" x="339.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text92" x="382.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text93" x="425.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text94" x="468.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text95" x="511.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text96" x="554.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text97" x="597.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text98" x="640.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">1</text>
+<text id="text99" x="683.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text100" x="726.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#CF173A">1</text>
+<text id="text101" x="769.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#CF173A">1</text>
+<text id="text102" x="812.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<text id="text103" x="855.5" y="150" font-size="13.72" font-weight="700" text-anchor="middle" fill="#153850">0</text>
+<polyline id="polyline104" points="169,192 189,192 189,160" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline105" points="189,160 232,160 232,192 275,192 318,192 361,192 404,192 404,160 447,160 447,192 490,192 490,160 533,160 533,192 576,192 576,160 619,160 619,192 662,192 662,160 705,160 705,192 748,192 791,192 791,160 834,160 877,160" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle106" cx="726.5" cy="192" r="4" fill="#CF173A"/>
+<circle id="circle107" cx="769.5" cy="192" r="4" fill="#CF173A"/>
+<text id="text108" x="898" y="173" font-size="14.11" font-weight="700" text-anchor="start" fill="#007884">H − L</text>
+<text id="text109" x="527" y="224" font-size="15.08" font-weight="700" text-anchor="middle" fill="#153850">Zeit ab SOF bei 1 Mbit/s · Ablesepunkte bei 12,5 µs und 13,5 µs</text>
+</g>
+</g>
+<g id="Ebene6" inkscape:groupmode="layer" inkscape:label="Auswertung">
+<rect id="rect110" x="30" y="882" width="1860" height="139" rx="12" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<circle id="circle111" cx="68" cy="920" r="23" fill="#CF173A"/>
+<text id="text112" x="68" y="929" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text>
+<text id="text113" x="106" y="929" font-size="25.77" font-weight="700" text-anchor="start" fill="#007884">Auswertung</text>
+<text id="text114" x="58" y="966" font-size="21.76" font-weight="700" text-anchor="start" fill="#09264D">A sendet 0x7AA. Bei 12,5 und 13,5 µs steht H − L oben. Der zweite Verlauf zeigt die 29-Bit-ID 0x1EA80001 als Modell. Die A/B-Firmware sendet</text>
+<text id="text115" x="58" y="998" font-size="21.58" font-weight="700" text-anchor="start" fill="#09264D">nur 11-Bit-IDs.</text>
+</g>
+<g id="Ebene7" inkscape:groupmode="layer" inkscape:label="Quellen">
+<text id="text116" x="35" y="1058" font-size="19.14" font-weight="400" text-anchor="start" fill="#46627C">CAN_Lernpruefstand  ·  99915b2    /    Quellen im Laborheft    P7 · P19 · H6 · H13</text>
+<text id="text117" x="1885" y="1058" font-size="17.82" font-weight="700" text-anchor="end" fill="#46627C">SDS1104X-E    ·    Zusatz zu V06</text>
+</g>
+</svg>

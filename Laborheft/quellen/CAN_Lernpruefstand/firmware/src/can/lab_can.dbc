@@ -1,0 +1,277 @@
+VERSION "lab_can Stufe 2a"
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: KNOTEN_A KNOTEN_B
+
+
+BO_ 128 A_PING: 8 KNOTEN_A
+ SG_ zeitstempel_us : 0|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_B
+ SG_ folge : 32|8@1+ (1,0) [0|255] ""  KNOTEN_B
+
+BO_ 129 B_PONG: 8 KNOTEN_B
+ SG_ echo_zeitstempel_us : 0|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_A
+ SG_ folge : 32|8@1+ (1,0) [0|255] ""  KNOTEN_A
+ SG_ intern_us : 40|16@1+ (1,0) [0|65535] "us"  KNOTEN_A
+
+BO_ 130 B_PING: 8 KNOTEN_B
+ SG_ zeitstempel_us : 0|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_A
+ SG_ folge : 32|8@1+ (1,0) [0|255] ""  KNOTEN_A
+
+BO_ 131 A_PONG: 8 KNOTEN_A
+ SG_ echo_zeitstempel_us : 0|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_B
+ SG_ folge : 32|8@1+ (1,0) [0|255] ""  KNOTEN_B
+ SG_ intern_us : 40|16@1+ (1,0) [0|65535] "us"  KNOTEN_B
+
+BO_ 256 A_LED_BEFEHL: 8 KNOTEN_A
+ SG_ soll : 0|1@1+ (1,0) [0|1] ""  KNOTEN_B
+ SG_ zaehler : 8|8@1+ (1,0) [0|255] ""  KNOTEN_B
+ SG_ zeitstempel_us : 16|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_B
+
+BO_ 257 A_TASTER: 8 KNOTEN_A
+ SG_ gedrueckt : 0|1@1+ (1,0) [0|1] ""  KNOTEN_B
+ SG_ betaetigungen : 8|16@1+ (1,0) [0|65535] ""  KNOTEN_B
+ SG_ rohflanken : 24|16@1+ (1,0) [0|65535] ""  KNOTEN_B
+ SG_ druckdauer_ms : 40|16@1+ (1,0) [0|65535] "ms"  KNOTEN_B
+
+BO_ 258 A_LED_STATUS: 8 KNOTEN_A
+ SG_ soll : 0|1@1+ (1,0) [0|1] ""  KNOTEN_B
+ SG_ blinkt : 1|1@1+ (1,0) [0|1] ""  KNOTEN_B
+ SG_ hell_prozent : 8|7@1+ (1,0) [0|100] "%"  KNOTEN_B
+ SG_ hz_stufe : 16|2@1+ (1,0) [0|2] ""  KNOTEN_B
+ SG_ quelle : 18|3@1+ (1,0) [0|5] ""  KNOTEN_B
+ SG_ seit_ms : 24|16@1+ (1,0) [0|65535] "ms"  KNOTEN_B
+
+BO_ 259 A_QUITTUNG: 8 KNOTEN_A
+ SG_ zaehler : 0|8@1+ (1,0) [0|255] ""  KNOTEN_B
+ SG_ echo_zeitstempel_us : 8|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_B
+ SG_ intern_us : 40|16@1+ (1,0) [0|65535] "us"  KNOTEN_B
+
+BO_ 272 B_LED_BEFEHL: 8 KNOTEN_B
+ SG_ soll : 0|1@1+ (1,0) [0|1] ""  KNOTEN_A
+ SG_ zaehler : 8|8@1+ (1,0) [0|255] ""  KNOTEN_A
+ SG_ zeitstempel_us : 16|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_A
+
+BO_ 273 B_TASTER: 8 KNOTEN_B
+ SG_ gedrueckt : 0|1@1+ (1,0) [0|1] ""  KNOTEN_A
+ SG_ betaetigungen : 8|16@1+ (1,0) [0|65535] ""  KNOTEN_A
+ SG_ rohflanken : 24|16@1+ (1,0) [0|65535] ""  KNOTEN_A
+ SG_ druckdauer_ms : 40|16@1+ (1,0) [0|65535] "ms"  KNOTEN_A
+
+BO_ 274 B_LED_STATUS: 8 KNOTEN_B
+ SG_ soll : 0|1@1+ (1,0) [0|1] ""  KNOTEN_A
+ SG_ blinkt : 1|1@1+ (1,0) [0|1] ""  KNOTEN_A
+ SG_ hell_prozent : 8|7@1+ (1,0) [0|100] "%"  KNOTEN_A
+ SG_ hz_stufe : 16|2@1+ (1,0) [0|2] ""  KNOTEN_A
+ SG_ quelle : 18|3@1+ (1,0) [0|5] ""  KNOTEN_A
+ SG_ seit_ms : 24|16@1+ (1,0) [0|65535] "ms"  KNOTEN_A
+
+BO_ 275 B_QUITTUNG: 8 KNOTEN_B
+ SG_ zaehler : 0|8@1+ (1,0) [0|255] ""  KNOTEN_A
+ SG_ echo_zeitstempel_us : 8|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_A
+ SG_ intern_us : 40|16@1+ (1,0) [0|65535] "us"  KNOTEN_A
+
+BO_ 288 A_HEARTBEAT: 8 KNOTEN_A
+ SG_ alive : 0|8@1+ (1,0) [0|255] ""  KNOTEN_B
+ SG_ laufzeit_s : 8|24@1+ (1,0) [0|16777215] "s"  KNOTEN_B
+ SG_ zustand : 32|3@1+ (1,0) [0|7] ""  KNOTEN_B
+ SG_ fd : 35|1@1+ (1,0) [0|1] ""  KNOTEN_B
+ SG_ stufe : 36|2@1+ (1,0) [0|3] ""  KNOTEN_B
+ SG_ flut : 38|1@1+ (1,0) [0|1] ""  KNOTEN_B
+
+BO_ 289 B_HEARTBEAT: 8 KNOTEN_B
+ SG_ alive : 0|8@1+ (1,0) [0|255] ""  KNOTEN_A
+ SG_ laufzeit_s : 8|24@1+ (1,0) [0|16777215] "s"  KNOTEN_A
+ SG_ zustand : 32|3@1+ (1,0) [0|7] ""  KNOTEN_A
+ SG_ fd : 35|1@1+ (1,0) [0|1] ""  KNOTEN_A
+ SG_ stufe : 36|2@1+ (1,0) [0|3] ""  KNOTEN_A
+ SG_ flut : 38|1@1+ (1,0) [0|1] ""  KNOTEN_A
+
+BO_ 304 A_FEHLER: 8 KNOTEN_A
+ SG_ tec : 0|8@1+ (1,0) [0|255] ""  KNOTEN_B
+ SG_ rec : 8|8@1+ (1,0) [0|255] ""  KNOTEN_B
+ SG_ bus_off : 16|1@1+ (1,0) [0|1] ""  KNOTEN_B
+ SG_ rx_ueberlauf : 24|8@1+ (1,0) [0|255] ""  KNOTEN_B
+ SG_ deadline_verfehlt : 32|16@1+ (1,0) [0|65535] ""  KNOTEN_B
+ SG_ partner_timeout : 48|8@1+ (1,0) [0|255] ""  KNOTEN_B
+
+BO_ 305 B_FEHLER: 8 KNOTEN_B
+ SG_ tec : 0|8@1+ (1,0) [0|255] ""  KNOTEN_A
+ SG_ rec : 8|8@1+ (1,0) [0|255] ""  KNOTEN_A
+ SG_ bus_off : 16|1@1+ (1,0) [0|1] ""  KNOTEN_A
+ SG_ rx_ueberlauf : 24|8@1+ (1,0) [0|255] ""  KNOTEN_A
+ SG_ deadline_verfehlt : 32|16@1+ (1,0) [0|65535] ""  KNOTEN_A
+ SG_ partner_timeout : 48|8@1+ (1,0) [0|255] ""  KNOTEN_A
+
+BO_ 320 A_DIAGNOSE: 64 KNOTEN_A
+ SG_ heap_frei : 0|32@1+ (1,0) [0|4294967295] "Byte"  KNOTEN_B
+ SG_ heap_min : 32|32@1+ (1,0) [0|4294967295] "Byte"  KNOTEN_B
+ SG_ tick_max_us : 64|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_B
+ SG_ http_max_us : 96|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_B
+ SG_ rtt_p50_us : 128|16@1+ (1,0) [0|65535] "us"  KNOTEN_B
+ SG_ rtt_p95_us : 144|16@1+ (1,0) [0|65535] "us"  KNOTEN_B
+ SG_ rtt_max_us : 160|16@1+ (1,0) [0|65535] "us"  KNOTEN_B
+ SG_ bau_kennung_1 : 176|64@1+ (1,0) [0|18446744073709551615] ""  KNOTEN_B
+ SG_ bau_kennung_2 : 240|64@1+ (1,0) [0|18446744073709551615] ""  KNOTEN_B
+
+BO_ 321 B_DIAGNOSE: 64 KNOTEN_B
+ SG_ heap_frei : 0|32@1+ (1,0) [0|4294967295] "Byte"  KNOTEN_A
+ SG_ heap_min : 32|32@1+ (1,0) [0|4294967295] "Byte"  KNOTEN_A
+ SG_ tick_max_us : 64|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_A
+ SG_ http_max_us : 96|32@1+ (1,0) [0|4294967295] "us"  KNOTEN_A
+ SG_ rtt_p50_us : 128|16@1+ (1,0) [0|65535] "us"  KNOTEN_A
+ SG_ rtt_p95_us : 144|16@1+ (1,0) [0|65535] "us"  KNOTEN_A
+ SG_ rtt_max_us : 160|16@1+ (1,0) [0|65535] "us"  KNOTEN_A
+ SG_ bau_kennung_1 : 176|64@1+ (1,0) [0|18446744073709551615] ""  KNOTEN_A
+ SG_ bau_kennung_2 : 240|64@1+ (1,0) [0|18446744073709551615] ""  KNOTEN_A
+
+
+
+CM_ "Signalkatalog des Labors XIAO ESP32-S3 mit MCP2518FD (firmware/). Auftrag docs/plan/auftrag-lab-can.md Abschnitt 6, Entwurf docs/entwurf/stufe-2a.md Abschnitt 6. Classic CAN 500 kbit/s in env knoten_a und knoten_b. Die FD-faehigen env knoten_a_fd und knoten_b_fd (Stufe 3, docs/entwurf/stufe-3.md) laufen nominal mit 1 Mbit/s, auch im Format Classic; im Format FD gehen alle Nachrichten als CAN FD mit Bitratenumschaltung, Datenphase 5 Mbit/s; A_DIAGNOSE und B_DIAGNOSE gibt es nur dort, die Kennungen 0x7AA und 0x7AB traegt dort der Sende-Zug (nicht im Katalog). Namen wie amr_vehicle.dbc (K2): Knoten und Nachrichten UPPER_SNAKE, Signale lower_snake. Senden: bei Aenderung sofort (Mindestabstand GenMsgDelayTime), sonst alle GenMsgCycleTime ms, versetzt um GenMsgStartDelayTime. Generierter Code: make -C firmware can.";
+CM_ BU_ KNOTEN_A "Knoten A, platformio.ini env knoten_a (KNOTEN_ID 1). In der Schleife (Stufe 2a) liest er seine eigenen Nachrichten als die von KNOTEN_B.";
+CM_ BU_ KNOTEN_B "Knoten B, env knoten_b (KNOTEN_ID 2), ab Stufe 2b.";
+CM_ BO_ 128 "Laufzeitmessung: A sendet, B antwortet sofort mit B_PONG. Niedrigste Kennungen, damit Ping und Pong nicht hinter Heartbeats warten.";
+CM_ SG_ 128 zeitstempel_us "micros() des Senders beim Senden; kommt als echo_zeitstempel_us zurueck.";
+CM_ SG_ 128 folge "fortlaufend; der Empfaenger des Pongs ordnet nur die letzten 8 gesendeten zu.";
+CM_ BO_ 129 "Antwort von B auf A_PING.";
+CM_ SG_ 129 intern_us "Zeit beim Antwortenden von receive() bis zum Senden, gesaettigt.";
+CM_ BO_ 130 "wie A_PING, Sender B.";
+CM_ BO_ 131 "Antwort von A auf B_PING, wie B_PONG.";
+CM_ BO_ 256 "Zustand statt Ereignis: gewuenschter Soll der LED des Partners und ein Zaehler. Der Empfaenger wendet nur einen neuen Zaehler an und quittiert mit B_QUITTUNG. Die zyklische Wiederholung heilt Frameverlust, ueberschreibt aber keine lokale Schaltung.";
+CM_ SG_ 256 zaehler "1 bis 255, nach 255 folgt 1; 0 heisst: noch kein Befehl.";
+CM_ SG_ 256 zeitstempel_us "micros() der entprellten Druckflanke (t0 der Latenz L1).";
+CM_ BO_ 257 "Zustand des Tasters an D1.";
+CM_ SG_ 257 betaetigungen "entprellte Betaetigungen seit dem Start, gesaettigt.";
+CM_ SG_ 257 rohflanken "Flanken der ISR seit dem Start, gesaettigt; Untergrenze.";
+CM_ SG_ 257 druckdauer_ms "laufender oder letzter Druck, gesaettigt.";
+CM_ BO_ 258 "Zustand der LED an D0 aus Sicht der Firmware.";
+CM_ SG_ 258 hell_prozent "Leuchtanteil fuer jedes Einschalten.";
+CM_ SG_ 258 quelle "wer zuletzt geschaltet hat.";
+CM_ SG_ 258 seit_ms "Alter des Zustands, gesaettigt.";
+CM_ BO_ 259 "Quittung von A auf B_LED_BEFEHL: Zaehler und Zeitstempel des Befehls.";
+CM_ SG_ 259 intern_us "Zeit beim Quittierenden von receive() bis nach ledcWrite, gesaettigt.";
+CM_ BO_ 272 "wie A_LED_BEFEHL, Sender B.";
+CM_ BO_ 273 "wie A_TASTER, Sender B.";
+CM_ BO_ 274 "wie A_LED_STATUS, Sender B.";
+CM_ BO_ 275 "wie A_QUITTUNG, Sender B.";
+CM_ BO_ 288 "Lebenszeichen; der Partner gilt nach 500 ms ohne Heartbeat als abwesend. Im Flut-Test f 500 je Sekunde.";
+CM_ SG_ 288 alive "fortlaufend; Luecken zaehlen als verpasst.";
+CM_ SG_ 288 zustand "Betriebsart des MCP2518FD (OPMOD aus CiCON).";
+CM_ SG_ 288 stufe "Stufe des Auftrags (build_flags STUFE).";
+CM_ SG_ 288 flut "1, solange die Flut des Senders laeuft; der Empfaenger rechnet damit ab (Stufe 2b).";
+CM_ BO_ 289 "wie A_HEARTBEAT, Sender B.";
+CM_ BO_ 304 "Fehlerzaehler; bei Aenderung des CAN-Zustands sofort, sonst jede Sekunde.";
+CM_ SG_ 304 rx_ueberlauf "Ueberlaeufe des Controller-Empfangs-FIFO seit dem letzten Moduswechsel, gesaettigt.";
+CM_ BO_ 305 "wie A_FEHLER, Sender B.";
+CM_ BO_ 320 "Diagnose 64 Byte, nur CAN FD (Stufe 3). bau_kennung_1 und _2 tragen je 8 ASCII-Byte, little endian.";
+CM_ BO_ 321 "wie A_DIAGNOSE, Sender B.";
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgStartDelayTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgDelayTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "cyclic","event","cyclicAndEvent";
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_DEF_  "BusType" "CAN";
+BA_DEF_DEF_  "Baudrate" 500000;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "GenMsgStartDelayTime" 0;
+BA_DEF_DEF_  "GenMsgDelayTime" 0;
+BA_DEF_DEF_  "GenMsgSendType" "cyclic";
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN";
+BA_ "BusType" "CAN";
+BA_ "Baudrate" 500000;
+BA_ "GenMsgCycleTime" BO_ 128 100;
+BA_ "GenMsgSendType" BO_ 128 0;
+BA_ "GenMsgStartDelayTime" BO_ 128 0;
+BA_ "GenMsgSendType" BO_ 129 1;
+BA_ "GenMsgCycleTime" BO_ 130 100;
+BA_ "GenMsgSendType" BO_ 130 0;
+BA_ "GenMsgStartDelayTime" BO_ 130 0;
+BA_ "GenMsgSendType" BO_ 131 1;
+BA_ "GenMsgCycleTime" BO_ 256 100;
+BA_ "GenMsgSendType" BO_ 256 2;
+BA_ "GenMsgStartDelayTime" BO_ 256 10;
+BA_ "GenMsgDelayTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 257 100;
+BA_ "GenMsgSendType" BO_ 257 2;
+BA_ "GenMsgStartDelayTime" BO_ 257 20;
+BA_ "GenMsgDelayTime" BO_ 257 10;
+BA_ "GenMsgCycleTime" BO_ 258 100;
+BA_ "GenMsgSendType" BO_ 258 2;
+BA_ "GenMsgStartDelayTime" BO_ 258 30;
+BA_ "GenMsgDelayTime" BO_ 258 10;
+BA_ "GenMsgSendType" BO_ 259 1;
+BA_ "GenMsgCycleTime" BO_ 272 100;
+BA_ "GenMsgSendType" BO_ 272 2;
+BA_ "GenMsgStartDelayTime" BO_ 272 10;
+BA_ "GenMsgDelayTime" BO_ 272 10;
+BA_ "GenMsgCycleTime" BO_ 273 100;
+BA_ "GenMsgSendType" BO_ 273 2;
+BA_ "GenMsgStartDelayTime" BO_ 273 20;
+BA_ "GenMsgDelayTime" BO_ 273 10;
+BA_ "GenMsgCycleTime" BO_ 274 100;
+BA_ "GenMsgSendType" BO_ 274 2;
+BA_ "GenMsgStartDelayTime" BO_ 274 30;
+BA_ "GenMsgDelayTime" BO_ 274 10;
+BA_ "GenMsgSendType" BO_ 275 1;
+BA_ "GenMsgCycleTime" BO_ 288 100;
+BA_ "GenMsgSendType" BO_ 288 0;
+BA_ "GenMsgStartDelayTime" BO_ 288 40;
+BA_ "GenMsgCycleTime" BO_ 289 100;
+BA_ "GenMsgSendType" BO_ 289 0;
+BA_ "GenMsgStartDelayTime" BO_ 289 40;
+BA_ "GenMsgCycleTime" BO_ 304 1000;
+BA_ "GenMsgSendType" BO_ 304 2;
+BA_ "GenMsgStartDelayTime" BO_ 304 50;
+BA_ "GenMsgDelayTime" BO_ 304 10;
+BA_ "GenMsgCycleTime" BO_ 305 1000;
+BA_ "GenMsgSendType" BO_ 305 2;
+BA_ "GenMsgStartDelayTime" BO_ 305 50;
+BA_ "GenMsgDelayTime" BO_ 305 10;
+BA_ "GenMsgCycleTime" BO_ 320 1000;
+BA_ "GenMsgSendType" BO_ 320 0;
+BA_ "GenMsgStartDelayTime" BO_ 320 60;
+BA_ "VFrameFormat" BO_ 320 14;
+BA_ "GenMsgCycleTime" BO_ 321 1000;
+BA_ "GenMsgSendType" BO_ 321 0;
+BA_ "GenMsgStartDelayTime" BO_ 321 60;
+BA_ "VFrameFormat" BO_ 321 14;
+VAL_ 258 hz_stufe 2 "hz_5000" 1 "hz_1000" 0 "hz_100" ;
+VAL_ 258 quelle 5 "can" 4 "blinktest" 3 "dashboard" 2 "befehl" 1 "taster" 0 "start" ;
+VAL_ 274 hz_stufe 2 "hz_5000" 1 "hz_1000" 0 "hz_100" ;
+VAL_ 274 quelle 5 "can" 4 "blinktest" 3 "dashboard" 2 "befehl" 1 "taster" 0 "start" ;
+VAL_ 288 zustand 7 "eingeschraenkt" 6 "normal_classic" 5 "schleife_extern" 4 "konfiguration" 3 "nur_hoeren" 2 "schleife_intern" 1 "sleep" 0 "normal_fd" ;
+VAL_ 289 zustand 7 "eingeschraenkt" 6 "normal_classic" 5 "schleife_extern" 4 "konfiguration" 3 "nur_hoeren" 2 "schleife_intern" 1 "sleep" 0 "normal_fd" ;
+

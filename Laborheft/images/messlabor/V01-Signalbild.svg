@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<title>V01 · Abschluss und Masse prüfen</title><desc>Sind beide Busenden abgeschlossen und die Bezugspotenziale verbunden? Zwei parallel geschaltete Widerstände von je 120 Ω ergeben 60 Ω. T-L11 dokumentiert 60,3 Ω Anzeige und 59,8 Ω nach Leitungskorrektur. Das sind frühere Werte vom Steckbrett.</desc>
+<g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
+<rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text id="text2" x="960" y="36" font-size="19.53" font-weight="700" text-anchor="middle" fill="#165B90">CAN-LERNPRÜFSTAND     ·     V01     ·     VORBEREITUNG</text>
+<text id="text3" x="960" y="99" font-size="48.79" font-weight="700" text-anchor="middle" fill="#09264D">Abschluss und Masse prüfen</text>
+<text id="text4" x="960" y="144" font-size="28.49" font-weight="700" text-anchor="middle" fill="#153850">Sind beide Busenden abgeschlossen und die Bezugspotenziale verbunden?</text>
+</g>
+<g id="Ebene2" inkscape:groupmode="layer" inkscape:label="Messpunkte">
+<rect id="rect5" x="30" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle6" cx="68" cy="207" r="23" fill="#CF173A"/>
+<text id="text7" x="68" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+<text id="text8" x="105" y="218" font-size="26.51" font-weight="700" text-anchor="start" fill="#09264D">Messpunkte</text>
+<rect id="rect9" x="41" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text10" x="55" y="282.5" font-size="23.63" font-weight="400" text-anchor="start" fill="#153850">Fluke 175 an K3 · CAN_H gegen CAN_L.</text>
+<text id="text11" x="55" y="310.5" font-size="22.92" font-weight="400" text-anchor="start" fill="#153850">Durchgang zwischen J3 von A und J3 von B.</text>
+</g>
+<g id="Ebene3" inkscape:groupmode="layer" inkscape:label="Auslösung">
+<rect id="rect12" x="658" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle13" cx="696" cy="207" r="23" fill="#CF173A"/>
+<text id="text14" x="696" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<text id="text15" x="733" y="218" font-size="27.67" font-weight="700" text-anchor="start" fill="#09264D">Auslösung</text>
+<rect id="rect16" x="669" y="240" width="582" height="96" rx="7" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text17" x="683" y="282.5" font-size="23.13" font-weight="400" text-anchor="start" fill="#153850">Keine Spannung. USB, J6 und externe</text>
+<text id="text18" x="683" y="310.5" font-size="22.46" font-weight="400" text-anchor="start" fill="#153850">Baugruppen abziehen.</text>
+<polyline id="polyline19" points="634,206 658,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle20" cx="658" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene4" inkscape:groupmode="layer" inkscape:label="Einstellung">
+<rect id="rect21" x="1286" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle22" cx="1324" cy="207" r="23" fill="#CF173A"/>
+<text id="text23" x="1324" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+<text id="text24" x="1361" y="218" font-size="26.72" font-weight="700" text-anchor="start" fill="#09264D">Einstellung</text>
+<rect id="rect25" x="1297" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text26" x="1311" y="282.5" font-size="22.35" font-weight="400" text-anchor="start" fill="#153850">Multimeter auf Ω. Prüfspitzen kurzschließen und</text>
+<text id="text27" x="1311" y="310.5" font-size="22.01" font-weight="400" text-anchor="start" fill="#153850">Leitungswert notieren.</text>
+<polyline id="polyline28" points="1262,206 1286,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle29" cx="1286" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene5" inkscape:groupmode="layer" inkscape:label="Erwarteter Verlauf">
+<rect id="rect30" x="30" y="370" width="1860" height="492" rx="12" fill="#F5F9FC" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle31" cx="68" cy="408" r="23" fill="#CF173A"/>
+<text id="text32" x="68" y="417" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<text id="text33" x="105" y="417" font-size="26.56" font-weight="700" text-anchor="start" fill="#09264D">Zwei Endknoten mit je einem Abschluss</text>
+<text id="text34" x="1856" y="415" font-size="18.03" font-weight="700" text-anchor="end" fill="#46627C">SCHEMA  ·  KEIN MESSBILD</text>
+<g transform="translate(55 428) scale(1.81)">
+<rect id="rect35" x="39" y="12" width="204" height="49" rx="7" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text36" x="141" y="43" font-size="18.96" font-weight="700" text-anchor="middle" fill="#09264D">Knoten A</text>
+<polyline id="polyline37" points="141,61 141,194" fill="none" stroke="#09264D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect id="rect38" x="130" y="108" width="22" height="57" rx="1" fill="#FFFFFF" stroke="#09264D" stroke-width="2.4"/>
+<circle id="circle39" cx="141" cy="88" r="5" fill="#165B90"/>
+<circle id="circle40" cx="141" cy="187" r="5" fill="#007884"/>
+<text id="text41" x="203" y="144" font-size="16.9" font-weight="700" text-anchor="middle" fill="#09264D">120 Ω</text>
+<rect id="rect42" x="756" y="12" width="204" height="49" rx="7" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text43" x="858" y="43" font-size="19.16" font-weight="700" text-anchor="middle" fill="#09264D">Knoten B</text>
+<polyline id="polyline44" points="858,61 858,194" fill="none" stroke="#09264D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect id="rect45" x="847" y="108" width="22" height="57" rx="1" fill="#FFFFFF" stroke="#09264D" stroke-width="2.4"/>
+<circle id="circle46" cx="858" cy="88" r="5" fill="#165B90"/>
+<circle id="circle47" cx="858" cy="187" r="5" fill="#007884"/>
+<text id="text48" x="796" y="144" font-size="16.9" font-weight="700" text-anchor="middle" fill="#09264D">120 Ω</text>
+<polyline id="polyline49" points="141,88 858,88" fill="none" stroke="#165B90" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline50" points="141,187 858,187" fill="none" stroke="#007884" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="text51" x="327" y="78" font-size="16.38" font-weight="700" text-anchor="middle" fill="#165B90">K3 · CAN_H</text>
+<text id="text52" x="327" y="178" font-size="16.59" font-weight="700" text-anchor="middle" fill="#007884">K3 · CAN_L</text>
+<polyline id="polyline53" points="497,88 497,187" fill="none" stroke="#09264D" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle54" cx="497" cy="88" r="4" fill="#165B90"/>
+<circle id="circle55" cx="497" cy="187" r="4" fill="#007884"/>
+<rect id="rect56" x="425" y="107" width="144" height="61" rx="8" fill="#09264D" stroke="none" stroke-width="1.5"/>
+<rect id="rect57" x="432" y="114" width="130" height="47" rx="5" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text58" x="497" y="146" font-size="22.61" font-weight="700" text-anchor="middle" fill="#09264D">≈ 60 Ω</text>
+<text id="text59" x="499" y="33" font-size="16.91" font-weight="700" text-anchor="middle" fill="#CF173A">Beide Versorgungen getrennt</text>
+<text id="text60" x="499" y="219" font-size="15.56" font-weight="700" text-anchor="middle" fill="#153850">Dritte Ader für den Massebezug zwischen J3-A und J3-B</text>
+</g>
+</g>
+<g id="Ebene6" inkscape:groupmode="layer" inkscape:label="Auswertung">
+<rect id="rect61" x="30" y="882" width="1860" height="139" rx="12" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<circle id="circle62" cx="68" cy="920" r="23" fill="#CF173A"/>
+<text id="text63" x="68" y="929" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text>
+<text id="text64" x="106" y="929" font-size="25.77" font-weight="700" text-anchor="start" fill="#007884">Auswertung</text>
+<text id="text65" x="58" y="966" font-size="22.16" font-weight="700" text-anchor="start" fill="#09264D">Die Einzelwerte liegen nahe 120 Ω. Am verbundenen Bus sind es etwa 60 Ω. Erst bei durchgängiger Masse und korrektem Abschluss</text>
+<text id="text66" x="58" y="998" font-size="22.0" font-weight="700" text-anchor="start" fill="#09264D">einschalten.</text>
+</g>
+<g id="Ebene7" inkscape:groupmode="layer" inkscape:label="Quellen">
+<text id="text67" x="35" y="1058" font-size="19.23" font-weight="400" text-anchor="start" fill="#46627C">CAN_Lernpruefstand  ·  99915b2    /    Quellen im Laborheft    P1 · P2 · P8 · H3 · H4</text>
+<text id="text68" x="1885" y="1058" font-size="17.66" font-weight="700" text-anchor="end" fill="#46627C">SDS1104X-E    ·    V01 / 12</text>
+</g>
+</svg>

@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<title>V05 · Buspegel und Lebenszeichen</title><desc>Zeigen beide Adern denselben Rahmen mit entgegengesetztem Spannungshub? Typisch liegen beide Adern rezessiv nahe 2,5 V. Dominant steigt H auf etwa 3,5 V, L fällt auf etwa 1,5 V. H − L ergibt etwa 0 bzw. 2 V. A sendet 0x120, B 0x121, regulär je 100 ms mit acht Byte.</desc>
+<g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
+<rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text id="text2" x="960" y="36" font-size="19.24" font-weight="700" text-anchor="middle" fill="#165B90">CAN-LERNPRÜFSTAND     ·     V05     ·     CAN 2.0B</text>
+<text id="text3" x="960" y="99" font-size="48.63" font-weight="700" text-anchor="middle" fill="#09264D">Buspegel und Lebenszeichen</text>
+<text id="text4" x="960" y="144" font-size="28.1" font-weight="700" text-anchor="middle" fill="#153850">Zeigen beide Adern denselben Rahmen mit entgegengesetztem Spannungshub?</text>
+</g>
+<g id="Ebene2" inkscape:groupmode="layer" inkscape:label="Messpunkte">
+<rect id="rect5" x="30" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle6" cx="68" cy="207" r="23" fill="#CF173A"/>
+<text id="text7" x="68" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+<text id="text8" x="105" y="218" font-size="26.51" font-weight="700" text-anchor="start" fill="#09264D">Messpunkte</text>
+<rect id="rect9" x="41" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text10" x="55" y="282.5" font-size="24.13" font-weight="400" text-anchor="start" fill="#153850">CH1 K3 CAN_H · CH2 K3 CAN_L. Beide</text>
+<text id="text11" x="55" y="310.5" font-size="23.13" font-weight="400" text-anchor="start" fill="#153850">Massen an TP1. MATH = CH1 − CH2.</text>
+</g>
+<g id="Ebene3" inkscape:groupmode="layer" inkscape:label="Auslösung">
+<rect id="rect12" x="658" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle13" cx="696" cy="207" r="23" fill="#CF173A"/>
+<text id="text14" x="696" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<text id="text15" x="733" y="218" font-size="27.67" font-weight="700" text-anchor="start" fill="#09264D">Auslösung</text>
+<rect id="rect16" x="669" y="240" width="582" height="96" rx="7" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text17" x="683" y="282.5" font-size="22.75" font-weight="400" text-anchor="start" fill="#153850">CH1 steigend bei etwa 3,0 V. Optional CAN-ID</text>
+<text id="text18" x="683" y="310.5" font-size="22.03" font-weight="400" text-anchor="start" fill="#153850">0x120, Standardformat.</text>
+<polyline id="polyline19" points="634,206 658,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle20" cx="658" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene4" inkscape:groupmode="layer" inkscape:label="Einstellung">
+<rect id="rect21" x="1286" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle22" cx="1324" cy="207" r="23" fill="#CF173A"/>
+<text id="text23" x="1324" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+<text id="text24" x="1361" y="218" font-size="26.72" font-weight="700" text-anchor="start" fill="#09264D">Einstellung</text>
+<rect id="rect25" x="1297" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text26" x="1311" y="282.5" font-size="22.59" font-weight="400" text-anchor="start" fill="#153850">DC · je 1 V/div · 50 µs/div. Zoom 2 µs/div. Für</text>
+<text id="text27" x="1311" y="310.5" font-size="22.02" font-weight="400" text-anchor="start" fill="#153850">den Heartbeat 20 ms/div.</text>
+<polyline id="polyline28" points="1262,206 1286,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle29" cx="1286" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene5" inkscape:groupmode="layer" inkscape:label="Erwarteter Verlauf">
+<rect id="rect30" x="30" y="370" width="1860" height="492" rx="12" fill="#F5F9FC" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle31" cx="68" cy="408" r="23" fill="#CF173A"/>
+<text id="text32" x="68" y="417" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<text id="text33" x="105" y="417" font-size="26.42" font-weight="700" text-anchor="start" fill="#09264D">Dominante 0 und rezessive 1 auf dem High-Speed-Bus</text>
+<text id="text34" x="1856" y="415" font-size="18.03" font-weight="700" text-anchor="end" fill="#46627C">SCHEMA  ·  KEIN MESSBILD</text>
+<g transform="translate(55 428) scale(1.81)">
+<polyline id="polyline35" points="174.0,29 174.0,206" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline36" points="272.0,29 272.0,206" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline37" points="370.0,29 370.0,206" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline38" points="468.0,29 468.0,206" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline39" points="566.0,29 566.0,206" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline40" points="664.0,29 664.0,206" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline41" points="762.0,29 762.0,206" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline42" points="860.0,29 860.0,206" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline43" points="958.0,29 958.0,206" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text44" x="223.0" y="24" font-size="13.93" font-weight="700" text-anchor="middle" fill="#153850">1 · rez.</text>
+<text id="text45" x="321.0" y="24" font-size="13.93" font-weight="700" text-anchor="middle" fill="#153850">1 · rez.</text>
+<text id="text46" x="419.0" y="24" font-size="14.32" font-weight="700" text-anchor="middle" fill="#153850">0 · dom.</text>
+<text id="text47" x="517.0" y="24" font-size="13.93" font-weight="700" text-anchor="middle" fill="#153850">1 · rez.</text>
+<text id="text48" x="615.0" y="24" font-size="14.32" font-weight="700" text-anchor="middle" fill="#153850">0 · dom.</text>
+<text id="text49" x="713.0" y="24" font-size="14.32" font-weight="700" text-anchor="middle" fill="#153850">0 · dom.</text>
+<text id="text50" x="811.0" y="24" font-size="13.93" font-weight="700" text-anchor="middle" fill="#153850">1 · rez.</text>
+<text id="text51" x="909.0" y="24" font-size="13.93" font-weight="700" text-anchor="middle" fill="#153850">1 · rez.</text>
+<text id="text52" x="13" y="55" font-size="14.92" font-weight="700" text-anchor="start" fill="#165B90">H · 3,5 V</text>
+<polyline id="polyline53" points="174,49 958,49" fill="none" stroke="#A9C6D9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text54" x="13" y="90" font-size="14.94" font-weight="700" text-anchor="start" fill="#153850">beide · 2,5 V</text>
+<polyline id="polyline55" points="174,84 958,84" fill="none" stroke="#A9C6D9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text56" x="13" y="125" font-size="15.06" font-weight="700" text-anchor="start" fill="#007884">L · 1,5 V</text>
+<polyline id="polyline57" points="174,119 958,119" fill="none" stroke="#A9C6D9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text58" x="13" y="171" font-size="14.92" font-weight="700" text-anchor="start" fill="#CF173A">H − L · 2 V</text>
+<polyline id="polyline59" points="174,165 958,165" fill="none" stroke="#A9C6D9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text60" x="13" y="207" font-size="15.01" font-weight="700" text-anchor="start" fill="#153850">0 V</text>
+<polyline id="polyline61" points="174,201 958,201" fill="none" stroke="#A9C6D9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline62" points="174,84 272,84 370,84 370,49 468,49 468,84 566,84 566,49 664,49 762,49 762,84 860,84 958,84" fill="none" stroke="#165B90" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline63" points="174,84 272,84 370,84 370,119 468,119 468,84 566,84 566,119 664,119 762,119 762,84 860,84 958,84" fill="none" stroke="#007884" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline64" points="174,201 272,201 370,201 370,165 468,165 468,201 566,201 566,165 664,165 762,165 762,201 860,201 958,201" fill="none" stroke="#CF173A" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline65" points="174,84 370,84" fill="none" stroke="#165B90" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline66" points="468,84 566,84" fill="none" stroke="#165B90" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline67" points="762,84 958,84" fill="none" stroke="#165B90" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+</g>
+</g>
+<g id="Ebene6" inkscape:groupmode="layer" inkscape:label="Auswertung">
+<rect id="rect68" x="30" y="882" width="1860" height="139" rx="12" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<circle id="circle69" cx="68" cy="920" r="23" fill="#CF173A"/>
+<text id="text70" x="68" y="929" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text>
+<text id="text71" x="106" y="929" font-size="25.77" font-weight="700" text-anchor="start" fill="#007884">Auswertung</text>
+<text id="text72" x="58" y="966" font-size="21.95" font-weight="700" text-anchor="start" fill="#09264D">Der Differenzhub ist bei dominanter 0 positiv. Beide Heartbeats kommen wiederholt an, der Alive-Zähler in Byte 0 läuft weiter. TEC und REC</text>
+<text id="text73" x="58" y="998" font-size="22.24" font-weight="700" text-anchor="start" fill="#09264D">bleiben nach dem Einschwingen bei 0.</text>
+</g>
+<g id="Ebene7" inkscape:groupmode="layer" inkscape:label="Quellen">
+<text id="text74" x="35" y="1058" font-size="19.27" font-weight="400" text-anchor="start" fill="#46627C">CAN_Lernpruefstand  ·  99915b2    /    Quellen im Laborheft    P4 · P5 · P8 · P10 · H5 · H6</text>
+<text id="text75" x="1885" y="1058" font-size="17.66" font-weight="700" text-anchor="end" fill="#46627C">SDS1104X-E    ·    V05 / 12</text>
+</g>
+</svg>

@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<title>V09 · Vom Tastendruck zur Partner-LED</title><desc>Welche Zeit vergeht vom realen Kontakt bis zur ersten elektrischen LED-Ansteuerung? D1 fällt auf LOW. Nach 20 ms stabilem Eingang verarbeitet A den Druck. A sendet den LED-Befehl 0x100. B schaltet aktiv LOW und bestätigt mit 0x113. Bei 1 kHz und 50 % dauert eine LOW-Phase etwa 0,5 ms.</desc>
+<g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
+<rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text id="text2" x="960" y="36" font-size="19.47" font-weight="700" text-anchor="middle" fill="#165B90">CAN-LERNPRÜFSTAND     ·     V09     ·     FUNKTIONSKETTE</text>
+<text id="text3" x="960" y="99" font-size="48.15" font-weight="700" text-anchor="middle" fill="#09264D">Vom Tastendruck zur Partner-LED</text>
+<text id="text4" x="960" y="144" font-size="28.03" font-weight="700" text-anchor="middle" fill="#153850">Welche Zeit vergeht vom realen Kontakt bis zur ersten elektrischen LED-Ansteuerung?</text>
+</g>
+<g id="Ebene2" inkscape:groupmode="layer" inkscape:label="Messpunkte">
+<rect id="rect5" x="30" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle6" cx="68" cy="207" r="23" fill="#CF173A"/>
+<text id="text7" x="68" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+<text id="text8" x="105" y="218" font-size="26.51" font-weight="700" text-anchor="start" fill="#09264D">Messpunkte</text>
+<rect id="rect9" x="41" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text10" x="55" y="268.5" font-size="23.55" font-weight="400" text-anchor="start" fill="#153850">CH1 A an JP3/2 (D1). CH2 B an JP2/2 (D0).</text>
+<text id="text11" x="55" y="296.5" font-size="23.12" font-weight="400" text-anchor="start" fill="#153850">CH3 optional CAN_H an K3. Gemeinsame</text>
+<text id="text12" x="55" y="324.5" font-size="23.58" font-weight="400" text-anchor="start" fill="#153850">Masse.</text>
+</g>
+<g id="Ebene3" inkscape:groupmode="layer" inkscape:label="Auslösung">
+<rect id="rect13" x="658" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle14" cx="696" cy="207" r="23" fill="#CF173A"/>
+<text id="text15" x="696" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<text id="text16" x="733" y="218" font-size="27.67" font-weight="700" text-anchor="start" fill="#09264D">Auslösung</text>
+<rect id="rect17" x="669" y="240" width="582" height="96" rx="7" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text18" x="683" y="282.5" font-size="22.8" font-weight="400" text-anchor="start" fill="#153850">CH1 fallend bei 1,6 V, Single. Vorher B-LED aus,</text>
+<text id="text19" x="683" y="310.5" font-size="22.35" font-weight="400" text-anchor="start" fill="#153850">50 % Helligkeit und 1 kHz.</text>
+<polyline id="polyline20" points="634,206 658,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle21" cx="658" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene4" inkscape:groupmode="layer" inkscape:label="Einstellung">
+<rect id="rect22" x="1286" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle23" cx="1324" cy="207" r="23" fill="#CF173A"/>
+<text id="text24" x="1324" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+<text id="text25" x="1361" y="218" font-size="26.72" font-weight="700" text-anchor="start" fill="#09264D">Einstellung</text>
+<rect id="rect26" x="1297" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text27" x="1311" y="282.5" font-size="22.49" font-weight="400" text-anchor="start" fill="#153850">1 V/div · 5 ms/div · 20 % Vorlauf. Zoom an D0</text>
+<text id="text28" x="1311" y="310.5" font-size="21.73" font-weight="400" text-anchor="start" fill="#153850">mit 200 µs/div.</text>
+<polyline id="polyline29" points="1262,206 1286,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle30" cx="1286" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene5" inkscape:groupmode="layer" inkscape:label="Erwarteter Verlauf">
+<rect id="rect31" x="30" y="370" width="1860" height="492" rx="12" fill="#F5F9FC" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle32" cx="68" cy="408" r="23" fill="#CF173A"/>
+<text id="text33" x="68" y="417" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<text id="text34" x="105" y="417" font-size="26.27" font-weight="700" text-anchor="start" fill="#09264D">Rohkontakt, Entprellung und erste aktive PWM-Phase</text>
+<text id="text35" x="1856" y="415" font-size="18.03" font-weight="700" text-anchor="end" fill="#46627C">SCHEMA  ·  KEIN MESSBILD</text>
+<g transform="translate(55 428) scale(1.81)">
+<text id="text36" x="12" y="50" font-size="17.07" font-weight="700" text-anchor="start" fill="#165B90">A · D1</text>
+<text id="text37" x="12" y="169" font-size="17.35" font-weight="700" text-anchor="start" fill="#007884">B · D0</text>
+<polyline id="polyline38" points="171.0,20 171.0,197" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline39" points="301.0,20 301.0,197" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline40" points="431.0,20 431.0,197" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline41" points="561.0,20 561.0,197" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline42" points="691.0,20 691.0,197" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline43" points="821.0,20 821.0,197" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline44" points="951.0,20 951.0,197" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline45" points="171,26 238,26 238,64 249,64 249,26 260,26 260,64 274,64 274,26 287,26 287,64 951,64" fill="none" stroke="#165B90" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline46" points="287,88 807,88" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline47" points="287,83 287,93" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline48" points="807,83 807,93" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="text49" x="547.0" y="111" font-size="15.98" font-weight="700" text-anchor="middle" fill="#CF173A">20 ms stabil</text>
+<polyline id="polyline50" points="287,10 287,194" fill="none" stroke="#46627C" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline51" points="807,10 807,194" fill="none" stroke="#46627C" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline52" points="844,10 844,194" fill="none" stroke="#46627C" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline53" points="171,141 844,141" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline54" points="844,141 844,180" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline55" points="844,180 857,180 857,141 870,141 870,180 883,180 883,141 896,141 896,180 909,180 909,141 922,141 922,180 935,180 935,141 948,141" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="text56" x="328" y="49" font-size="15.62" font-weight="700" text-anchor="start" fill="#165B90">Kontakt geschlossen</text>
+<text id="text57" x="405" y="168" font-size="15.79" font-weight="700" text-anchor="start" fill="#007884">LED aus · D0 HIGH</text>
+<text id="text58" x="899" y="127" font-size="14.82" font-weight="700" text-anchor="middle" fill="#007884">PWM</text>
+<text id="text59" x="529" y="217" font-size="14.4" font-weight="700" text-anchor="middle" fill="#153850">Beispiel mit Prellen · die erste LOW-Phase markiert die Ansteuerung.</text>
+</g>
+</g>
+<g id="Ebene6" inkscape:groupmode="layer" inkscape:label="Auswertung">
+<rect id="rect60" x="30" y="882" width="1860" height="139" rx="12" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<circle id="circle61" cx="68" cy="920" r="23" fill="#CF173A"/>
+<text id="text62" x="68" y="929" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text>
+<text id="text63" x="106" y="929" font-size="25.77" font-weight="700" text-anchor="start" fill="#007884">Auswertung</text>
+<text id="text64" x="58" y="966" font-size="21.98" font-weight="700" text-anchor="start" fill="#09264D">Ein Druck schaltet die Partner-LED genau einmal um. Die Messung enthält Entprellzeit und PWM-Phase. L1 schätzt die Zeit vom entprellten</text>
+<text id="text65" x="58" y="998" font-size="22.21" font-weight="700" text-anchor="start" fill="#09264D">Druck bis zum LED-Softwareaufruf auf B.</text>
+</g>
+<g id="Ebene7" inkscape:groupmode="layer" inkscape:label="Quellen">
+<text id="text66" x="35" y="1058" font-size="19.26" font-weight="400" text-anchor="start" fill="#46627C">CAN_Lernpruefstand  ·  99915b2    /    Quellen im Laborheft    P2 · P4 § 7 · P5 · P10</text>
+<text id="text67" x="1885" y="1058" font-size="17.66" font-weight="700" text-anchor="end" fill="#46627C">SDS1104X-E    ·    V09 / 12</text>
+</g>
+</svg>

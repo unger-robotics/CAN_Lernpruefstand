@@ -1,0 +1,86 @@
+﻿Heftseite;PDF-Feld;Versuch;Beschriftung;CSV-Spalte;Hinweis
+4;V01_1;V01;Leitungen / Ω;Messwert 1;
+4;V01_2;V01;A und B einzeln / Ω;Messwert 2;A / B in dieser Reihenfolge
+4;V01_3;V01;Bus korrigiert / Ω;Messwert 3;
+4;V01_Urteil_1;V01;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+5;V02_1;V02;VCC min A / V;Messwert 1;
+5;V02_2;V02;VCC min B / V;Messwert 2;
+5;V02_3;V02;3V3 / V;Messwert 3;
+5;V02_Urteil_1;V02;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+6;V03_1;V03;T beim Start / µs;Messwert 1;
+6;V03_2;V03;8 Takte / ns;Messwert 2;
+6;V03_3;V03;SCK Betrieb / MHz;Messwert 3;
+6;V03_Urteil_1;V03;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+7;V04_1;V04;Anfang der ID-Bytes;Messwert 1;
+7;V04_2;V04;nCS lang / µs;Messwert 2;
+7;V04_3;V04;nCS kurz / µs;Messwert 3;
+7;V04_Urteil_1;V04;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+8;V05_1;V05;H dominant / V;Messwert 1;
+8;V05_2;V05;L dominant / V;Messwert 2;
+8;V05_3;V05;Δt Heartbeat / ms;Messwert 3;
+8;V05_Urteil_1;V05;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+9;V06_1;V06;8 Bit / µs;Messwert 1;
+9;V06_2;V06;ACK 0 oder 1;Messwert 2;
+9;V06_3;V06;7 Abstände / µs;Messwert 3;
+9;V06_Urteil_1;V06;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+10;V07_1;V07;4 Kopfbit / µs;Messwert 1;
+10;V07_2;V07;10 Datenbit / µs;Messwert 2;
+10;V07_3;V07;Verhältnis der Raten;Messwert 3;Verhältnis Datenbitrate zu Nennbitrate, ohne Einheit
+10;V07_Urteil_1;V07;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+11;V08_1;V08;L lang / µs;Messwert 1;Oszilloskopsumme lang geteilt durch 7
+11;V08_2;V08;K kurz / µs;Messwert 2;Oszilloskopsumme kurz geteilt durch 7
+11;V08_3;V08;tD und tN / ns;Messwert 3;Ein Feld für tD / tN in ns, z. B. 200 / 1000
+11;V08_Urteil_1;V08;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+12;V09_1;V09;Prelldauer / ms;Messwert 1;
+12;V09_2;V09;stabil bis LOW / ms;Messwert 2;
+12;V09_3;V09;L1 laut p / µs;Messwert 3;
+12;V09_Urteil_1;V09;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+14;V10_1;V10;Adresse / hex;Messwert 1;
+14;V10_2;V10;Bytes / hex;Messwert 2;
+14;V10_3;V10;ACK und NACK;Messwert 3;
+14;V10_Urteil_1;V10;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+15;V11_1;V11;SDA max / ns;Messwert 1;
+15;V11_2;V11;SCL max / ns;Messwert 2;
+15;V11_3;V11;Takt / kHz;Messwert 3;
+15;V11_Urteil_1;V11;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+16;V12_1;V12;I²C-Bytes / hex;Messwert 1;
+16;V12_2;V12;VBUS / V;Messwert 2;
+16;V12_3;V12;Byte 2 und 3 / hex;Messwert 3;Hex-Bytes ab Byte 0 gezählt
+16;V12_Urteil_1;V12;Befund / Bildnummer / nächster Prüfschritt;Befund | Bilddateien / Logdateien | Vermutete Ursache, Gegenprobe und nächster Schritt;Mehrere CSV-Spalten
+17;V06b_1;V06b;Bit bei 12,5 µs;Messwert 1;
+17;V06b_2;V06b;Bit bei 13,5 µs;Messwert 2;
+17;V06b_3;V06b;Kennungslänge / Bit;Messwert 3;
+18;FD_Erg_1;V07;ACK im FD-Rahmen / µs;ACK im FD-Rahmen / µs;Oszilloskop, kein Controllerstempel
+18;FD_Erg_2;V08;FD lang · 7 Abstände / µs;FD lang · 7 Abstände / µs;Oszilloskop, kein Controllerstempel
+18;FD_Erg_3;V08;FD kurz · 7 Abstände / µs;FD kurz · 7 Abstände / µs;Oszilloskop, kein Controllerstempel
+19;Prufung_1;Alle;Datum und Uhrzeit;Datum und Uhrzeit;Ein Blatt pro Zustand
+19;Prufung_2;Alle;Versuch und Variante;Versuch | Variante;Ein Blatt pro Zustand
+19;Prufung_3;Alle;Name / Arbeitsplatz;Name / Arbeitsplatz;Ein Blatt pro Zustand
+19;Stand_1;Alle;Aufbau und Platinenstand;Aufbau und Platinenstand;Ein Blatt pro Zustand
+19;Stand_2;Alle;Baukennung A / B;Baukennung A / B;Ein Blatt pro Zustand
+19;Stand_3;Alle;Sender und Empfänger;Sender und Empfänger;Ein Blatt pro Zustand
+19;Punkt_1;Alle;Messpunkt und Massebezug;Messpunkt und Massebezug;Ein Blatt pro Zustand
+19;Punkt_2;Alle;Kanal / Tastkopf / Kopplung;Kanal / Tastkopf / Kopplung;Ein Blatt pro Zustand
+19;Punkt_3;Alle;Format / Takt / Bitrate;Format / Takt / Bitrate;Ein Blatt pro Zustand
+19;Einstellung_1;Alle;Trigger und Schwelle;Trigger und Schwelle;Ein Blatt pro Zustand
+19;Einstellung_2;Alle;Zeitbasis und V/div;Zeitbasis und V/div;Ein Blatt pro Zustand
+19;Einstellung_3;Alle;Abtastrate und Speicher;Abtastrate / MSa/s | Speicherpunkte;Ein Blatt pro Zustand
+19;Groesse_1;Alle;Messgröße 1 und Einheit;Messgröße 1;Ein Blatt pro Zustand
+19;Groesse_2;Alle;Messgröße 2 und Einheit;Messgröße 2;Ein Blatt pro Zustand
+19;Groesse_3;Alle;Messgröße 3 und Einheit;Messgröße 3;Ein Blatt pro Zustand
+19;Bild_1;Alle;Bilddateien / Logdateien;Bilddateien / Logdateien;Ein Blatt pro Zustand
+19;Bild_2;Alle;TEC / REC vorher und nachher;TEC vor / nach | REC vor / nach;Ein Blatt pro Zustand
+19;Urteil_1;Alle;Streuung, Auflösung und begründete Bewertung der Abweichung;Streuung, Auflösung und Bewertung;Ein Blatt pro Zustand
+19;Next_1;Alle;Vermutete Ursache, Gegenprobe und nächster Schritt;Vermutete Ursache, Gegenprobe und nächster Schritt;Ein Blatt pro Zustand
+19;Sollwert_0;Alle;Soll 1;Referenz;Teil für Messgröße 1
+19;Lauf1_0;Alle;Lauf 1 · Messgröße 1;Messwert 1;Lauf 1 auf dem Blatt, bei V09 weitere Blätter verwenden
+19;Lauf2_0;Alle;Lauf 2 · Messgröße 1;Messwert 1;Lauf 2 auf dem Blatt, bei V09 weitere Blätter verwenden
+19;Lauf3_0;Alle;Lauf 3 · Messgröße 1;Messwert 1;Lauf 3 auf dem Blatt, bei V09 weitere Blätter verwenden
+19;Sollwert_1;Alle;Soll 2;Referenz;Teil für Messgröße 2
+19;Lauf1_1;Alle;Lauf 1 · Messgröße 2;Messwert 2;Lauf 1 auf dem Blatt, bei V09 weitere Blätter verwenden
+19;Lauf2_1;Alle;Lauf 2 · Messgröße 2;Messwert 2;Lauf 2 auf dem Blatt, bei V09 weitere Blätter verwenden
+19;Lauf3_1;Alle;Lauf 3 · Messgröße 2;Messwert 2;Lauf 3 auf dem Blatt, bei V09 weitere Blätter verwenden
+19;Sollwert_2;Alle;Soll 3;Referenz;Teil für Messgröße 3
+19;Lauf1_2;Alle;Lauf 1 · Messgröße 3;Messwert 3;Lauf 1 auf dem Blatt, bei V09 weitere Blätter verwenden
+19;Lauf2_2;Alle;Lauf 2 · Messgröße 3;Messwert 3;Lauf 2 auf dem Blatt, bei V09 weitere Blätter verwenden
+19;Lauf3_2;Alle;Lauf 3 · Messgröße 3;Messwert 3;Lauf 3 auf dem Blatt, bei V09 weitere Blätter verwenden

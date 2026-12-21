@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<title>V07 · Den Bitratenwechsel messen</title><desc>Wo liegen 1 µs und 200 ns innerhalb desselben Rahmens? Die Kennung läuft mit 1 Mbit/s. Vier Bitzeiten dauern 4 µs. Die Datenphase läuft mit 5 Mbit/s. Zehn Bitzeiten dauern 2 µs. 512 reine Nutzbits belegen 102,4 µs. Das ACK dauert wieder etwa 1 µs.</desc>
+<g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
+<rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text id="text2" x="960" y="36" font-size="19.33" font-weight="700" text-anchor="middle" fill="#165B90">CAN-LERNPRÜFSTAND     ·     V07     ·     CAN FD</text>
+<text id="text3" x="960" y="99" font-size="47.85" font-weight="700" text-anchor="middle" fill="#09264D">Den Bitratenwechsel messen</text>
+<text id="text4" x="960" y="144" font-size="28.26" font-weight="700" text-anchor="middle" fill="#153850">Wo liegen 1 µs und 200 ns innerhalb desselben Rahmens?</text>
+</g>
+<g id="Ebene2" inkscape:groupmode="layer" inkscape:label="Messpunkte">
+<rect id="rect5" x="30" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle6" cx="68" cy="207" r="23" fill="#CF173A"/>
+<text id="text7" x="68" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+<text id="text8" x="105" y="218" font-size="26.51" font-weight="700" text-anchor="start" fill="#09264D">Messpunkte</text>
+<rect id="rect9" x="41" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text10" x="55" y="282.5" font-size="24.16" font-weight="400" text-anchor="start" fill="#153850">CH1 CAN_H · CH2 CAN_L · TP1 GND. MATH =</text>
+<text id="text11" x="55" y="310.5" font-size="22.58" font-weight="400" text-anchor="start" fill="#153850">CH1 − CH2. Zuerst nur zwei Kanäle.</text>
+</g>
+<g id="Ebene3" inkscape:groupmode="layer" inkscape:label="Auslösung">
+<rect id="rect12" x="658" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle13" cx="696" cy="207" r="23" fill="#CF173A"/>
+<text id="text14" x="696" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<text id="text15" x="733" y="218" font-size="27.67" font-weight="700" text-anchor="start" fill="#09264D">Auslösung</text>
+<rect id="rect16" x="669" y="240" width="582" height="96" rx="7" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text17" x="683" y="282.5" font-size="22.35" font-weight="400" text-anchor="start" fill="#153850">CH1 steigend bei 3 V. Normal mit History. Acht</text>
+<text id="text18" x="683" y="310.5" font-size="22.58" font-weight="400" text-anchor="start" fill="#153850">lange 0x55-Folgen suchen.</text>
+<polyline id="polyline19" points="634,206 658,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle20" cx="658" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene4" inkscape:groupmode="layer" inkscape:label="Einstellung">
+<rect id="rect21" x="1286" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle22" cx="1324" cy="207" r="23" fill="#CF173A"/>
+<text id="text23" x="1324" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+<text id="text24" x="1361" y="218" font-size="26.72" font-weight="700" text-anchor="start" fill="#09264D">Einstellung</text>
+<rect id="rect25" x="1297" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text26" x="1311" y="282.5" font-size="22.17" font-weight="400" text-anchor="start" fill="#153850">1 V/div · 200 µs/div für den Zug. 20 µs/div pro</text>
+<text id="text27" x="1311" y="310.5" font-size="22.41" font-weight="400" text-anchor="start" fill="#153850">Rahmen, Zoom 200 ns/div.</text>
+<polyline id="polyline28" points="1262,206 1286,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle29" cx="1286" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene5" inkscape:groupmode="layer" inkscape:label="Erwarteter Verlauf">
+<rect id="rect30" x="30" y="370" width="1860" height="492" rx="12" fill="#F5F9FC" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle31" cx="68" cy="408" r="23" fill="#CF173A"/>
+<text id="text32" x="68" y="417" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<text id="text33" x="105" y="417" font-size="26.26" font-weight="700" text-anchor="start" fill="#09264D">Ein gemeinsamer Zeitmaßstab für Kennung und Nutzdaten</text>
+<text id="text34" x="1856" y="415" font-size="18.03" font-weight="700" text-anchor="end" fill="#46627C">SCHEMA  ·  KEIN MESSBILD</text>
+<g transform="translate(55 428) scale(1.81)">
+<text id="text35" x="15" y="57" font-size="17.51" font-weight="700" text-anchor="start" fill="#165B90">Kennung</text>
+<text id="text36" x="15" y="83" font-size="15.99" font-weight="400" text-anchor="start" fill="#153850">1 Mbit/s</text>
+<text id="text37" x="15" y="163" font-size="16.45" font-weight="700" text-anchor="start" fill="#007884">0x55</text>
+<text id="text38" x="15" y="189" font-size="15.99" font-weight="400" text-anchor="start" fill="#153850">5 Mbit/s</text>
+<polyline id="polyline39" points="173.0,37 173.0,201" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline40" points="333.0,37 333.0,201" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline41" points="493.0,37 493.0,201" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline42" points="653.0,37 653.0,201" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline43" points="813.0,37 813.0,201" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline44" points="973.0,37 973.0,201" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline45" points="173,33 813,33" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline46" points="173,28 173,38" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline47" points="813,28 813,38" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="text48" x="493.0" y="25" font-size="15.48" font-weight="700" text-anchor="middle" fill="#CF173A">4 Bit = 4 µs</text>
+<polyline id="polyline49" points="155,83 173,83 173,44" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline50" points="173,44 333,44 333,83 493,83 493,44 653,44 653,83 813,83 813,44 973,44" fill="none" stroke="#165B90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="text51" x="253.0" y="105" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">0</text>
+<text id="text52" x="413.0" y="105" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">1</text>
+<text id="text53" x="573.0" y="105" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">0</text>
+<text id="text54" x="733.0" y="105" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">1</text>
+<text id="text55" x="893.0" y="105" font-size="13.72" font-weight="700" text-anchor="middle" fill="#09264D">0</text>
+<polyline id="polyline56" points="173,139 493,139" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline57" points="173,134 173,144" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline58" points="493,134 493,144" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="text59" x="333.0" y="130" font-size="14.65" font-weight="700" text-anchor="middle" fill="#CF173A">10 Bit = 2 µs</text>
+<polyline id="polyline60" points="155,193 173,193 173,153" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline61" points="173,153 205,153 205,193 237,193 237,153 269,153 269,193 301,193 301,153 333,153 333,193 365,193 365,153 397,153 397,193 429,193 429,153 461,153 461,193 493,193 493,153 525,153 525,193 557,193 557,153 589,153 589,193 621,193 621,153 653,153 653,193 685,193 685,153 717,153 717,193 749,193 749,153 781,153 781,193 813,193 813,153 845,153 845,193 877,193 877,153 909,153 909,193 941,193 941,153 973,153" fill="none" stroke="#007884" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="text62" x="751" y="131" font-size="14.77" font-weight="700" text-anchor="middle" fill="#007884">1 Bit = 200 ns</text>
+<text id="text63" x="574" y="219" font-size="14.37" font-weight="700" text-anchor="middle" fill="#153850">Ausschnitte innerhalb zweier Phasen · H − L steigt bei einer logischen 0.</text>
+</g>
+</g>
+<g id="Ebene6" inkscape:groupmode="layer" inkscape:label="Auswertung">
+<rect id="rect64" x="30" y="882" width="1860" height="139" rx="12" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<circle id="circle65" cx="68" cy="920" r="23" fill="#CF173A"/>
+<text id="text66" x="68" y="929" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text>
+<text id="text67" x="106" y="929" font-size="25.77" font-weight="700" text-anchor="start" fill="#007884">Auswertung</text>
+<text id="text68" x="58" y="966" font-size="21.82" font-weight="700" text-anchor="start" fill="#09264D">Δt Kopf / 4 liegt nahe 1 µs, Δt Daten / 10 nahe 200 ns. Beim 0x55-Muster ist der Abstand gleicher Flanken 400 ns. Die Bitrate ist das Fünffache</text>
+<text id="text69" x="58" y="998" font-size="21.89" font-weight="700" text-anchor="start" fill="#09264D">der nominalen Rate.</text>
+</g>
+<g id="Ebene7" inkscape:groupmode="layer" inkscape:label="Quellen">
+<text id="text70" x="35" y="1058" font-size="19.26" font-weight="400" text-anchor="start" fill="#46627C">CAN_Lernpruefstand  ·  99915b2    /    Quellen im Laborheft    P4 · P5 · P9 § 6.10 · P14 · H7</text>
+<text id="text71" x="1885" y="1058" font-size="17.66" font-weight="700" text-anchor="end" fill="#46627C">SDS1104X-E    ·    V07 / 12</text>
+</g>
+</svg>

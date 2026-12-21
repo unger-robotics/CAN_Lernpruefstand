@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xml:lang="de" font-family="DejaVu Sans, Arial, sans-serif">
+<title>V02 · Versorgung im Betrieb</title><desc>Bleiben am CAN-Modul auch während des Sendens mindestens 4,5 V erhalten? CH1 liegt in der Nähe von 5 V, CH2 bei etwa 3,3 V. Kleine Einbrüche sind möglich. Ein Multimeter kann kurze Einbrüche verdecken. Die Kurve zeigt ein Beispiel ohne gemessene Einbruchhöhe.</desc>
+<g id="Ebene1" inkscape:groupmode="layer" inkscape:label="Titel und Leitfrage">
+<rect id="rect1" x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text id="text2" x="960" y="36" font-size="19.53" font-weight="700" text-anchor="middle" fill="#165B90">CAN-LERNPRÜFSTAND     ·     V02     ·     VORBEREITUNG</text>
+<text id="text3" x="960" y="99" font-size="47.57" font-weight="700" text-anchor="middle" fill="#09264D">Versorgung im Betrieb</text>
+<text id="text4" x="960" y="144" font-size="28.27" font-weight="700" text-anchor="middle" fill="#153850">Bleiben am CAN-Modul auch während des Sendens mindestens 4,5 V erhalten?</text>
+</g>
+<g id="Ebene2" inkscape:groupmode="layer" inkscape:label="Messpunkte">
+<rect id="rect5" x="30" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle6" cx="68" cy="207" r="23" fill="#CF173A"/>
+<text id="text7" x="68" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+<text id="text8" x="105" y="218" font-size="26.51" font-weight="700" text-anchor="start" fill="#09264D">Messpunkte</text>
+<rect id="rect9" x="41" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text10" x="55" y="282.5" font-size="23.48" font-weight="400" text-anchor="start" fill="#153850">CH1 an J2/1 (K2/1, VCC), CH2 an J5/10 (3V3).</text>
+<text id="text11" x="55" y="310.5" font-size="23.58" font-weight="400" text-anchor="start" fill="#153850">Masse an TP1.</text>
+</g>
+<g id="Ebene3" inkscape:groupmode="layer" inkscape:label="Auslösung">
+<rect id="rect12" x="658" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle13" cx="696" cy="207" r="23" fill="#CF173A"/>
+<text id="text14" x="696" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<text id="text15" x="733" y="218" font-size="27.67" font-weight="700" text-anchor="start" fill="#09264D">Auslösung</text>
+<rect id="rect16" x="669" y="240" width="582" height="96" rx="7" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<text id="text17" x="683" y="282.5" font-size="22.32" font-weight="400" text-anchor="start" fill="#153850">Zuerst Auto. Danach CH1 fallend bei 4,5 V,</text>
+<text id="text18" x="683" y="310.5" font-size="22.5" font-weight="400" text-anchor="start" fill="#153850">Normal oder Single.</text>
+<polyline id="polyline19" points="634,206 658,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle20" cx="658" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene4" inkscape:groupmode="layer" inkscape:label="Einstellung">
+<rect id="rect21" x="1286" y="172" width="604" height="176" rx="11" fill="#FFFFFF" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle22" cx="1324" cy="207" r="23" fill="#CF173A"/>
+<text id="text23" x="1324" y="216" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+<text id="text24" x="1361" y="218" font-size="26.72" font-weight="700" text-anchor="start" fill="#09264D">Einstellung</text>
+<rect id="rect25" x="1297" y="240" width="582" height="96" rx="7" fill="#DFF0FA" stroke="none" stroke-width="1.5"/>
+<text id="text26" x="1311" y="282.5" font-size="22.42" font-weight="400" text-anchor="start" fill="#153850">DC · 1 V/div · 1 ms/div. Im Zoom 20 µs/div.</text>
+<text id="text27" x="1311" y="310.5" font-size="22.39" font-weight="400" text-anchor="start" fill="#153850">Minimum messen.</text>
+<polyline id="polyline28" points="1262,206 1286,206" fill="none" stroke="#CF173A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="circle29" cx="1286" cy="206" r="5" fill="#CF173A"/>
+</g>
+<g id="Ebene5" inkscape:groupmode="layer" inkscape:label="Erwarteter Verlauf">
+<rect id="rect30" x="30" y="370" width="1860" height="492" rx="12" fill="#F5F9FC" stroke="#399DC5" stroke-width="2"/>
+<circle id="circle31" cx="68" cy="408" r="23" fill="#CF173A"/>
+<text id="text32" x="68" y="417" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<text id="text33" x="105" y="417" font-size="26.57" font-weight="700" text-anchor="start" fill="#09264D">Versorgung nach dem Einschalten · Beispiel unter Last</text>
+<text id="text34" x="1856" y="415" font-size="18.03" font-weight="700" text-anchor="end" fill="#46627C">SCHEMA  ·  KEIN MESSBILD</text>
+<g transform="translate(55 428) scale(1.81)">
+<polyline id="polyline35" points="147.0,15 147.0,193" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline36" points="228.3,15 228.3,193" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline37" points="309.6,15 309.6,193" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline38" points="390.9,15 390.9,193" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline39" points="472.2,15 472.2,193" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline40" points="553.5,15 553.5,193" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline41" points="634.8,15 634.8,193" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline42" points="716.1,15 716.1,193" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline43" points="797.4,15 797.4,193" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline44" points="878.7,15 878.7,193" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline45" points="960.0,15 960.0,193" fill="none" stroke="#C6DAE7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline id="polyline46" points="147,44 960,44" fill="none" stroke="#A9C6D9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text47" x="33" y="50" font-size="14.67" font-weight="700" text-anchor="start" fill="#165B90">5,0 V</text>
+<polyline id="polyline48" points="147,94 960,94" fill="none" stroke="#A9C6D9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text49" x="33" y="100" font-size="14.67" font-weight="700" text-anchor="start" fill="#007884">3,3 V</text>
+<polyline id="polyline50" points="147,176 960,176" fill="none" stroke="#A9C6D9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text51" x="33" y="182" font-size="15.01" font-weight="700" text-anchor="start" fill="#46627C">0 V</text>
+<polyline id="polyline52" points="147,58 960,58" fill="none" stroke="#CF173A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text id="text53" x="33" y="69" font-size="13.04" font-weight="700" text-anchor="start" fill="#CF173A">4,5 V</text>
+<polyline id="polyline54" points="147,44 420,44 430,52 470,52 493,45 526,44 960,44" fill="none" stroke="#165B90" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="polyline55" points="147,94 420,94 433,97 488,97 510,94 960,94" fill="none" stroke="#007884" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="text56" x="461" y="27" font-size="15.65" font-weight="700" text-anchor="middle" fill="#09264D">Lastwechsel</text>
+<text id="text57" x="220" y="35" font-size="16.17" font-weight="700" text-anchor="middle" fill="#165B90">VCC</text>
+<text id="text58" x="654" y="82" font-size="14.38" font-weight="700" text-anchor="start" fill="#CF173A">Projektgrenze am Modul</text>
+<text id="text59" x="650" y="121" font-size="14.4" font-weight="700" text-anchor="start" fill="#007884">3V3 am Erweiterungsstecker</text>
+<text id="text60" x="500" y="217" font-size="15.3" font-weight="700" text-anchor="middle" fill="#153850">Einbruch beispielhaft dargestellt. Entscheidend ist das gemessene Minimum.</text>
+</g>
+</g>
+<g id="Ebene6" inkscape:groupmode="layer" inkscape:label="Auswertung">
+<rect id="rect61" x="30" y="882" width="1860" height="139" rx="12" fill="#DAF3EE" stroke="none" stroke-width="1.5"/>
+<circle id="circle62" cx="68" cy="920" r="23" fill="#CF173A"/>
+<text id="text63" x="68" y="929" font-size="20.18" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text>
+<text id="text64" x="106" y="929" font-size="25.77" font-weight="700" text-anchor="start" fill="#007884">Auswertung</text>
+<text id="text65" x="58" y="966" font-size="22.05" font-weight="700" text-anchor="start" fill="#09264D">An J2/1 im laufenden Versuch mindestens 4,5 V. Die 3,3-V-Schiene ist stabil. Kein Neustart. Ein ausbleibender Unterspannungstrigger allein</text>
+<text id="text66" x="58" y="998" font-size="21.96" font-weight="700" text-anchor="start" fill="#09264D">beweist die Reserve nicht.</text>
+</g>
+<g id="Ebene7" inkscape:groupmode="layer" inkscape:label="Quellen">
+<text id="text67" x="35" y="1058" font-size="19.2" font-weight="400" text-anchor="start" fill="#46627C">CAN_Lernpruefstand  ·  99915b2    /    Quellen im Laborheft    P1 · P2 · P3 · H1</text>
+<text id="text68" x="1885" y="1058" font-size="17.66" font-weight="700" text-anchor="end" fill="#46627C">SDS1104X-E    ·    V02 / 12</text>
+</g>
+</svg>
